@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관세법인 더블유 메인 시안</title>
+<meta name="claude:search" content="관세법인 더블유 홈페이지 리뉴얼 메인페이지 시안입니다. 메가메뉴, 업종별 관세통상 통합솔루션, 5대 주요 서비스, 파트너 플랫폼 W1 OneClear, 전문가 소개, 인사이트, 상담 신청까지 한 페이지로 구성했습니다. 국문, 영문, 일문 전환을 지원하는 기업형 웹사이트 프로토타입입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1622);--ink:light-dark(#0f1b2d,#e8eef5);--mute:light-dark(#5a6878,#9fb0c2);
+--line:light-dark(#dfe5ec,#22324a);--soft:light-dark(#f2f5f8,#111f30);--deep:#0b2556;--deep2:#0e326f;
+--acc:#e8452c;--on:#ffffff;--card:light-dark(#ffffff,#132438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+:lang(ja) body,html[lang=ja] body{font-family:"Noto Sans JP","Pretendard",system-ui,sans-serif;word-break:normal}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(48px,7vw,104px)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.lead{color:var(--mute);font-size:17px;max-width:64ch;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.more{font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:2px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;border:0}
+.btn.p{background:var(--acc);color:#fff}
+.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;flex:none}
+.logo svg{width:34px;height:34px}
+nav.gnb{display:flex;gap:4px;margin-left:auto}
+nav.gnb>div{position:relative}
+nav.gnb>div>button{white-space:nowrap;background:none;border:0;color:inherit;padding:0 11px;height:72px;font-weight:600;font-size:15.5px}
+nav.gnb>div>button:hover,nav.gnb>div.open>button{color:var(--acc)}
+.mega{position:fixed;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgb(0 0 0/.25);display:none}
+nav.gnb>div.open .mega{display:block}
+.mega .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:40px;padding-block:32px}
+.mega h4{margin:0 0 6px;font-size:22px}
+.mega p{color:var(--mute);font-size:15px}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.mega li a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
+.mega li a:hover{color:var(--acc)}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font-size:13px;font-weight:600;min-height:34px;min-width:44px;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+.tools .btn{min-height:40px;padding:0 18px;font-size:14.5px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:inherit}
+.drawer{display:none}
+@media(max-width:1200px){nav.gnb,.tools .btn{display:none}.burger{display:inline-block}.tools{margin-left:auto}
+.drawer.on{display:block;border-top:1px solid var(--line);max-height:calc(100vh - 72px);overflow:auto}
+.drawer details{border-bottom:1px solid var(--line)}
+.drawer summary{padding:16px 0;font-weight:700;list-style:none;cursor:pointer}
+.drawer ul{list-style:none;margin:0 0 12px;padding:0}.drawer li a{display:block;padding:8px 0;color:var(--mute)}}
+@media(max-width:520px){.logo span{font-size:16px}.lang button{min-width:38px}}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(48px,6vw,88px) 0}
+.hero h1{font-size:clamp(30px,3.4vw,48px);font-weight:700;line-height:1.12}
+.hero .lead{color:#c8d6e6;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .tag{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:rgb(255 255 255/.12);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.scene{align-self:end;margin-bottom:-4px}
+.scene svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{margin-top:8px}}
+
+/* bento */
+.bento{background:var(--soft)}
+.bento .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding-block:28px 56px}
+.bx{background:var(--card);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);min-height:220px}
+.bx small{font-size:13px;font-weight:700;color:var(--acc)}
+.bx h3{font-size:22px}
+.bx p{color:var(--mute);font-size:15px}
+.bx .more{margin-top:auto;align-self:flex-start}
+.bx.big{background:var(--deep2);color:#fff;border:0}
+.bx.big p{color:#c8d6e6}.bx.big small{color:#ffb4a6}
+@media(max-width:900px){.bento .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* industries */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ind>div{border-radius:20px;padding:32px;background:var(--soft)}
+.ind h3{margin-bottom:16px}
+.ind ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.chips span.k{border-color:var(--acc);color:var(--acc)}
+@media(max-width:760px){.ind{grid-template-columns:minmax(0,1fr)}}
+
+
+/* diagnosis */
+.dg{background:var(--soft)}
+.dgw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.dgf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:20px}
+.dgf fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.dgf legend{font-weight:700;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:500}
+.opts input:checked+span{background:var(--deep2);color:#fff;border-color:var(--deep2)}
+.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.dgf select{min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dgr{position:sticky;top:96px;background:var(--deep);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);min-height:420px}
+.dgr h3{font-size:22px;margin-bottom:6px}
+.dgr .sub{color:#c8d6e6;font-size:15px}
+.res{display:grid;gap:12px;margin-top:20px}
+.res div{background:rgb(255 255 255/.07);border-radius:16px;padding:16px 18px}
+.res .hd{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.res .hd em{font-style:normal;color:#ffb4a6;font-size:14px}
+.res .bar{height:8px;border-radius:4px;background:rgb(255 255 255/.12);margin:10px 0;overflow:hidden}
+.res .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s}
+.res ul{margin:0;padding-left:18px;color:#d7e2ee;font-size:14.5px;display:grid;gap:4px}
+.res div.top{background:rgb(232 69 44/.16);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.dgr .btn{margin-top:20px}
+.dgr .note{color:#9fb6cf}
+.empty{display:grid;place-items:center;text-align:center;color:#c8d6e6;min-height:300px;gap:12px}
+.empty svg{width:72px;height:72px}
+@media(max-width:900px){.dgw{grid-template-columns:minmax(0,1fr)}.dgr{position:static}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.svc a{display:flex;flex-direction:column;gap:12px;padding:28px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-height:260px;transition:transform .2s,border-color .2s}
+.svc a:hover{transform:translateY(-4px);border-color:var(--acc)}
+.svc svg{width:44px;height:44px;stroke:var(--deep2);fill:none;stroke-width:1.6}
+:root[data-theme=dark] .svc svg{stroke:#8fb8e3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc svg{stroke:#8fb8e3}}
+.svc p{color:var(--mute);font-size:15px}
+.svc .more{margin-top:auto;align-self:flex-start;font-size:14.5px}
+@media(max-width:1100px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}.svc a{min-height:0}}
+
+/* oneclear */
+.oc{background:var(--deep);color:#fff}
+.oc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.oc .lead{color:#c8d6e6}
+.oc ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:14px}
+.oc li{padding:16px 18px;border-radius:14px;background:rgb(255 255 255/.07)}
+.oc li b{display:block;margin-bottom:2px}
+.oc li span{color:#c8d6e6;font-size:15px}
+.oc .note{color:#9fb6cf}
+.mock{background:#f4f7fa;color:#0f1b2d;border-radius:18px;padding:18px;box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
+.mock .top{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-weight:700}
+.mock .top i{width:10px;height:10px;border-radius:50%;background:#cfd8e2;display:inline-block}
+.mock .top em{font-style:normal;margin-left:auto;font-size:13px;color:#5a6878;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:#fff;border-radius:12px;padding:12px}
+.kpis small{display:block;font-size:13px;color:#5a6878}
+.kpis b{font-size:22px}
+.rows{background:#fff;border-radius:12px;padding:6px 12px}
+.rows div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid #e6ebf0;font-size:14px;align-items:center}
+.rows div:last-child{border:0}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e6eef7;color:#0f3a63}
+.st.d{background:#e3f3ea;color:#1d6b3f}.st.w{background:#fde7e2;color:#b3321d}
+@media(max-width:860px){.oc .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* strength */
+.str{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.msg{border-left:3px solid var(--acc);padding-left:24px}
+.msg blockquote{margin:0;font-size:clamp(21px,2.2vw,27px);font-weight:600;line-height:1.45}
+.msg p{color:var(--mute);margin-top:18px}
+.msg .by{margin-top:22px;font-weight:700;color:var(--ink)}
+.msg .by span{color:var(--mute);font-weight:500;margin-left:8px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.nums div{background:var(--bg);padding:26px}
+.nums b{display:block;white-space:nowrap;font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--deep2)}
+:root[data-theme=dark] .nums b{color:#8fb8e3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nums b{color:#8fb8e3}}
+.nums span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.str{grid-template-columns:minmax(0,1fr)}}
+
+/* experts */
+.ceo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:32px;background:var(--deep2);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);margin-bottom:16px}
+.ceo .role{color:#ffb4a6;font-weight:700;font-size:14px}
+.ceo h3{font-size:clamp(28px,3vw,38px);margin:8px 0 12px}
+.ceo .q{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.12)}
+.ceo ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.ceo li{color:#d7e2ee;font-size:15px;padding-left:14px;position:relative}
+.ceo li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ex{border-radius:18px;padding:22px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.ex .role{color:var(--acc);font-weight:700;font-size:13px}
+.ex h3{font-size:20px}
+.ex .q{font-size:13px;color:var(--mute);font-weight:600}
+.ex ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.ex li{font-size:14px;color:var(--mute);line-height:1.45}
+@media(max-width:1000px){.exp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.ceo{grid-template-columns:minmax(0,1fr)}.ceo ul{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.exp{grid-template-columns:minmax(0,1fr)}}
+/* project rows in mock */
+.pj{display:grid;gap:8px}
+.pj div{background:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px;align-items:center}
+.pj b{font-size:14px}
+.pj small{grid-column:1/-1;color:#5a6878;font-size:13px}
+.pj .pg{grid-column:1/-1;height:6px;border-radius:3px;background:#e6ebf0;overflow:hidden}
+.pj .pg i{display:block;height:100%;background:#0f3a63;border-radius:3px}
+
+/* insight */
+.ins{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:16px}
+.in{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.in .th{aspect-ratio:16/9;background:var(--soft);display:block}
+.in .th svg{width:100%;height:100%;display:block}
+.in div{padding:22px;display:flex;flex-direction:column;gap:8px}
+.in small{color:var(--acc);font-weight:700;font-size:13px}
+.in time{color:var(--mute);font-size:13px}
+.in h3{font-size:18px;line-height:1.35}
+.in.big h3{font-size:22px}
+@media(max-width:900px){.ins{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+.cta2{background:var(--acc);color:#fff}
+.cta2 .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta2 h2{font-size:clamp(26px,3vw,38px)}
+.cta2 p{opacity:.9;margin-top:10px}
+.cta2 .btn{background:#fff;color:var(--acc)}
+
+/* footer */
+footer{background:#08182b;color:#c8d6e6;font-size:15px}
+footer .wrap{padding-block:56px 32px}
+.fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h5{margin:0 0 12px;color:#fff;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.addr{display:grid;gap:6px;margin-top:14px}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding-top:24px;border-top:1px solid #1f3552}
+.fam a{padding:8px 14px;border:1px solid #2a4566;border-radius:999px;font-size:14px}
+.copy{margin-top:24px;font-size:13px;color:#8aa0b8;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+.draft{background:#ffd84d;color:#3a2e00;font-size:13px;text-align:center;padding:6px 16px;font-weight:600}
+
+.logo img{height:28px;width:auto;display:block}.logo .lw{display:none}
+:root[data-theme=dark] .logo .lc{display:none}:root[data-theme=dark] .logo .lw{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lc{display:none}:root:not([data-theme=light]) .logo .lw{display:block}}
+@media(max-width:520px){.logo img{height:22px}}
+</style>
+</head>
+<body>
+<div class="draft" data-k="draft">시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.</div>
+
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="index.html" aria-label="관세법인 더블유 홈"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a>
+  <nav class="gnb" id="gnb" aria-label="주 메뉴"></nav>
+  <div class="tools">
+   <div class="lang" role="group" aria-label="Language">
+    <button id="l-ko" data-l="ko" aria-pressed="true">KOR</button><button id="l-en" data-l="en" aria-pressed="false">ENG</button><button id="l-ja" data-l="ja" aria-pressed="false">JPN</button>
+   </div>
+   <a class="btn p" href="#contact" data-k="cta">상담 신청</a>
+   <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기">☰</button>
+  </div>
+ </div>
+ <div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag" data-k="h_tag">Customs &amp; Trade Total Solution</span>
+   <h1 data-k="h_t">수출입 업종별 기업을 위한<br>관세통상 통합솔루션</h1>
+   <p class="lead" data-k="h_d">통관부터 관세조사·자율심사, 관세환급, FTA, AEO까지. 업종의 흐름을 아는 관세 전문가가 한 팀으로 기업의 관세 리스크를 해결합니다.</p>
+   <div class="cta"><a class="btn p" href="#diag" data-k="h_b1">AI 사전진단 시작</a><a class="btn g" href="solution.html" data-k="h_b2">업종별 솔루션 보기</a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+   <svg viewBox="0 0 640 400">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2556"/><stop offset="1" stop-color="#163f6b"/></linearGradient>
+     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a63"/><stop offset="1" stop-color="#0a2340"/></linearGradient>
+    </defs>
+    <rect width="640" height="400" fill="url(#sky)"/>
+    <circle cx="520" cy="90" r="46" fill="#e8452c" opacity=".9"/>
+    <path d="M0 250 C120 236 220 244 330 238 S540 232 640 240 V400 H0Z" fill="#1d4a78" opacity=".55"/>
+    <g fill="#2a5a8c" opacity=".6"><rect x="40" y="196" width="26" height="50"/><rect x="72" y="176" width="20" height="70"/><rect x="98" y="206" width="30" height="40"/><rect x="560" y="186" width="24" height="56"/><rect x="590" y="206" width="30" height="36"/></g>
+    <g stroke="#e9eef4" stroke-width="5" fill="none" stroke-linecap="round">
+     <path d="M180 300 V120 H330"/><path d="M180 140 L235 120"/><path d="M300 120 V170"/>
+     <path d="M390 300 V100 H560"/><path d="M390 122 L450 100"/><path d="M520 100 V160"/>
+    </g>
+    <g fill="#e9eef4"><rect x="292" y="168" width="16" height="12" rx="2"/><rect x="512" y="158" width="16" height="12" rx="2"/></g>
+    <rect y="296" width="640" height="104" fill="url(#sea)"/>
+    <path d="M150 300 H560 L530 350 H180Z" fill="#e8eef5"/>
+    <path d="M180 350 H530 L524 362 H186Z" fill="#c23a24"/>
+    <g>
+     <rect x="200" y="256" width="58" height="44" fill="#e8452c"/><rect x="262" y="256" width="58" height="44" fill="#2e6f8e"/><rect x="324" y="256" width="58" height="44" fill="#f2b33d"/><rect x="386" y="256" width="58" height="44" fill="#e9eef4"/><rect x="448" y="256" width="58" height="44" fill="#2e6f8e"/>
+     <rect x="231" y="210" width="58" height="44" fill="#f2b33d"/><rect x="293" y="210" width="58" height="44" fill="#e9eef4"/><rect x="355" y="210" width="58" height="44" fill="#e8452c"/><rect x="417" y="210" width="58" height="44" fill="#2e6f8e"/>
+     <rect x="324" y="182" width="58" height="26" fill="#e9eef4" opacity=".9"/>
+     <g stroke="rgb(0 0 0/.18)" stroke-width="2"><path d="M215 260V296M230 260V296M245 260V296M277 260V296M292 260V296M307 260V296M339 260V296M354 260V296M369 260V296M401 260V296M416 260V296M431 260V296M463 260V296M478 260V296M493 260V296M246 214V250M261 214V250M276 214V250M308 214V250M323 214V250M338 214V250M370 214V250M385 214V250M400 214V250M432 214V250M447 214V250M462 214V250"/></g>
+    </g>
+    <path d="M520 300 H556 V262 H520Z" fill="#cfd9e4"/><rect x="526" y="270" width="24" height="8" fill="#0b2a4a"/>
+    <path d="M0 372 C80 366 160 378 240 372 S400 366 480 372 S600 378 640 372" stroke="#3d6c9a" stroke-width="2" fill="none"/>
+    <path d="M0 388 C100 382 200 394 300 388 S500 382 640 388" stroke="#2c5886" stroke-width="2" fill="none"/>
+    <g fill="#fff"><path d="M70 330 l26 -8 26 8 -26 8z" opacity=".85"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="bento" aria-label="주요 안내">
+ <div class="wrap">
+  <a class="bx big" href="solution.html"><small data-k="b1_s">대표 서비스</small><h3 data-k="b1_t">업종별 관세통상 통합솔루션</h3><p data-k="b1_d">제조·전자부터 소비재, 식품, 화학, 이커머스까지. 업종마다 다른 관세 이슈를 진단하고 통관·심사·환급·FTA·AEO를 하나의 계획으로 묶습니다.</p><span class="more" data-k="more">자세히 보기</span></a>
+  <a class="bx" href="oneclear.html"><small data-k="b2_s">파트너 플랫폼</small><h3>W1 OneClear</h3><p data-k="b2_d">통관부터 AEO·FTA까지, 고객사와 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.</p><span class="more" data-k="more">자세히 보기</span></a>
+  <a class="bx" href="#insight"><small data-k="b3_s">인사이트</small><h3 data-k="b3_t">월간 관세통상 뉴스레터</h3><p data-k="b3_d">현장 관세사가 정리한 최신 제도 변화와 실무 포인트.</p><span class="more" data-k="more">자세히 보기</span></a>
+ </div>
+</section>
+
+<section class="band" id="solution">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="s_t">업종을 알면 관세가 보입니다</h2><p class="lead" data-k="s_d">업종별로 반복되는 관세 리스크와, 그에 맞춘 W의 서비스 조합을 확인하세요.</p></div><a class="more" href="#diag" data-k="s_m">우리 회사 AI 사전진단</a></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ind" id="indPanel" role="tabpanel">
+   <div><h3 data-k="s_i">자주 겪는 이슈</h3><ul id="indIssues"></ul></div>
+   <div><h3 data-k="s_c">W의 서비스 조합</h3><div class="chips" id="indChips"></div></div>
+  </div>
+  <p class="note" data-k="s_note">업종 분류와 이슈 문구는 시안용 예시입니다.</p>
+ </div>
+</section>
+
+<section class="band dg" id="diag">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="d_t">AI 관세통상 통합 사전진단</h2><p class="lead" data-k="d_d">정식 서비스에 앞서 기업 정보를 입력하면, 통관·관세환급·FTA·관세조사 대비·AEO 중 어떤 서비스로 가장 큰 혜택을 볼 수 있을지 AI가 바로 추천합니다.</p></div></div>
+  <div class="dgw">
+   <form class="dgf" id="dgf"></form>
+   <div class="dgr" id="dgr" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="v_t">5대 주요 서비스</h2><p class="lead" data-k="v_d">통합솔루션을 이루는 다섯 가지 전문 서비스입니다. 필요한 서비스만 따로 의뢰하실 수도 있습니다.</p></div></div>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section class="band oc" id="oneclear">
+ <div class="wrap">
+  <div>
+   <h2>W1 OneClear</h2>
+   <p class="lead" data-k="o_d">수출입통관부터 AEO, FTA까지. 고객사와 W가 진행 중인 모든 프로젝트를 하나의 화면에서 실시간으로 공유하는 파트너 맞춤 플랫폼입니다.</p>
+   <ul>
+    <li><b data-k="o1">프로젝트별 실시간 현황</b><span data-k="o1d">통관, AEO, FTA, 환급 프로젝트마다 단계와 진행률을 고객사와 함께 봅니다.</span></li>
+    <li><b data-k="o2">자료와 일정을 한곳에서</b><span data-k="o2d">요청 자료, 제출 서류, 다음 일정을 프로젝트 단위로 정리해 공유합니다.</span></li>
+    <li><b data-k="o3">담당 전문가와 바로 소통</b><span data-k="o3d">프로젝트 안에서 담당 관세사와 의견을 주고받아 메일 왕복을 줄입니다.</span></li>
+   </ul>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn p" href="#contact" data-k="o_b1">파트너 도입 문의</a><a class="btn g" href="https://w1oneclear.github.io/oneclear/" data-k="o_b2">플랫폼 바로가기</a></div>
+   <p class="note" data-k="o_note">기능 설명은 시안용 예시이며 실제 기능에 맞춰 확정합니다.</p>
+  </div>
+  <div class="mock" aria-label="W1 OneClear 화면 예시">
+   <div class="top"><i></i><i></i><i></i>&nbsp;W1 OneClear<em data-k="m_p">파트너 대시보드 예시</em></div>
+   <div class="kpis"><div><small data-k="m1">진행 중 프로젝트</small><b>4</b></div><div><small data-k="m2">이번 달 통관</small><b>128</b></div><div><small data-k="m3">요청 자료</small><b>2</b></div></div>
+   <div class="pj">
+    <div><b data-k="r1">AEO 종합심사 대응</b><span class="st" data-k="st_p">진행</span><span class="pg"><i style="width:65%"></i></span><small data-k="r1s">내부통제 증빙 검토 · 65%</small></div>
+    <div><b data-k="r2">FTA 원산지 검증 대응</b><span class="st w" data-k="st_w">자료 요청</span><span class="pg"><i style="width:40%"></i></span><small data-k="r2s">한-EU · 원산지 소명자료 요청 · 40%</small></div>
+    <div><b data-k="r3">수출입통관</b><span class="st d" data-k="st_d">정상</span><span class="pg"><i style="width:100%"></i></span><small data-k="r3s">이번 달 128건 수리 · 지연 0건</small></div>
+    <div><b data-k="r4">관세환급 프로젝트</b><span class="st" data-k="st_p">진행</span><span class="pg"><i style="width:25%"></i></span><small data-k="r4s">소요량 산정 · 25%</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="a_t">W의 경쟁력은 사람입니다</h2><p class="lead" data-k="a_d">관세청, 회계법인, 국제원산지정보원, 글로벌 포워더, 로펌 출신 전문가가 하나의 팀(ONE-FIRM)으로 일합니다.</p></div></div>
+  <div class="str">
+   <div class="msg">
+    <blockquote data-k="c_q">“관세는 비용이 아니라 전략입니다. 고객의 어려움을 함께 고민하는 현명한 해결사가 되겠습니다.”</blockquote>
+    <p data-k="c_p">W는 World Wide Wise Solution, 관세통상 문제의 현명한 해결사를 뜻합니다. 통관 하나에도 컨설팅 경험이 풍부한 관세사가 직접 책임지는 것, 그것이 W가 일하는 방식입니다.</p>
+    <p class="by"><span style="margin:0;color:inherit" data-k="c_n">정민규</span><span data-k="c_r">대표이사</span></p>
+   </div>
+   <div class="nums">
+    <div><b data-k="n1">10년+</b><span data-k="n1d">2014년 창립, 2024년 10주년</span></div>
+    <div><b data-k="n2">약 1,000개사</b><span data-k="n2d">관세법인 더블유와 함께한 파트너</span></div>
+    <div><b data-k="n3">4개 거점</b><span data-k="n3d">서울 · 인천 송도 · 광주 · 여수</span></div>
+    <div><b data-k="n4">ONE-FIRM</b><span data-k="n4d">관세사·회계사·세무사·변호사 협업</span></div>
+   </div>
+  </div>
+  <p class="note" data-k="a_note">대표 메시지와 수치는 확인 후 확정합니다.</p>
+ </div>
+</section>
+
+<section class="band" id="experts" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="e_t">W의 전문가</h2><p class="lead" data-k="e_d">세관장 출신 고문단과 관세사, 국제변호사, AEO·ISO 전문가가 각 분야에서 고객사를 직접 맡습니다.</p></div></div>
+  <div class="ceo">
+   <div><span class="role" data-k="ceo_r">대표이사 / Leader</span><h3 data-k="c_n2">정민규</h3><span class="q" data-k="ceo_q">관세사</span></div>
+   <ul>
+    <li data-k="cl1">前 삼일회계법인 국제조세팀(2007~2011)</li>
+    <li data-k="cl2">前 PwC 관세법인 설립 등기이사(2011~2012)</li>
+    <li data-k="cl3">現 산업통상자원부 월간통상 편집위원(2021~)</li>
+    <li data-k="cl4">現 세관 관세심사위원·특허심사위원·납세심사위원</li>
+    <li data-k="cl5">관세청장 표창('17, '25), 부총리·기획재정부장관 표창('20)</li>
+    <li data-k="cl6">산업통상자원부장관 단체 표창('21)</li>
+    <li data-k="cl7">『관세평가』, 『FTA 실무』, 『FTA 따라하기』 저자</li>
+    <li data-k="cl8">성균관대 경영학·정보통신공학 학사, 한남대 경영학 박사 수료</li>
+   </ul>
+  </div>
+  <div class="exp" id="exp"></div>
+  <p class="note" data-k="e_note">현 홈페이지 KEY MEMBER 기준입니다. 영문·일문 이름 표기는 본인 확인 후 확정합니다.</p>
+ </div>
+</section>
+
+<section class="band" id="insight" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="head"><div><h2 data-k="i_t">관세통상 인사이트</h2><p class="lead" data-k="i_d">제도 변화와 실무 포인트를 W의 전문가가 정리합니다.</p></div><a class="more" href="#insight" data-k="i_m">인사이트 전체 보기</a></div>
+  <div class="ins" id="ins"></div>
+ </div>
+</section>
+
+<section class="band cta2" id="contact">
+ <div class="wrap">
+  <div><h2 data-k="t_t">수출입 리스크, 지금 진단받으세요</h2><p data-k="t_d">업종과 현재 상황을 알려주시면 담당 전문가가 1영업일 안에 연락드립니다.</p></div>
+  <a class="btn" href="#contact" data-k="t_b">상담 신청하기</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div>
+    <img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto">
+    <div class="addr">
+     <span data-k="ad1">본사 · 서울특별시 강남구 학동로 209 나동 4층</span>
+     <span data-k="ad2">경인 · 인천광역시 연수구 인천타워대로 323 송도센트로드 A동 1618호</span>
+     <span data-k="ad3">호남(광주) · 광주광역시 북구 첨단과기로 208번길 43-10 마루힐IBC 522호</span>
+     <span data-k="ad4">호남(여수) · 전라남도 여수시 공화남1길 33 3층</span>
+     <span>Tel 02-541-5444 · Fax 02-541-5441</span>
+    </div>
+   </div>
+   <div><h5 data-k="f1">회사</h5><ul id="f1"></ul></div>
+   <div><h5 data-k="f2">서비스</h5><ul id="f2"></ul></div>
+   <div><h5 data-k="f3">고객지원</h5><ul id="f3"></ul></div>
+  </div>
+  <div class="fam" aria-label="패밀리 사이트">
+   <a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="#top" data-k="fam_b">관세법인 더블유 블로그</a><a href="https://www.youtube.com/channel/UCe0hdz9pe5p4RsiwwmERf8A" data-k="fam_y">유튜브 WTV</a></div>
+  <div class="copy"><span>© 2026 W Customs &amp; Trade Law Firm. All rights reserved.</span><a href="#top" data-k="pp">개인정보처리방침</a><a href="#top" data-k="tos">이용약관</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const L3=(ko,en,ja)=>({ko,en,ja});
+const menu=[
+ {k:L3('회사소개','About','会社案内'),d:L3('W는 관세통상 전 분야에 능통한 2세대 관세법인입니다.','A second-generation customs firm fluent in every field of customs and trade.','関税・通商の全分野に精通した第二世代の関税法人です。'),i:[L3('인사말·비전','Message & vision','ご挨拶・ビジョン'),L3('W의 경쟁력','Why W','Wの強み'),L3('연혁','History','沿革'),L3('조직도','Organization','組織図'),L3('오시는 길','Locations','アクセス')],h:'company.html'},
+ {k:L3('통합솔루션','Total Solution','トータルソリューション'),d:L3('수출입 업종별 기업을 위한 관세통상 통합솔루션.','Integrated customs and trade solutions by industry.','輸出入の業種別企業のための関税・通商トータルソリューション。'),i:[L3('통합솔루션 개요','Overview','概要'),L3('업종별 솔루션','By industry','業種別ソリューション'),L3('업종별 대응 사례','Cases','対応事例'),L3('AI 통합 사전진단','AI pre-diagnosis','AI総合事前診断')],h:'solution.html'},
+ {k:L3('주요 서비스','Services','主要サービス'),d:L3('통합솔루션을 이루는 5대 전문 서비스.','Five specialist services behind the solution.','ソリューションを支える5つの専門サービス。'),i:[L3('수출입 통관','Import & export clearance','輸出入通関'),L3('관세조사·자율심사','Customs audit & self-assessment','関税調査・自律審査'),L3('관세환급','Duty drawback','関税還付'),L3('FTA','FTA','FTA'),L3('AEO','AEO','AEO')],h:'services.html'},
+ {k:L3('W1 OneClear','W1 OneClear','W1 OneClear'),d:L3('통관부터 AEO·FTA까지 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.','A partner platform that shares every project, from clearance to AEO and FTA, in real time.','通関からAEO・FTAまで、プロジェクトごとにリアルタイムで共有するパートナー専用プラットフォーム。'),i:[L3('플랫폼 소개','Platform','プラットフォーム紹介'),L3('파트너사 맞춤 기능','Partner features','パートナー向け機能'),L3('도입 절차','Onboarding','導入の流れ'),L3('파트너 문의','Partner inquiry','パートナーお問い合わせ')],h:'oneclear.html'},
+ {k:L3('전문가','People','専門家'),d:L3('대표이사와 W의 주요 전문가를 소개합니다.','Meet our CEO and key members.','代表取締役とWの主要メンバーをご紹介します。'),i:[L3('대표이사 메시지','Message from the CEO','代表メッセージ'),L3('주요 전문가','Key members','主要メンバー'),L3('조직도','Organization','組織図')],h:'company.html#members'},
+ {k:L3('인사이트·문의','Insights & Contact','インサイト・お問い合わせ'),d:L3('관세통상 뉴스와 상담 신청.','Customs news and consultations.','関税・通商ニュースとご相談。'),i:[L3('관세통상 뉴스','Trade news','関税・通商ニュース'),L3('제도 해설·실무 가이드','Guides','制度解説・実務ガイド'),L3('언론보도·공지','Press & notices','プレス・お知らせ'),L3('상담 신청','Contact us','ご相談お申込み')],h:'#insight'}
+];
+const svc=[
+ {t:L3('수출입 통관','Import & Export Clearance','輸出入通関'),d:L3('단순 입력이 아닌, 컨설팅 경험을 갖춘 관세사가 세관 신고를 직접 주도합니다.','Licensed customs brokers with consulting experience lead every declaration, not data-entry staff.','コンサルティング経験を持つ関税士が申告を直接主導します。'),p:'M6 30h32M10 30V16h24v14M16 16V10h12v6M4 36h36'},
+ {t:L3('관세조사·자율심사','Customs Audit & Self-Assessment','関税調査・自律審査'),d:L3('심사 진행 상황별 시나리오를 미리 세워 능동적이고 전략적으로 대응합니다.','We plan scenarios for each stage of an audit and respond proactively.','審査の段階ごとにシナリオを立て、能動的かつ戦略的に対応します。'),p:'M20 6a12 12 0 1 0 0 24a12 12 0 1 0 0-24M29 29l9 9M14 18l4 4 8-8'},
+ {t:L3('관세환급','Duty Drawback','関税還付'),d:L3('놓치고 있던 환급과 과다 납부 세액을 찾아 돌려드립니다.','We find drawback and overpaid duties you may be missing.','見落としがちな還付と過納税額を見つけ出します。'),p:'M8 22a14 14 0 1 1 4 10M8 34V22h12M22 14v12h8'},
+ {t:L3('FTA','FTA','FTA'),d:L3('원산지 판정과 검증 대응까지, 약 1,000여 개 기업 컨설팅 경험으로 협정 혜택을 극대화합니다.','From origin determination to verification, backed by FTA work for about 1,000 companies.','原産地判定から検証対応まで、約1,000社のコンサル経験で協定の恩恵を最大化します。'),p:'M22 4a18 18 0 1 0 0 36a18 18 0 1 0 0-36M4 22h36M22 4c-8 10-8 26 0 36M22 4c8 10 8 26 0 36'},
+ {t:L3('AEO','AEO Certification','AEO認証'),d:L3('관세청 공인 종합인증 AEO의 신규 취득부터 종합심사, 사후관리까지 함께합니다.','From first AEO certification to renewal reviews and ongoing compliance.','AEO認証の新規取得から総合審査、事後管理まで伴走します。'),p:'M22 4l15 6v10c0 10-6 16-15 20C13 36 7 30 7 20V10zM15 21l5 5 9-10'}
+];
+const ind=[
+ {t:L3('제조·전자','Manufacturing & Electronics','製造・電子'),i:[L3('부품·원자재 수입의 품목분류와 세율 리스크','HS classification and duty risk on parts and materials','部品・原材料輸入の品目分類と税率リスク'),L3('수출품 원산지 관리와 FTA 검증 대응','Origin management and FTA verification for exports','輸出品の原産地管理とFTA検証対応'),L3('소요량 기반 관세환급 누락','Missed drawback on bills of materials','所要量ベースの関税還付漏れ')],c:[0,3,2,4]},
+ {t:L3('소비재·패션','Consumer Goods & Fashion','消費財・ファッション'),i:[L3('다품종 소량 수입의 과세가격 신고','Customs valuation for many small shipments','多品種少量輸入の課税価格申告'),L3('K-패션·뷰티 수출 시 국가별 원산지 요건','Country origin rules for K-fashion and beauty exports','Kファッション・ビューティー輸出の国別原産地要件'),L3('로열티·수수료의 과세가격 포함 여부','Royalties and fees in customs value','ロイヤルティ・手数料の課税価格算入')],c:[0,1,3]},
+ {t:L3('식품·농수산','Food & Agri-Fishery','食品・農水産'),i:[L3('검역·요건확인 대상 품목의 통관 지연','Delays on items subject to quarantine checks','検疫・要件確認品目の通関遅延'),L3('할당관세·조정관세 적용 판단','Applying tariff quotas and adjustment duties','割当関税・調整関税の適用判断'),L3('원산지 표시 위반 리스크','Country-of-origin marking risk','原産地表示違反リスク')],c:[0,3,1]},
+ {t:L3('화학·에너지','Chemicals & Energy','化学・エネルギー'),i:[L3('혼합물 품목분류 분쟁','Classification disputes on mixtures','混合物の品目分類紛争'),L3('대규모 수입 건의 관세조사 대비','Audit readiness for high-value imports','大型輸入案件の関税調査対策'),L3('공급망 안전관리와 AEO 유지','Supply-chain security and keeping AEO','サプライチェーン安全管理とAEO維持')],c:[1,4,0]},
+ {t:L3('유통·이커머스','Retail & E-commerce','流通・EC'),i:[L3('해외직구·특송 통관 구조 설계','Designing express and cross-border clearance','越境EC・特送通関の設計'),L3('병행수입과 지식재산권 통관 보류','Parallel imports and IP holds at customs','並行輸入と知的財産権による通関保留'),L3('물류 거점별 통관 비용 최적화','Optimizing clearance cost by hub','物流拠点別の通関コスト最適化')],c:[0,2,1]}
+];
+const M=(t,n,q,l)=>({t,n,q,l});
+const exp=[
+ M(L3('수석상임고문','Chief Advisor','首席常任顧問'),L3('제영광','Young-kwang Je','チェ・ヨングァン'),L3('관세사','Licensed customs broker','関税士'),[L3('前 부산본부세관장','Former Head, Busan Main Customs','元 釜山本部税関長'),L3('前 한국관세사회 상근 부회장','Former Executive Vice President, Korea Customs Brokers Association','元 韓国関税士会 常勤副会長'),L3('대통령 홍조근정훈장(\'19)','Order of Service Merit, Red Stripes (2019)','紅條勤政勲章(2019年)')]),
+ M(L3('명예고문','Advisor','名誉顧問'),L3('김두기','Doo-ki Kim','キム・ドゥギ'),'',[L3('前 국제원산지정보원장','Former President, Korea Origin Information Institute','元 国際原産地情報院長'),L3('前 인천·광주본부세관장','Former Head, Incheon and Gwangju Main Customs','元 仁川・光州本部税関長')]),
+ M(L3('명예고문','Advisor','名誉顧問'),L3('조계환','Kye-hwan Cho','チョ・ゲファン'),'',[L3('경인본부','Gyeongin Office','京仁本部'),L3('前 안산세관장, 前 용당세관장','Former Head, Ansan and Yongdang Customs','元 安山税関長、元 龍塘税関長')]),
+ M(L3('고문','Advisor','顧問'),L3('심재희','Jae-hee Shim','シム・ジェヒ'),L3('관세사','Licensed customs broker','関税士'),[L3('호남본부(여수)','Honam Office (Yeosu)','湖南本部(麗水)'),L3('前 경남서부세관장, 前 사천세관장','Former Head, West Gyeongnam and Sacheon Customs','元 慶南西部税関長、元 泗川税関長')]),
+ M(L3('전무','Managing Director','専務'),L3('김태윤','Tae-yoon Kim','キム・テユン'),L3('관세사','Licensed customs broker','関税士'),[L3('Advisory Group','Advisory Group','Advisory Group'),L3('前 쉥커코리아 통관팀장','Former Clearance Team Lead, Schenker Korea','元 シェンカーコリア 通関チーム長'),L3('부총리 겸 기획재정부장관 표창(\'24)','Deputy Prime Minister’s Commendation (2024)','副総理兼企画財政部長官表彰(2024年)')]),
+ M(L3('상무','Director','常務'),L3('유재문','Jae-moon Yoo','ユ・ジェムン'),L3('관세사','Licensed customs broker','関税士'),[L3('Compliance Service Group','Compliance Service Group','Compliance Service Group'),L3('관세청장 표창(\'21)','Korea Customs Commissioner’s Commendation (2021)','関税庁長表彰(2021年)')]),
+ M(L3('본부장','Managing Director','本部長'),L3('이지영','Ji-young Lee','イ・ジヨン'),L3('관세사','Licensed customs broker','関税士'),[L3('영남지역본부 본부대표','Head, Yeongnam Regional Office','嶺南地域本部 本部代表'),L3('前 해동합동관세사무소 공동대표','Former Co-Representative, Haedong Customs Office','元 海東合同関税事務所 共同代表')]),
+ M(L3('이사','Director','理事'),L3('진민형','Min-hyung Jin','チン・ミニョン'),L3('관세사','Licensed customs broker','関税士'),[L3('Advisory Group, 호남본부(광주)','Advisory Group, Honam Office (Gwangju)','Advisory Group、湖南本部(光州)'),L3('관세청장 표창(\'24)','Korea Customs Commissioner’s Commendation (2024)','関税庁長表彰(2024年)')]),
+ M(L3('이사','Director','理事'),L3('정시겸','Si-gyeom Jeong','チョン・シギョム'),L3('ISO 심사위원 · AEO 컨설턴트','ISO auditor · AEO consultant','ISO審査員 · AEOコンサルタント'),[L3('Advisory Group 인증요건팀장','Head, Certification Requirements Team, Advisory Group','Advisory Group 認証要件チーム長'),L3('ISO 심사위원(9001·14001·27001·37001·45001)','ISO auditor (9001, 14001, 27001, 37001, 45001)','ISO審査員(9001・14001・27001・37001・45001)')]),
+ M(L3('책임','Manager','責任'),L3('윤영원','Young-won Yoon','ユン・ヨンウォン'),L3('관세사','Licensed customs broker','関税士'),[L3('Consulting Service Team 팀장','Lead, Consulting Service Team','Consulting Service Team チーム長'),L3('前 관세법인 에이스','Formerly at ACE Customs','元 関税法人エース')]),
+ M(L3('전문위원','Legal Advisor','専門委員'),L3('윤수현','Soo-hyun Yoon','ユン・スヒョン'),L3('국제변호사','International lawyer','国際弁護士'),[L3('법률고문','Legal counsel','法律顧問'),L3('前 삼성물산 선임변호사','Former Senior Counsel, Samsung C&T','元 サムスン物産 シニア弁護士'),L3('前 삼일회계법인 국제조세팀','Formerly International Tax, Samil PwC','元 サムイル会計法人 国際租税チーム')]),
+ M(L3('선임','Associate','シニアアソシエイト'),L3('홍도연','Do-yeon Hong','ホン・ドヨン'),L3('관세사 자격자','Customs broker qualified','関税士資格者'),[L3('Consulting Service Team','Consulting Service Team','Consulting Service Team')]),
+ M(L3('선임','Associate','シニアアソシエイト'),L3('권가영','Ga-young Kwon','クォン・ガヨン'),L3('관세사 자격자','Customs broker qualified','関税士資格者'),[L3('Compliance Service Group','Compliance Service Group','Compliance Service Group')]),
+ M(L3('선임','Associate','シニアアソシエイト'),L3('유승연','Seung-yeon Yoo','ユ・スンヨン'),L3('관세사 자격자','Customs broker qualified','関税士資格者'),[L3('Consulting Service Team','Consulting Service Team','Consulting Service Team')])
+];
+const ins=[
+ {c:L3('뉴스레터','Newsletter','ニュースレター'),t:L3('[월간관세통상] 관세법인 더블유 뉴스레터','[Monthly] W Customs newsletter','[月刊関税通商] 関税法人ダブリュー ニュースレター'),dt:'2026-09-07',big:1},
+ {c:L3('가이드','Guide','ガイド'),t:L3('K-패션 수출 가이드','K-fashion export guide','Kファッション輸出ガイド'),dt:'2025-04-28'},
+ {c:L3('공지','Notice','お知らせ'),t:L3('관세법인 더블유 창립 10주년','W Customs marks its 10th anniversary','関税法人ダブリュー創立10周年'),dt:'2024-10-15'}
+];
+const T={en:{brand:'W Customs & Trade Law Firm',cta:'Contact us',draft:'Draft design. Figures, copy and people are placeholders until confirmed.',h_t:'Integrated customs &amp; trade solutions<br>for every import-export industry',h_d:'From clearance to audits, drawback, FTA and AEO. Customs specialists who know your industry solve your risks as one team.',h_b1:'Request a diagnosis',h_b2:'Solutions by industry',b1_s:'Flagship service',b1_t:'Total solutions by industry',b1_d:'Electronics, consumer goods, food, chemicals, e-commerce: we diagnose each industry’s customs issues and combine clearance, audits, drawback, FTA and AEO into one plan.',more:'Learn more',b2_s:'Partner platform',b2_d:'A tailored customs and trade platform designed by W for its partners.',b3_s:'Insights',b3_t:'Monthly customs newsletter',b3_d:'Regulatory changes and practical points from our brokers.',s_t:'Know the industry, see the duty',s_d:'See the customs risks that recur in your industry and the services W combines for them.',s_m:'Get your company diagnosed',s_i:'Common issues',s_c:'W’s service mix',s_note:'Industry groups and issues are sample copy.',v_t:'Five core services',v_d:'The specialist services behind our total solution. Each can also be engaged on its own.',o_d:'A partner platform designed by W. See your import-export work on one screen and talk to your dedicated broker directly.',o1:'Your trade at a glance',o1d:'Track declarations, duties paid and status in real time.',o2:'Drawback & FTA alerts',o2d:'Get notified of drawback and preferential-rate opportunities first.',o3:'Direct line to your broker',o3d:'Handle document requests and questions inside the platform.',o_b1:'Become a partner',o_b2:'Open the platform',o_note:'Feature copy is sample text, to be confirmed.',m_p:'Partner dashboard sample',m1:'Declarations this month',m2:'In progress',m3:'Drawback expected',r1:'Import · electronic parts',r2:'Export · cosmetics',r3:'FTA origin review',r3b:'Korea–EU',r4:'Drawback claim',r4b:'BOM',st_d:'Cleared',st_p:'In progress',st_w:'Docs needed',a_t:'Our edge is our people',a_d:'Specialists from Korea Customs, Big Four firms, the Korea Origin Institute, global forwarders and law firms work as ONE-FIRM.',c_q:'“Customs is not a cost but a strategy. We will be the wise solver who works through our clients’ challenges with them.”',c_p:'W stands for World Wide Wise Solution. Even a single declaration is owned by a broker with deep consulting experience. That is how W works.',c_n:'Min-gyu Jeong',c_r:'Managing Partner',n1:'10+ years',n1d:'Founded 2014, 10th anniversary in 2024',n2:'~1,000',n2d:'Companies our specialists advised on FTA',n3:'4 offices',n3d:'Seoul · Songdo · Gwangju · Yeosu',n4:'ONE-FIRM',n4d:'Brokers, CPAs, tax advisors and lawyers',a_note:'Message and figures to be confirmed.',e_t:'Our specialists',e_d:'Introduced by credentials, not photos. Each practice lead looks after clients directly.',e_m:'All specialists',e_note:'Names and careers will follow the confirmed roster.',i_t:'Customs & trade insights',i_d:'Regulatory changes and practical points from W’s specialists.',i_m:'All insights',t_t:'Get your import-export risks diagnosed',t_d:'Tell us your industry and situation. A specialist will reply within one business day.',t_b:'Contact us',ad1:'HQ · 4F, Bldg B, 209 Hakdong-ro, Gangnam-gu, Seoul',ad2:'Gyeongin · #1618 A-dong, 323 Incheon Tower-daero, Yeonsu-gu, Incheon',ad3:'Honam (Gwangju) · #522, 43-10 Cheomdangwagi-ro 208beon-gil, Buk-gu, Gwangju',ad4:'Honam (Yeosu) · 3F, 33 Gonghwanam 1-gil, Yeosu, Jeollanam-do',f1:'Company',f2:'Services',f3:'Support',fam5:'e-Document Center',pp:'Privacy policy',tos:'Terms of use',h_tag:'Customs &amp; Trade Total Solution'},
+ja:{brand:'関税法人ダブリュー',cta:'ご相談',draft:'デザイン案です。数値・文言・専門家情報は確定前の例です。',h_t:'輸出入の業種別企業のための<br>関税・通商トータルソリューション',h_d:'通関から関税調査・自律審査、関税還付、FTA、AEOまで。業種を熟知した関税の専門家がワンチームで企業の関税リスクを解決します。',h_b1:'総合診断のお申込み',h_b2:'業種別ソリューション',b1_s:'代表サービス',b1_t:'業種別 関税・通商トータルソリューション',b1_d:'製造・電子から消費財、食品、化学、ECまで。業種ごとに異なる関税課題を診断し、通関・審査・還付・FTA・AEOを一つの計画にまとめます。',more:'詳しく見る',b2_s:'パートナープラットフォーム',b2_d:'関税法人ダブリューが設計したパートナー企業専用の関税・通商プラットフォーム。',b3_s:'インサイト',b3_t:'月刊 関税通商ニュースレター',b3_d:'現場の関税士がまとめた最新の制度変更と実務ポイント。',s_t:'業種を知れば、関税が見える',s_d:'業種ごとに繰り返される関税リスクと、それに合わせたWのサービスの組み合わせをご確認ください。',s_m:'自社の総合診断を受ける',s_i:'よくある課題',s_c:'Wのサービス構成',s_note:'業種分類と課題の文言はデザイン用の例です。',v_t:'5つの主要サービス',v_d:'トータルソリューションを構成する5つの専門サービスです。個別のご依頼も可能です。',o_d:'関税法人ダブリューが設計したパートナー向けプラットフォーム。輸出入業務を一画面で確認し、担当関税士とすぐにやり取りできます。',o1:'輸出入状況をひと目で',o1d:'申告件数、納付税額、進捗をリアルタイムで確認できます。',o2:'還付・FTAのお知らせ',o2d:'見落としがちな還付と協定税率の適用機会を先にお知らせします。',o3:'担当関税士と直接やり取り',o3d:'資料依頼や質疑応答をプラットフォーム内で処理します。',o_b1:'パートナー導入のお問い合わせ',o_b2:'プラットフォームへ',o_note:'機能説明はデザイン用の例で、実際の機能に合わせて確定します。',m_p:'パートナーダッシュボード例',m1:'今月の申告',m2:'進行中',m3:'還付見込み',r1:'輸入申告 · 電子部品',r2:'輸出申告 · 化粧品',r3:'FTA原産地確認',r3b:'韓-EU',r4:'関税還付申請',r4b:'所要量',st_d:'受理',st_p:'進行中',st_w:'資料依頼',a_t:'Wの強みは人です',a_d:'関税庁、会計法人、国際原産地情報院、グローバルフォワーダー、法律事務所出身の専門家がワンファームとして働きます。',c_q:'「関税はコストではなく戦略です。お客様の課題を共に考える賢明な解決者でありたいと考えています。」',c_p:'WはWorld Wide Wise Solution、関税・通商問題の賢明な解決者を意味します。一件の通関にもコンサル経験豊富な関税士が直接責任を持つ。それがWの働き方です。',c_n:'鄭珉圭',c_r:'代表関税士',n1:'10年以上',n1d:'2014年創立、2024年に10周年',n2:'約1,000社',n2d:'所属専門家のFTAコンサル実績',n3:'4拠点',n3d:'ソウル · 仁川松島 · 光州 · 麗水',n4:'ONE-FIRM',n4d:'関税士・会計士・税理士・弁護士の協業',a_note:'代表メッセージと数値は確認後に確定します。',e_t:'分野別の専門家',e_d:'写真ではなく資格と経歴でご紹介します。各分野のリーダーがお客様を直接担当します。',e_m:'専門家一覧',e_note:'氏名・経歴は確定した名簿を受けて反映します。',i_t:'関税・通商インサイト',i_d:'制度変更と実務ポイントをWの専門家が解説します。',i_m:'インサイト一覧',t_t:'輸出入リスク、今すぐ診断を',t_d:'業種と現状をお知らせいただければ、担当専門家が1営業日以内にご連絡します。',t_b:'ご相談のお申込み',ad1:'本社 · ソウル特別市江南区鶴洞路209 ナ棟4階',ad2:'京仁 · 仁川広域市延寿区仁川タワー大路323 松島セントロードA棟1618号',ad3:'湖南(光州) · 光州広域市北区尖端科技路208番ギル43-10 マルヒルIBC 522号',ad4:'湖南(麗水) · 全羅南道麗水市共和南1ギル33 3階',f1:'会社',f2:'サービス',f3:'サポート',fam5:'電子文書本部',pp:'個人情報保護方針',tos:'利用規約',h_tag:'Customs &amp; Trade Total Solution'}};
+
+Object.assign(T.en,{b2_d:'A partner platform that shares every project with you in real time, from clearance to AEO and FTA.',o_d:'From import-export clearance to AEO and FTA. A partner platform where you and W share every ongoing project on one screen, in real time.',o1:'Live status for every project',o1d:'Follow each clearance, AEO, FTA and drawback project by stage and progress, together with us.',o2:'Documents and deadlines in one place',o2d:'Requested documents, submissions and next steps, organized and shared project by project.',o3:'Talk to your specialist in context',o3d:'Exchange comments with your broker inside the project and cut the email back-and-forth.',m1:'Active projects',m2:'Clearances this month',m3:'Documents requested',r1:'AEO renewal review',r1s:'Reviewing internal-control evidence · 65%',r2:'FTA origin verification',r2s:'Korea–EU · origin documents requested · 40%',r3:'Import & export clearance',r3s:'128 cleared this month · 0 delays',r4:'Duty drawback project',r4s:'Calculating bill of materials · 25%',st_d:'On track',n2:'~1,000',n2d:'Partner companies that have worked with W',e_t:'W’s people',e_d:'Advisors who once headed Korean customs houses, licensed brokers, an international lawyer and AEO/ISO specialists each look after clients directly.',e_note:'Based on the KEY MEMBER page of the current site. English and Japanese name spellings to be confirmed by each person.',ceo_r:'CEO / Leader',c_n2:'Min-kyu Cheong',c_n:'Min-kyu Cheong',c_r:'CEO',ceo_q:'Licensed customs broker',cl1:'Formerly International Tax, Samil PwC (2007–2011)',cl2:'Founding board director, PwC Customs (2011–2012)',cl3:'Editorial board, Monthly Trade, Ministry of Trade, Industry and Energy (2021–)',cl4:'Customs valuation, patent and tax review committees at Korean customs houses',cl5:'Korea Customs Commissioner’s Commendations (2017, 2025); Deputy Prime Minister’s Commendation (2020)',cl6:'Minister of Trade, Industry and Energy group commendation (2021)',cl7:'Author of books on customs valuation and FTA practice',cl8:'BBA and BEng, Sungkyunkwan University; PhD coursework in Business, Hannam University'});
+Object.assign(T.ja,{b2_d:'通関からAEO・FTAまで、お客様とプロジェクトごとにリアルタイムで共有するパートナー専用プラットフォーム。',o_d:'輸出入通関からAEO、FTAまで。お客様とWが進めるすべてのプロジェクトを一つの画面でリアルタイムに共有するパートナー専用プラットフォームです。',o1:'プロジェクトごとのリアルタイム状況',o1d:'通関、AEO、FTA、還付の各プロジェクトの段階と進捗をお客様と一緒に確認できます。',o2:'資料と日程を一か所に',o2d:'依頼資料、提出書類、次の予定をプロジェクト単位で整理して共有します。',o3:'担当専門家とすぐにやり取り',o3d:'プロジェクト内で担当関税士と意見を交わし、メールの往復を減らします。',m1:'進行中のプロジェクト',m2:'今月の通関',m3:'依頼中の資料',r1:'AEO総合審査対応',r1s:'内部統制の証憑確認 · 65%',r2:'FTA原産地検証対応',r2s:'韓-EU · 原産地証明資料を依頼中 · 40%',r3:'輸出入通関',r3s:'今月128件受理 · 遅延0件',r4:'関税還付プロジェクト',r4s:'所要量の算定 · 25%',st_d:'順調',n2:'約1,000社',n2d:'関税法人ダブリューと歩んだパートナー企業',e_t:'Wの専門家',e_d:'税関長経験者の顧問団、関税士、国際弁護士、AEO・ISOの専門家が、各分野でお客様を直接担当します。',e_note:'現行サイトのKEY MEMBERに基づいています。英文・和文の氏名表記はご本人の確認後に確定します。',ceo_r:'代表取締役 / Leader',c_n2:'チョン・ミンギュ',c_n:'チョン・ミンギュ',c_r:'代表取締役',ceo_q:'関税士',cl1:'元 サムイル会計法人(PwC)国際租税チーム(2007〜2011)',cl2:'元 PwC関税法人 設立登記理事(2011〜2012)',cl3:'現 産業通商資源部「月刊通商」編集委員(2021〜)',cl4:'現 税関の関税審査委員・特許審査委員・納税審査委員',cl5:'関税庁長表彰(2017・2025年)、副総理兼企画財政部長官表彰(2020年)',cl6:'産業通商資源部長官 団体表彰(2021年)',cl7:'著書に『関税評価』『FTA実務』など',cl8:'成均館大学 経営学・情報通信工学 学士、韓南大学 経営学博士課程修了'});
+
+const Q=[
+ {id:'flow',l:L3('거래 형태','Trade type','取引形態'),o:[L3('수입 위주','Mostly imports','輸入中心'),L3('수출 위주','Mostly exports','輸出中心'),L3('수출입 모두','Both','輸出入とも')]},
+ {id:'size',l:L3('연간 수출입 규모','Annual trade volume','年間の輸出入規模'),o:[L3('10억 원 미만','Under KRW 1bn','10億ウォン未満'),L3('10억~100억 원','KRW 1–10bn','10億〜100億ウォン'),L3('100억~1,000억 원','KRW 10–100bn','100億〜1,000億ウォン'),L3('1,000억 원 이상','KRW 100bn+','1,000億ウォン以上')]},
+ {id:'fta',l:L3('FTA 체결국과 거래하나요?','Do you trade with FTA partner countries?','FTA締約国と取引していますか？'),o:[L3('예','Yes','はい'),L3('아니오','No','いいえ'),L3('잘 모르겠음','Not sure','わからない')]},
+ {id:'origin',l:L3('원산지 증빙을 체계적으로 관리하나요?','Do you manage origin documents systematically?','原産地証明を体系的に管理していますか？'),o:[L3('관리함','Yes','管理している'),L3('일부만','Partly','一部のみ'),L3('관리하지 않음','No','管理していない')]},
+ {id:'mfg',l:L3('수입 원재료로 수출품을 생산하나요?','Do you make exports from imported materials?','輸入原材料で輸出品を生産していますか？'),o:[L3('예','Yes','はい'),L3('아니오','No','いいえ')]},
+ {id:'aeo',l:L3('AEO 인증 상태','AEO status','AEO認証の状況'),o:[L3('보유','Certified','取得済み'),L3('준비 중','Preparing','準備中'),L3('없음','None','なし')]},
+ {id:'chk',m:1,l:L3('해당하는 항목을 모두 고르세요','Select all that apply','該当する項目をすべて選択'),o:[L3('해외 본사·계열사 등 특수관계자와 거래','Related-party trade with an overseas parent or affiliate','海外本社・関連会社など特殊関係者との取引'),L3('최근 3년 내 관세조사·사후심사 경험','Customs audit in the last 3 years','直近3年以内の関税調査・事後審査'),L3('통관 지연·보류 경험','Clearance delays or holds','通関の遅延・保留'),L3('품목분류(HS) 판단이 어려운 품목','Items with uncertain HS classification','品目分類(HS)の判断が難しい品目'),L3('로열티·수수료 지급','Royalty or commission payments','ロイヤルティ・手数料の支払い')]}
+];
+const R={
+ imp:L3('수입 비중이 높아 통관 품질이 비용과 바로 연결됩니다.','With imports at the core, clearance quality drives cost.','輸入が中心のため、通関品質がコストに直結します。'),
+ delay:L3('통관 지연·보류 이력이 있어 신고 체계 점검이 필요합니다.','Past delays or holds call for a review of your declaration process.','通関の遅延・保留の履歴があり、申告体制の点検が必要です。'),
+ hs:L3('품목분류가 어려운 품목이 있어 세율 리스크가 있습니다.','Uncertain classification creates duty-rate risk.','品目分類が難しい品目があり、税率リスクがあります。'),
+ rel:L3('특수관계자 거래는 과세가격 심사의 주요 대상입니다.','Related-party transactions are a main focus of valuation audits.','特殊関係者取引は課税価格審査の主な対象です。'),
+ aud:L3('최근 조사 이력이 있어 사후 대비가 중요합니다.','A recent audit makes follow-up readiness important.','直近の調査履歴があり、事後対策が重要です。'),
+ roy:L3('로열티·수수료는 과세가격 포함 여부 검토가 필요합니다.','Royalties and fees must be checked for inclusion in customs value.','ロイヤルティ・手数料は課税価格への算入を確認する必要があります。'),
+ big:L3('수입 규모가 커 자율심사·조사 대비 효과가 큽니다.','At your import volume, audit and self-assessment readiness pays off.','輸入規模が大きく、自律審査・調査対策の効果が大きいです。'),
+ mfg:L3('수입 원재료로 수출품을 생산해 환급 대상일 가능성이 높습니다.','Exports made from imported materials are likely eligible for drawback.','輸入原材料で輸出品を生産しており、還付対象の可能性が高いです。'),
+ expb:L3('수출 규모가 커 환급 누락 시 손실이 큽니다.','At your export volume, missed drawback is costly.','輸出規模が大きく、還付漏れの損失が大きくなります。'),
+ fta1:L3('FTA 체결국과 거래해 협정세율 혜택 여지가 있습니다.','Trade with FTA partners leaves room for preferential rates.','FTA締約国との取引があり、協定税率の恩恵を受けられる余地があります。'),
+ fta2:L3('FTA 활용 가능 여부부터 확인이 필요합니다.','First confirm whether FTAs apply to your trade.','まずFTAを活用できるかの確認が必要です。'),
+ org:L3('원산지 증빙이 부족하면 검증 때 혜택이 취소될 수 있습니다.','Weak origin records can cost you the benefit at verification.','原産地証明が不十分だと、検証時に恩恵が取り消される可能性があります。'),
+ aeo0:L3('거래 규모에 비해 AEO 인증으로 얻을 통관 혜택이 큽니다.','For your trade volume, AEO certification brings large clearance benefits.','取引規模に対して、AEO認証で得られる通関上の恩恵が大きいです。'),
+ aeo1:L3('인증을 준비 중이라 컨설팅 효과가 바로 나타납니다.','You are already preparing, so consulting has immediate effect.','認証準備中のため、コンサルの効果がすぐに表れます。'),
+ aeo2:L3('보유 인증의 종합심사·사후관리가 필요합니다.','Your certification needs renewal reviews and ongoing compliance.','取得済み認証の総合審査・事後管理が必要です。'),
+ base:L3('기본 점검으로 숨은 리스크를 확인해 보세요.','A basic check can surface hidden risks.','基本点検で潜在的なリスクを確認しましょう。')
+};
+const D={d_ind:L3('업종','Industry','業種'),d_go:L3('AI 진단 결과 보기','See AI results','AI診断結果を見る'),d_e:L3('왼쪽 항목을 선택하고 진단을 시작하세요.','Answer the questions and run the diagnosis.','左の項目を選んで診断を始めてください。'),d_w:L3('AI가 입력하신 정보를 분석하고 있습니다…','AI is analyzing your answers…','AIが入力内容を分析しています…'),d_r:L3('추천 서비스','Recommended services','おすすめサービス'),d_rs:L3('혜택이 클 것으로 보이는 순서입니다.','Ranked by likely benefit.','恩恵が大きいと見込まれる順です。'),d_1:L3('1순위','Top pick','第1位'),d_c:L3('관세사 검토 요청','Ask a broker to review','関税士にレビューを依頼'),d_n:L3('AI 사전진단은 참고용이며, 최종 판단은 담당 관세사가 검토해 안내합니다. 시안의 진단 로직은 예시입니다.','The AI pre-diagnosis is for reference only; a licensed broker reviews the final assessment. The logic in this draft is a sample.','AI事前診断は参考用で、最終的な判断は担当関税士が確認してご案内します。本案の診断ロジックは例です。')};
+const ans={ind:'0',flow:'2',size:'1',fta:'0',origin:'1',mfg:'0',aeo:'2',chk:[]};let done=0,busy=0;
+function score(){
+ const f=+ans.flow,z=+ans.size,imp=f!==1,exp=f!==0,c=n=>ans.chk.includes(String(n));
+ const o=[[30+(imp?15:5)+z*3,[]],[15,[]],[5,[]],[10,[]],[20,[]]];
+ if(imp)o[0][1].push(R.imp);if(c(2)){o[0][0]+=25;o[0][1].push(R.delay)}if(c(3)){o[0][0]+=20;o[0][1].push(R.hs)}
+ if(c(0)){o[1][0]+=30;o[1][1].push(R.rel)}if(c(1)){o[1][0]+=15;o[1][1].push(R.aud)}if(c(4)){o[1][0]+=20;o[1][1].push(R.roy)}if(imp&&z>=2){o[1][0]+=z*6;o[1][1].push(R.big)}
+ if(exp&&ans.mfg==='0'){o[2][0]=55+z*8;o[2][1].push(R.mfg);if(z>=2)o[2][1].push(R.expb)}else if(exp)o[2][0]=20;
+ if(ans.fta==='0'){o[3][0]=45;o[3][1].push(R.fta1)}else if(ans.fta==='2'){o[3][0]=30;o[3][1].push(R.fta2)}
+ if(ans.fta!=='1'&&ans.origin!=='0'){o[3][0]+=ans.origin==='2'?20:10;o[3][1].push(R.org)}if(exp)o[3][0]+=10;
+ if(ans.aeo==='2'){o[4][0]=20+z*12+(f===2?8:0);if(z>=1)o[4][1].push(R.aeo0)}else if(ans.aeo==='1'){o[4][0]=70+z*5;o[4][1].push(R.aeo1)}else{o[4][0]=45;o[4][1].push(R.aeo2)}
+ return o.map((x,i)=>({i,v:Math.min(98,x[0]),r:x[1].length?x[1]:[R.base]})).sort((a,b)=>b.v-a.v).slice(0,3);
+}
+function renderDiag(){
+ const f=document.getElementById('dgf');
+ f.innerHTML=`<fieldset><legend>${esc(g(D.d_ind))}</legend><select id="q-ind" aria-label="${esc(g(D.d_ind))}">${ind.map((x,i)=>`<option value="${i}"${ans.ind==i?' selected':''}>${esc(g(x.t))}</option>`).join('')}</select></fieldset>`+Q.map(q=>`<fieldset><legend>${esc(g(q.l))}</legend><div class="opts">${q.o.map((o,i)=>{const on=q.m?ans.chk.includes(String(i)):ans[q.id]==i;return `<label><input type="${q.m?'checkbox':'radio'}" name="q-${q.id}" id="q-${q.id}-${i}" value="${i}"${on?' checked':''}><span>${esc(g(o))}</span></label>`}).join('')}</div></fieldset>`).join('')+`<button class="btn p" type="submit" id="q-go">${esc(g(D.d_go))}</button>`;
+ const r=document.getElementById('dgr');
+ if(busy){r.innerHTML=`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="6"/><path d="M36 8a28 28 0 0 1 28 28" fill="none" stroke="#e8452c" stroke-width="6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 36 36" to="360 36 36" dur="1s" repeatCount="indefinite"/></path></svg><p>${esc(g(D.d_w))}</p></div>`;return}
+ if(!done){r.innerHTML=`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="10" width="48" height="52" rx="8" fill="none" stroke="#8fb8e3" stroke-width="3"/><path d="M22 26h28M22 36h28M22 46h16" stroke="#8fb8e3" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="50" r="10" fill="#e8452c"/></svg><p>${esc(g(D.d_e))}</p></div>`;return}
+ const top=score();
+ r.innerHTML=`<h3>${esc(g(D.d_r))}</h3><p class="sub">${esc(g(ind[+ans.ind].t))} · ${esc(g(D.d_rs))}</p><div class="res">${top.map((t,k)=>`<div class="${k===0?'top':''}"><span class="hd">${esc(g(svc[t.i].t))}<em>${k===0?esc(g(D.d_1))+' · ':''}${t.v}</em></span><span class="bar"><i style="width:${t.v}%"></i></span><ul>${t.r.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('')}</div><a class="btn p" href="#contact">${esc(g(D.d_c))}</a><p class="note">${esc(g(D.d_n))}</p>`;
+}
+document.getElementById('dgf').addEventListener('change',e=>{const t=e.target;if(t.id==='q-ind')ans.ind=t.value;else{const id=t.name.slice(2);if(id==='chk')ans.chk=[...document.querySelectorAll('input[name=q-chk]:checked')].map(x=>x.value);else ans[id]=t.value}});
+document.getElementById('dgf').addEventListener('submit',e=>{e.preventDefault();busy=1;renderDiag();setTimeout(()=>{busy=0;done=1;renderDiag()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100)});
+
+Object.assign(T.en,{d_t:'AI customs & trade pre-diagnosis',d_d:'Before any engagement, enter a few facts about your company and our AI recommends which of clearance, drawback, FTA, audit readiness or AEO will benefit you most.',h_b1:'Start AI pre-diagnosis',s_m:'Run the AI pre-diagnosis',fam_b:'W Customs blog',fam_y:'YouTube WTV'});
+Object.assign(T.ja,{d_t:'AI 関税・通商 総合事前診断',d_d:'正式なサービスの前に企業情報を入力すると、通関・関税還付・FTA・関税調査対策・AEOのうち、どのサービスで最も大きな恩恵を受けられるかをAIがすぐにおすすめします。',h_b1:'AI事前診断を始める',s_m:'自社のAI事前診断',fam_b:'関税法人ダブリュー ブログ',fam_y:'YouTube WTV'});
+const ko={};
+document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in ko))ko[e.dataset.k]=e.innerHTML});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ko',cur=0;
+const g=v=>typeof v==='string'?v:v[lang];
+const gnb=document.getElementById('gnb'),drawerIn=document.getElementById('drawerIn');
+function render(){
+ gnb.innerHTML=menu.map((m,i)=>`<div><button aria-expanded="false" aria-controls="mega${i}" id="gm${i}">${esc(g(m.k))}</button><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p><p style="margin-top:18px"><a class="more" href="${m.h}">${esc(ko.more&&lang==='ko'?ko.more:T[lang]?T[lang].more:'')}</a></p></div><ul>${m.i.map(x=>`<li><a href="${m.h}">${esc(g(x))}</a></li>`).join('')}</ul></div></div></div>`).join('');
+ drawerIn.innerHTML=menu.map(m=>`<details><summary>${esc(g(m.k))}</summary><ul>${m.i.map(x=>`<li><a href="${m.h}">${esc(g(x))}</a></li>`).join('')}</ul></details>`).join('');
+ document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${lang==='ko'?ko.more:T[lang].more}</span></a>`).join('');
+ document.getElementById('tabs').innerHTML=ind.map((x,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-i="${i}">${esc(g(x.t))}</button>`).join('');
+ const c=ind[cur];
+ document.getElementById('indIssues').innerHTML=c.i.map(x=>`<li>${esc(g(x))}</li>`).join('');
+ document.getElementById('indChips').innerHTML=c.c.map((n,j)=>`<span class="${j===0?'k':''}">${esc(g(svc[n].t))}</span>`).join('');
+ document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex"><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('');
+ const pal=['#0f3a63','#e8452c','#2e6f8e'];
+ document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in${x.big?' big':''}" href="#insight"><span class="th"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${pal[i]}"/><circle cx="${120-i*30}" cy="${30+i*10}" r="${26+i*4}" fill="#fff" opacity=".12"/><rect x="18" y="56" width="${60+i*14}" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="18" y="68" width="${36+i*10}" height="6" rx="3" fill="#fff" opacity=".3"/></svg></span><div><small>${esc(g(x.c))}</small><h3>${esc(g(x.t))}</h3><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time></div></a>`).join('');
+ document.getElementById('f1').innerHTML=menu[0].i.map(x=>`<li><a href="#about">${esc(g(x))}</a></li>`).join('');
+ document.getElementById('f2').innerHTML=svc.map(s=>`<li><a href="#services">${esc(g(s.t))}</a></li>`).join('');
+ document.getElementById('f3').innerHTML=menu[5].i.map(x=>`<li><a href="#contact">${esc(g(x))}</a></li>`).join('');
+ document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;const v=lang==='ko'?ko[k]:T[lang][k];if(v!==undefined)e.innerHTML=v});
+ renderDiag();
+ document.documentElement.lang=lang;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+}
+function closeAll(){gnb.querySelectorAll(':scope>div').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
+gnb.addEventListener('mouseover',e=>{const d=e.target.closest('nav.gnb>div');if(d&&!d.classList.contains('open')){closeAll();d.classList.add('open');d.firstElementChild.setAttribute('aria-expanded','true')}});
+gnb.addEventListener('mouseleave',closeAll);
+gnb.addEventListener('click',e=>{const b=e.target.closest('nav.gnb>div>button');if(b){const d=b.parentElement,o=d.classList.contains('open');closeAll();if(!o){d.classList.add('open');b.setAttribute('aria-expanded','true')}}else if(e.target.closest('a'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lang=b.dataset.l;try{localStorage.setItem('w-lang',lang)}catch(_){}render()}});
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+burger.addEventListener('click',()=>{const on=drawer.classList.toggle('on');burger.setAttribute('aria-expanded',on)});
+drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.classList.remove('on');burger.setAttribute('aria-expanded','false')}});
+try{const s=localStorage.getItem('w-lang');if(s&&(s==='ko'||T[s]))lang=s}catch(_){}
+render();
+}
+</script>
+</body>
+</html>
