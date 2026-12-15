@@ -17,7 +17,7 @@
 
 <main id="top">
 <section class="hero" id="hero">
- <div class="hv" aria-hidden="true"><video id="hvid" muted loop playsinline preload="metadata"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video></div>
+ <div class="hv" aria-hidden="true" style="--poster:url(media/hero.jpg)"><video id="hvid" muted loop playsinline preload="auto" poster="media/hero.jpg"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video></div>
  <div class="wrap">
   <div>
    <span class="tag" data-k="h_tag">Customs &amp; Trade Total Solution</span>
@@ -296,7 +296,7 @@ function render(){
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
 {const v=document.getElementById('hvid'),h=document.getElementById('hero');
- if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.addEventListener('playing',()=>h.classList.add('has-video'),{once:true});v.play().catch(()=>{})}}
+ if(v){if(matchMedia('(prefers-reduced-motion:reduce)').matches)h.classList.add('has-video');else{v.addEventListener('playing',()=>h.classList.add('has-video'),{once:true});v.play().catch(()=>{})}}}
 window.PAGE=T;window.onLang=l=>{lang=l;render()};W.render();
 }
 </script>
