@@ -223,7 +223,8 @@ nav.gnb>div.open .mega{display:block}
 /* footer */
 footer{background:#08182b;color:#c8d6e6;font-size:15px}
 footer .wrap{padding-block:56px 32px}
-.fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+.fg{display:grid;grid-template-columns:minmax(0,max-content) repeat(3,minmax(150px,1fr));gap:40px 56px}
+@media(max-width:1200px){.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
 footer h5{margin:0 0 12px;color:#fff;font-size:15px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a:hover{color:#fff}
