@@ -8,268 +8,16 @@
 <meta name="claude:search" content="관세법인 더블유 홈페이지 리뉴얼 메인페이지 시안입니다. 메가메뉴, 업종별 관세통상 통합솔루션, 5대 주요 서비스, 파트너 플랫폼 W1 OneClear, 전문가 소개, 인사이트, 상담 신청까지 한 페이지로 구성했습니다. 국문, 영문, 일문 전환을 지원하는 기업형 웹사이트 프로토타입입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1622);--ink:light-dark(#0f1b2d,#e8eef5);--mute:light-dark(#5a6878,#9fb0c2);
---line:light-dark(#dfe5ec,#22324a);--soft:light-dark(#f2f5f8,#111f30);--deep:#0b2556;--deep2:#0e326f;
---acc:#e8452c;--on:#ffffff;--card:light-dark(#ffffff,#132438)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-:lang(ja) body,html[lang=ja] body{font-family:"Noto Sans JP","Pretendard",system-ui,sans-serif;word-break:normal}
-a{color:inherit;text-decoration:none}
-img,svg{max-width:100%}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-.band{padding-block:clamp(48px,7vw,104px)}
-h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.4vw,44px);font-weight:700}
-h3{font-size:19px;font-weight:700}
-p{margin:0}
-.lead{color:var(--mute);font-size:17px;max-width:64ch;margin-top:14px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.more{font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:2px;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;border:0}
-.btn.p{background:var(--acc);color:#fff}
-.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.note{font-size:13px;color:var(--mute);margin-top:18px}
-
-/* header */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:20px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;flex:none}
-.logo svg{width:34px;height:34px}
-nav.gnb{display:flex;gap:4px;margin-left:auto}
-nav.gnb>div{position:relative}
-nav.gnb>div>button{white-space:nowrap;background:none;border:0;color:inherit;padding:0 11px;height:72px;font-weight:600;font-size:15.5px}
-nav.gnb>div>button:hover,nav.gnb>div.open>button{color:var(--acc)}
-.mega{position:fixed;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgb(0 0 0/.25);display:none}
-nav.gnb>div.open .mega{display:block}
-.mega .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:40px;padding-block:32px}
-.mega h4{margin:0 0 6px;font-size:22px}
-.mega p{color:var(--mute);font-size:15px}
-.mega ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
-.mega li a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
-.mega li a:hover{color:var(--acc)}
-.tools{display:flex;align-items:center;gap:10px;flex:none}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:var(--mute);font-size:13px;font-weight:600;min-height:34px;min-width:44px;border-radius:999px}
-.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
-.tools .btn{min-height:40px;padding:0 18px;font-size:14.5px}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:inherit}
-.drawer{display:none}
-@media(max-width:1200px){nav.gnb,.tools .btn{display:none}.burger{display:inline-block}.tools{margin-left:auto}
-.drawer.on{display:block;border-top:1px solid var(--line);max-height:calc(100vh - 72px);overflow:auto}
-.drawer details{border-bottom:1px solid var(--line)}
-.drawer summary{padding:16px 0;font-weight:700;list-style:none;cursor:pointer}
-.drawer ul{list-style:none;margin:0 0 12px;padding:0}.drawer li a{display:block;padding:8px 0;color:var(--mute)}}
-@media(max-width:520px){.logo span{font-size:16px}.lang button{min-width:38px}}
-
-/* hero */
-.hero{background:var(--deep);color:var(--on);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(48px,6vw,88px) 0}
-.hero h1{font-size:clamp(30px,3.4vw,48px);font-weight:700;line-height:1.12}
-.hero .lead{color:#c8d6e6;font-size:18px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.hero .tag{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:rgb(255 255 255/.12);padding:6px 14px;border-radius:999px;margin-bottom:20px}
-.scene{align-self:end;margin-bottom:-4px}
-.scene svg{display:block;width:100%;height:auto}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{margin-top:8px}}
-
-/* bento */
-.bento{background:var(--soft)}
-.bento .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding-block:28px 56px}
-.bx{background:var(--card);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);min-height:220px}
-.bx small{font-size:13px;font-weight:700;color:var(--acc)}
-.bx h3{font-size:22px}
-.bx p{color:var(--mute);font-size:15px}
-.bx .more{margin-top:auto;align-self:flex-start}
-.bx.big{background:var(--deep2);color:#fff;border:0}
-.bx.big p{color:#c8d6e6}.bx.big small{color:#ffb4a6}
-@media(max-width:900px){.bento .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* industries */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.ind>div{border-radius:20px;padding:32px;background:var(--soft)}
-.ind h3{margin-bottom:16px}
-.ind ul{margin:0;padding-left:20px;display:grid;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
-.chips span.k{border-color:var(--acc);color:var(--acc)}
-@media(max-width:760px){.ind{grid-template-columns:minmax(0,1fr)}}
-
-
-/* diagnosis */
-.dg{background:var(--soft)}
-.dgw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-.dgf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:20px}
-.dgf fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
-.dgf legend{font-weight:700;margin-bottom:10px;padding:0}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{position:relative}
-.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:500}
-.opts input:checked+span{background:var(--deep2);color:#fff;border-color:var(--deep2)}
-.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.dgf select{min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.dgr{position:sticky;top:96px;background:var(--deep);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);min-height:420px}
-.dgr h3{font-size:22px;margin-bottom:6px}
-.dgr .sub{color:#c8d6e6;font-size:15px}
-.res{display:grid;gap:12px;margin-top:20px}
-.res div{background:rgb(255 255 255/.07);border-radius:16px;padding:16px 18px}
-.res .hd{display:flex;justify-content:space-between;gap:12px;font-weight:700}
-.res .hd em{font-style:normal;color:#ffb4a6;font-size:14px}
-.res .bar{height:8px;border-radius:4px;background:rgb(255 255 255/.12);margin:10px 0;overflow:hidden}
-.res .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s}
-.res ul{margin:0;padding-left:18px;color:#d7e2ee;font-size:14.5px;display:grid;gap:4px}
-.res div.top{background:rgb(232 69 44/.16);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.dgr .btn{margin-top:20px}
-.dgr .note{color:#9fb6cf}
-.empty{display:grid;place-items:center;text-align:center;color:#c8d6e6;min-height:300px;gap:12px}
-.empty svg{width:72px;height:72px}
-@media(max-width:900px){.dgw{grid-template-columns:minmax(0,1fr)}.dgr{position:static}}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.svc a{display:flex;flex-direction:column;gap:12px;padding:28px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-height:260px;transition:transform .2s,border-color .2s}
-.svc a:hover{transform:translateY(-4px);border-color:var(--acc)}
-.svc svg{width:44px;height:44px;stroke:var(--deep2);fill:none;stroke-width:1.6}
-:root[data-theme=dark] .svc svg{stroke:#8fb8e3}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc svg{stroke:#8fb8e3}}
-.svc p{color:var(--mute);font-size:15px}
-.svc .more{margin-top:auto;align-self:flex-start;font-size:14.5px}
-@media(max-width:1100px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}.svc a{min-height:0}}
-
-/* oneclear */
-.oc{background:var(--deep);color:#fff}
-.oc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.oc .lead{color:#c8d6e6}
-.oc ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:14px}
-.oc li{padding:16px 18px;border-radius:14px;background:rgb(255 255 255/.07)}
-.oc li b{display:block;margin-bottom:2px}
-.oc li span{color:#c8d6e6;font-size:15px}
-.oc .note{color:#9fb6cf}
-.mock{background:#f4f7fa;color:#0f1b2d;border-radius:18px;padding:18px;box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
-.mock .top{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-weight:700}
-.mock .top i{width:10px;height:10px;border-radius:50%;background:#cfd8e2;display:inline-block}
-.mock .top em{font-style:normal;margin-left:auto;font-size:13px;color:#5a6878;font-weight:500}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.kpis div{background:#fff;border-radius:12px;padding:12px}
-.kpis small{display:block;font-size:13px;color:#5a6878}
-.kpis b{font-size:22px}
-.rows{background:#fff;border-radius:12px;padding:6px 12px}
-.rows div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid #e6ebf0;font-size:14px;align-items:center}
-.rows div:last-child{border:0}
-.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e6eef7;color:#0f3a63}
-.st.d{background:#e3f3ea;color:#1d6b3f}.st.w{background:#fde7e2;color:#b3321d}
-@media(max-width:860px){.oc .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* strength */
-.str{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
-.msg{border-left:3px solid var(--acc);padding-left:24px}
-.msg blockquote{margin:0;font-size:clamp(21px,2.2vw,27px);font-weight:600;line-height:1.45}
-.msg p{color:var(--mute);margin-top:18px}
-.msg .by{margin-top:22px;font-weight:700;color:var(--ink)}
-.msg .by span{color:var(--mute);font-weight:500;margin-left:8px}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.nums div{background:var(--bg);padding:26px}
-.nums b{display:block;white-space:nowrap;font-size:clamp(26px,3vw,40px);line-height:1.1;color:var(--deep2)}
-:root[data-theme=dark] .nums b{color:#8fb8e3}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nums b{color:#8fb8e3}}
-.nums span{color:var(--mute);font-size:15px}
-@media(max-width:860px){.str{grid-template-columns:minmax(0,1fr)}}
-
-/* experts */
-.ceo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:32px;background:var(--deep2);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);margin-bottom:16px}
-.ceo .role{color:#ffb4a6;font-weight:700;font-size:14px}
-.ceo h3{font-size:clamp(28px,3vw,38px);margin:8px 0 12px}
-.ceo .q{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.12)}
-.ceo ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.ceo li{color:#d7e2ee;font-size:15px;padding-left:14px;position:relative}
-.ceo li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.ex{border-radius:18px;padding:22px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.ex .role{color:var(--acc);font-weight:700;font-size:13px}
-.ex h3{font-size:20px}
-.ex .q{font-size:13px;color:var(--mute);font-weight:600}
-.ex ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
-.ex li{font-size:14px;color:var(--mute);line-height:1.45}
-@media(max-width:1000px){.exp{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.ceo{grid-template-columns:minmax(0,1fr)}.ceo ul{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.exp{grid-template-columns:minmax(0,1fr)}}
-/* project rows in mock */
-.pj{display:grid;gap:8px}
-.pj div{background:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px;align-items:center}
-.pj b{font-size:14px}
-.pj small{grid-column:1/-1;color:#5a6878;font-size:13px}
-.pj .pg{grid-column:1/-1;height:6px;border-radius:3px;background:#e6ebf0;overflow:hidden}
-.pj .pg i{display:block;height:100%;background:#0f3a63;border-radius:3px}
-
-/* insight */
-.ins{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:16px}
-.in{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
-.in .th{aspect-ratio:16/9;background:var(--soft);display:block}
-.in .th svg{width:100%;height:100%;display:block}
-.in div{padding:22px;display:flex;flex-direction:column;gap:8px}
-.in small{color:var(--acc);font-weight:700;font-size:13px}
-.in time{color:var(--mute);font-size:13px}
-.in h3{font-size:18px;line-height:1.35}
-.in.big h3{font-size:22px}
-@media(max-width:900px){.ins{grid-template-columns:minmax(0,1fr)}}
-
-/* cta */
-.cta2{background:var(--acc);color:#fff}
-.cta2 .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta2 h2{font-size:clamp(26px,3vw,38px)}
-.cta2 p{opacity:.9;margin-top:10px}
-.cta2 .btn{background:#fff;color:var(--acc)}
-
-/* footer */
-footer{background:#08182b;color:#c8d6e6;font-size:15px}
-footer .wrap{padding-block:56px 32px}
-.fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
-footer h5{margin:0 0 12px;color:#fff;font-size:15px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a:hover{color:#fff}
-.addr{display:grid;gap:6px;margin-top:14px}
-.fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding-top:24px;border-top:1px solid #1f3552}
-.fam a{padding:8px 14px;border:1px solid #2a4566;border-radius:999px;font-size:14px}
-.copy{margin-top:24px;font-size:13px;color:#8aa0b8;display:flex;gap:16px;flex-wrap:wrap}
-@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
-.draft{background:#ffd84d;color:#3a2e00;font-size:13px;text-align:center;padding:6px 16px;font-weight:600}
-
-.logo img{height:28px;width:auto;display:block}.logo .lw{display:none}
-:root[data-theme=dark] .logo .lc{display:none}:root[data-theme=dark] .logo .lw{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lc{display:none}:root:not([data-theme=light]) .logo .lw{display:block}}
-@media(max-width:520px){.logo img{height:22px}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="draft" data-k="draft">시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.</div>
+<div class="draft"></div>
 
-<header>
- <div class="wrap bar">
-  <a class="logo" href="index.html" aria-label="관세법인 더블유 홈"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a>
-  <nav class="gnb" id="gnb" aria-label="주 메뉴"></nav>
-  <div class="tools">
-   <div class="lang" role="group" aria-label="Language">
-    <button id="l-ko" data-l="ko" aria-pressed="true">KOR</button><button id="l-en" data-l="en" aria-pressed="false">ENG</button><button id="l-ja" data-l="ja" aria-pressed="false">JPN</button>
-   </div>
-   <a class="btn p" href="#contact" data-k="cta">상담 신청</a>
-   <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기">☰</button>
-  </div>
- </div>
- <div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>
-</header>
+<header id="hd"></header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="hero">
+ <div class="hv" aria-hidden="true"><video id="hvid" muted loop playsinline preload="metadata"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video></div>
  <div class="wrap">
   <div>
    <span class="tag" data-k="h_tag">Customs &amp; Trade Total Solution</span>
@@ -314,7 +62,7 @@ footer a:hover{color:#fff}
  <div class="wrap">
   <a class="bx big" href="solution.html"><small data-k="b1_s">대표 서비스</small><h3 data-k="b1_t">업종별 관세통상 통합솔루션</h3><p data-k="b1_d">제조·전자부터 소비재, 식품, 화학, 이커머스까지. 업종마다 다른 관세 이슈를 진단하고 통관·심사·환급·FTA·AEO를 하나의 계획으로 묶습니다.</p><span class="more" data-k="more">자세히 보기</span></a>
   <a class="bx" href="oneclear.html"><small data-k="b2_s">파트너 플랫폼</small><h3>W1 OneClear</h3><p data-k="b2_d">통관부터 AEO·FTA까지, 고객사와 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.</p><span class="more" data-k="more">자세히 보기</span></a>
-  <a class="bx" href="#insight"><small data-k="b3_s">인사이트</small><h3 data-k="b3_t">월간 관세통상 뉴스레터</h3><p data-k="b3_d">현장 관세사가 정리한 최신 제도 변화와 실무 포인트.</p><span class="more" data-k="more">자세히 보기</span></a>
+  <a class="bx" href="insight.html#news"><small data-k="b3_s">인사이트</small><h3 data-k="b3_t">월간 관세통상 뉴스레터</h3><p data-k="b3_d">현장 관세사가 정리한 최신 제도 변화와 실무 포인트.</p><span class="more" data-k="more">자세히 보기</span></a>
  </div>
 </section>
 
@@ -357,7 +105,7 @@ footer a:hover{color:#fff}
     <li><b data-k="o2">자료와 일정을 한곳에서</b><span data-k="o2d">요청 자료, 제출 서류, 다음 일정을 프로젝트 단위로 정리해 공유합니다.</span></li>
     <li><b data-k="o3">담당 전문가와 바로 소통</b><span data-k="o3d">프로젝트 안에서 담당 관세사와 의견을 주고받아 메일 왕복을 줄입니다.</span></li>
    </ul>
-   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn p" href="#contact" data-k="o_b1">파트너 도입 문의</a><a class="btn g" href="https://w1oneclear.github.io/oneclear/" data-k="o_b2">플랫폼 바로가기</a></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn p" href="contact.html?type=oneclear" data-k="o_b1">파트너 도입 문의</a><a class="btn g" href="https://w1oneclear.github.io/oneclear/" data-k="o_b2">플랫폼 바로가기</a></div>
    <p class="note" data-k="o_note">기능 설명은 시안용 예시이며 실제 기능에 맞춰 확정합니다.</p>
   </div>
   <div class="mock" aria-label="W1 OneClear 화면 예시">
@@ -416,7 +164,7 @@ footer a:hover{color:#fff}
 
 <section class="band" id="insight" style="background:var(--soft)">
  <div class="wrap">
-  <div class="head"><div><h2 data-k="i_t">관세통상 인사이트</h2><p class="lead" data-k="i_d">제도 변화와 실무 포인트를 W의 전문가가 정리합니다.</p></div><a class="more" href="#insight" data-k="i_m">인사이트 전체 보기</a></div>
+  <div class="head"><div><h2 data-k="i_t">관세통상 인사이트</h2><p class="lead" data-k="i_d">제도 변화와 실무 포인트를 W의 전문가가 정리합니다.</p></div><a class="more" href="insight.html" data-k="i_m">인사이트 전체 보기</a></div>
   <div class="ins" id="ins"></div>
  </div>
 </section>
@@ -424,45 +172,17 @@ footer a:hover{color:#fff}
 <section class="band cta2" id="contact">
  <div class="wrap">
   <div><h2 data-k="t_t">수출입 리스크, 지금 진단받으세요</h2><p data-k="t_d">업종과 현재 상황을 알려주시면 담당 전문가가 1영업일 안에 연락드립니다.</p></div>
-  <a class="btn" href="#contact" data-k="t_b">상담 신청하기</a>
+  <a class="btn" href="contact.html" data-k="t_b">상담 신청하기</a>
  </div>
 </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <div class="fg">
-   <div>
-    <img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto">
-    <div class="addr">
-     <span data-k="ad1">본사 · 서울특별시 강남구 학동로 209 나동 4층</span>
-     <span data-k="ad2">경인 · 인천광역시 연수구 인천타워대로 323 송도센트로드 A동 1618호</span>
-     <span data-k="ad3">호남(광주) · 광주광역시 북구 첨단과기로 208번길 43-10 마루힐IBC 522호</span>
-     <span data-k="ad4">호남(여수) · 전라남도 여수시 공화남1길 33 3층</span>
-     <span>Tel 02-541-5444 · Fax 02-541-5441</span>
-    </div>
-   </div>
-   <div><h5 data-k="f1">회사</h5><ul id="f1"></ul></div>
-   <div><h5 data-k="f2">서비스</h5><ul id="f2"></ul></div>
-   <div><h5 data-k="f3">고객지원</h5><ul id="f3"></ul></div>
-  </div>
-  <div class="fam" aria-label="패밀리 사이트">
-   <a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="#top" data-k="fam_b">관세법인 더블유 블로그</a><a href="https://www.youtube.com/channel/UCe0hdz9pe5p4RsiwwmERf8A" data-k="fam_y">유튜브 WTV</a></div>
-  <div class="copy"><span>© 2026 W Customs &amp; Trade Law Firm. All rights reserved.</span><a href="#top" data-k="pp">개인정보처리방침</a><a href="#top" data-k="tos">이용약관</a></div>
- </div>
-</footer>
+<footer id="ft"></footer>
 
+<script src="common.js"></script>
 <script>
 {
 const L3=(ko,en,ja)=>({ko,en,ja});
-const menu=[
- {k:L3('회사소개','About','会社案内'),d:L3('W는 관세통상 전 분야에 능통한 2세대 관세법인입니다.','A second-generation customs firm fluent in every field of customs and trade.','関税・通商の全分野に精通した第二世代の関税法人です。'),i:[L3('인사말·비전','Message & vision','ご挨拶・ビジョン'),L3('W의 경쟁력','Why W','Wの強み'),L3('연혁','History','沿革'),L3('조직도','Organization','組織図'),L3('오시는 길','Locations','アクセス')],h:'company.html'},
- {k:L3('통합솔루션','Total Solution','トータルソリューション'),d:L3('수출입 업종별 기업을 위한 관세통상 통합솔루션.','Integrated customs and trade solutions by industry.','輸出入の業種別企業のための関税・通商トータルソリューション。'),i:[L3('통합솔루션 개요','Overview','概要'),L3('업종별 솔루션','By industry','業種別ソリューション'),L3('업종별 대응 사례','Cases','対応事例'),L3('AI 통합 사전진단','AI pre-diagnosis','AI総合事前診断')],h:'solution.html'},
- {k:L3('주요 서비스','Services','主要サービス'),d:L3('통합솔루션을 이루는 5대 전문 서비스.','Five specialist services behind the solution.','ソリューションを支える5つの専門サービス。'),i:[L3('수출입 통관','Import & export clearance','輸出入通関'),L3('관세조사·자율심사','Customs audit & self-assessment','関税調査・自律審査'),L3('관세환급','Duty drawback','関税還付'),L3('FTA','FTA','FTA'),L3('AEO','AEO','AEO')],h:'services.html'},
- {k:L3('W1 OneClear','W1 OneClear','W1 OneClear'),d:L3('통관부터 AEO·FTA까지 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.','A partner platform that shares every project, from clearance to AEO and FTA, in real time.','通関からAEO・FTAまで、プロジェクトごとにリアルタイムで共有するパートナー専用プラットフォーム。'),i:[L3('플랫폼 소개','Platform','プラットフォーム紹介'),L3('파트너사 맞춤 기능','Partner features','パートナー向け機能'),L3('도입 절차','Onboarding','導入の流れ'),L3('파트너 문의','Partner inquiry','パートナーお問い合わせ')],h:'oneclear.html'},
- {k:L3('전문가','People','専門家'),d:L3('대표이사와 W의 주요 전문가를 소개합니다.','Meet our CEO and key members.','代表取締役とWの主要メンバーをご紹介します。'),i:[L3('대표이사 메시지','Message from the CEO','代表メッセージ'),L3('주요 전문가','Key members','主要メンバー'),L3('조직도','Organization','組織図')],h:'company.html#members'},
- {k:L3('인사이트·문의','Insights & Contact','インサイト・お問い合わせ'),d:L3('관세통상 뉴스와 상담 신청.','Customs news and consultations.','関税・通商ニュースとご相談。'),i:[L3('관세통상 뉴스','Trade news','関税・通商ニュース'),L3('제도 해설·실무 가이드','Guides','制度解説・実務ガイド'),L3('언론보도·공지','Press & notices','プレス・お知らせ'),L3('상담 신청','Contact us','ご相談お申込み')],h:'#insight'}
-];
 const svc=[
  {t:L3('수출입 통관','Import & Export Clearance','輸出入通関'),d:L3('단순 입력이 아닌, 컨설팅 경험을 갖춘 관세사가 세관 신고를 직접 주도합니다.','Licensed customs brokers with consulting experience lead every declaration, not data-entry staff.','コンサルティング経験を持つ関税士が申告を直接主導します。'),p:'M6 30h32M10 30V16h24v14M16 16V10h12v6M4 36h36'},
  {t:L3('관세조사·자율심사','Customs Audit & Self-Assessment','関税調査・自律審査'),d:L3('심사 진행 상황별 시나리오를 미리 세워 능동적이고 전략적으로 대응합니다.','We plan scenarios for each stage of an audit and respond proactively.','審査の段階ごとにシナリオを立て、能動的かつ戦略的に対応します。'),p:'M20 6a12 12 0 1 0 0 24a12 12 0 1 0 0-24M29 29l9 9M14 18l4 4 8-8'},
@@ -552,50 +272,32 @@ function renderDiag(){
  if(busy){r.innerHTML=`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="6"/><path d="M36 8a28 28 0 0 1 28 28" fill="none" stroke="#e8452c" stroke-width="6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 36 36" to="360 36 36" dur="1s" repeatCount="indefinite"/></path></svg><p>${esc(g(D.d_w))}</p></div>`;return}
  if(!done){r.innerHTML=`<div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="10" width="48" height="52" rx="8" fill="none" stroke="#8fb8e3" stroke-width="3"/><path d="M22 26h28M22 36h28M22 46h16" stroke="#8fb8e3" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="50" r="10" fill="#e8452c"/></svg><p>${esc(g(D.d_e))}</p></div>`;return}
  const top=score();
- r.innerHTML=`<h3>${esc(g(D.d_r))}</h3><p class="sub">${esc(g(ind[+ans.ind].t))} · ${esc(g(D.d_rs))}</p><div class="res">${top.map((t,k)=>`<div class="${k===0?'top':''}"><span class="hd">${esc(g(svc[t.i].t))}<em>${k===0?esc(g(D.d_1))+' · ':''}${t.v}</em></span><span class="bar"><i style="width:${t.v}%"></i></span><ul>${t.r.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('')}</div><a class="btn p" href="#contact">${esc(g(D.d_c))}</a><p class="note">${esc(g(D.d_n))}</p>`;
+ r.innerHTML=`<h3>${esc(g(D.d_r))}</h3><p class="sub">${esc(g(ind[+ans.ind].t))} · ${esc(g(D.d_rs))}</p><div class="res">${top.map((t,k)=>`<div class="${k===0?'top':''}"><span class="hd">${esc(g(svc[t.i].t))}<em>${k===0?esc(g(D.d_1))+' · ':''}${t.v}</em></span><span class="bar"><i style="width:${t.v}%"></i></span><ul>${t.r.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('')}</div><a class="btn p" href="contact.html?from=diag">${esc(g(D.d_c))}</a><p class="note">${esc(g(D.d_n))}</p>`;
 }
 document.getElementById('dgf').addEventListener('change',e=>{const t=e.target;if(t.id==='q-ind')ans.ind=t.value;else{const id=t.name.slice(2);if(id==='chk')ans.chk=[...document.querySelectorAll('input[name=q-chk]:checked')].map(x=>x.value);else ans[id]=t.value}});
 document.getElementById('dgf').addEventListener('submit',e=>{e.preventDefault();busy=1;renderDiag();setTimeout(()=>{busy=0;done=1;renderDiag()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100)});
 
 Object.assign(T.en,{d_t:'AI customs & trade pre-diagnosis',d_d:'Before any engagement, enter a few facts about your company and our AI recommends which of clearance, drawback, FTA, audit readiness or AEO will benefit you most.',h_b1:'Start AI pre-diagnosis',s_m:'Run the AI pre-diagnosis',fam_b:'W Customs blog',fam_y:'YouTube WTV'});
 Object.assign(T.ja,{d_t:'AI 関税・通商 総合事前診断',d_d:'正式なサービスの前に企業情報を入力すると、通関・関税還付・FTA・関税調査対策・AEOのうち、どのサービスで最も大きな恩恵を受けられるかをAIがすぐにおすすめします。',h_b1:'AI事前診断を始める',s_m:'自社のAI事前診断',fam_b:'関税法人ダブリュー ブログ',fam_y:'YouTube WTV'});
-const ko={};
-document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in ko))ko[e.dataset.k]=e.innerHTML});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang='ko',cur=0;
-const g=v=>typeof v==='string'?v:v[lang];
-const gnb=document.getElementById('gnb'),drawerIn=document.getElementById('drawerIn');
+let lang=W.lang,cur=0;
+const esc=window.esc;
+const g=v=>v==null?'':typeof v==='string'?v:v[lang];
+const MORE=L3('자세히 보기','Learn more','詳しく見る');
 function render(){
- gnb.innerHTML=menu.map((m,i)=>`<div><button aria-expanded="false" aria-controls="mega${i}" id="gm${i}">${esc(g(m.k))}</button><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p><p style="margin-top:18px"><a class="more" href="${m.h}">${esc(ko.more&&lang==='ko'?ko.more:T[lang]?T[lang].more:'')}</a></p></div><ul>${m.i.map(x=>`<li><a href="${m.h}">${esc(g(x))}</a></li>`).join('')}</ul></div></div></div>`).join('');
- drawerIn.innerHTML=menu.map(m=>`<details><summary>${esc(g(m.k))}</summary><ul>${m.i.map(x=>`<li><a href="${m.h}">${esc(g(x))}</a></li>`).join('')}</ul></details>`).join('');
- document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${lang==='ko'?ko.more:T[lang].more}</span></a>`).join('');
+ document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${esc(g(MORE))}</span></a>`).join('');
  document.getElementById('tabs').innerHTML=ind.map((x,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-i="${i}">${esc(g(x.t))}</button>`).join('');
  const c=ind[cur];
  document.getElementById('indIssues').innerHTML=c.i.map(x=>`<li>${esc(g(x))}</li>`).join('');
  document.getElementById('indChips').innerHTML=c.c.map((n,j)=>`<span class="${j===0?'k':''}">${esc(g(svc[n].t))}</span>`).join('');
  document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex"><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('');
  const pal=['#0f3a63','#e8452c','#2e6f8e'];
- document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in${x.big?' big':''}" href="#insight"><span class="th"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${pal[i]}"/><circle cx="${120-i*30}" cy="${30+i*10}" r="${26+i*4}" fill="#fff" opacity=".12"/><rect x="18" y="56" width="${60+i*14}" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="18" y="68" width="${36+i*10}" height="6" rx="3" fill="#fff" opacity=".3"/></svg></span><div><small>${esc(g(x.c))}</small><h3>${esc(g(x.t))}</h3><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time></div></a>`).join('');
- document.getElementById('f1').innerHTML=menu[0].i.map(x=>`<li><a href="#about">${esc(g(x))}</a></li>`).join('');
- document.getElementById('f2').innerHTML=svc.map(s=>`<li><a href="#services">${esc(g(s.t))}</a></li>`).join('');
- document.getElementById('f3').innerHTML=menu[5].i.map(x=>`<li><a href="#contact">${esc(g(x))}</a></li>`).join('');
- document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;const v=lang==='ko'?ko[k]:T[lang][k];if(v!==undefined)e.innerHTML=v});
+ document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in${x.big?' big':''}" href="insight.html#news"><span class="th"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${pal[i]}"/><circle cx="${120-i*30}" cy="${30+i*10}" r="${26+i*4}" fill="#fff" opacity=".12"/><rect x="18" y="56" width="${60+i*14}" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="18" y="68" width="${36+i*10}" height="6" rx="3" fill="#fff" opacity=".3"/></svg></span><div><small>${esc(g(x.c))}</small><h3>${esc(g(x.t))}</h3><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time></div></a>`).join('');
  renderDiag();
- document.documentElement.lang=lang;
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 }
-function closeAll(){gnb.querySelectorAll(':scope>div').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
-gnb.addEventListener('mouseover',e=>{const d=e.target.closest('nav.gnb>div');if(d&&!d.classList.contains('open')){closeAll();d.classList.add('open');d.firstElementChild.setAttribute('aria-expanded','true')}});
-gnb.addEventListener('mouseleave',closeAll);
-gnb.addEventListener('click',e=>{const b=e.target.closest('nav.gnb>div>button');if(b){const d=b.parentElement,o=d.classList.contains('open');closeAll();if(!o){d.classList.add('open');b.setAttribute('aria-expanded','true')}}else if(e.target.closest('a'))closeAll()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lang=b.dataset.l;try{localStorage.setItem('w-lang',lang)}catch(_){}render()}});
-const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
-burger.addEventListener('click',()=>{const on=drawer.classList.toggle('on');burger.setAttribute('aria-expanded',on)});
-drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.classList.remove('on');burger.setAttribute('aria-expanded','false')}});
-try{const s=localStorage.getItem('w-lang');if(s&&(s==='ko'||T[s]))lang=s}catch(_){}
-render();
+{const v=document.getElementById('hvid'),h=document.getElementById('hero');
+ if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.addEventListener('playing',()=>h.classList.add('has-video'),{once:true});v.play().catch(()=>{})}}
+window.PAGE=T;window.onLang=l=>{lang=l;render()};W.render();
 }
 </script>
 </body>

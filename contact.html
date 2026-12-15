@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>상담 신청 · 관세법인 더블유</title>
+<meta name="claude:search" content="관세법인 더블유 홈페이지 시안의 상담 신청 페이지입니다. 회사 정보, 관심 서비스, 문의 내용, 개인정보 수집 동의를 입력하는 폼과 거점별 연락처를 보여줍니다. 시안에서는 실제로 전송되지 않습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="draft"></div>
+<header id="hd"></header>
+<main id="top">
+<section class="sh"><div class="wrap">
+ <p class="crumb"><a href="index.html" data-k="cr0">홈</a> / <span data-k="cr1">상담 신청</span></p>
+ <h1 data-k="h1">상담 신청</h1>
+ <p class="lead" data-k="hl">업종과 현재 상황을 알려주시면 담당 관세사가 1영업일 안에 연락드립니다.</p>
+</div></section>
+<section class="band"><div class="wrap ctw">
+ <div>
+  <p class="note" id="pre" style="margin:0 0 20px" hidden></p>
+  <form class="fm" id="cf" novalidate>
+   <label class="f"><span data-k="l_co">회사명 *</span><input type="text" name="co" required autocomplete="organization"></label>
+   <label class="f"><span data-k="l_nm">담당자 성함 *</span><input type="text" name="nm" required autocomplete="name"></label>
+   <label class="f"><span data-k="l_tel">연락처 *</span><input type="tel" name="tel" required autocomplete="tel"></label>
+   <label class="f"><span data-k="l_em">이메일 *</span><input type="email" name="em" required autocomplete="email"></label>
+   <label class="f"><span data-k="l_ind">업종</span><select name="ind" id="sel-ind"></select></label>
+   <label class="f"><span data-k="l_sz">연간 수출입 규모</span><select name="sz" id="sel-sz"></select></label>
+   <fieldset class="full"><legend data-k="l_svc">관심 서비스 (복수 선택)</legend><div class="opts" id="svcs"></div></fieldset>
+   <label class="f full"><span data-k="l_msg">문의 내용 *</span><textarea name="msg" required></textarea></label>
+   <div class="agree full"><b data-k="a_t">개인정보 수집·이용 동의</b><p data-k="a_d">수집 항목: 회사명, 담당자 성함, 연락처, 이메일 · 이용 목적: 상담 회신 · 보유 기간: 상담 완료 후 1년. 동의를 거부할 수 있으나 상담 신청이 제한됩니다.</p><label><input type="checkbox" name="ag" required> <span data-k="a_c">위 내용에 동의합니다 (필수)</span></label></div>
+   <div class="full"><button class="btn p" type="submit" data-k="sb">상담 신청하기</button></div>
+  </form>
+  <div id="res" aria-live="polite"></div>
+ </div>
+ <aside>
+  <div class="card"><h3 data-k="i_t">전화 상담</h3><p style="font-size:24px;font-weight:700;color:var(--ink);margin-top:6px">02-541-5444</p><p data-k="i_d">평일 09:00–18:00 · Fax 02-541-5441</p></div>
+  <div class="card" style="margin-top:16px"><h3 data-k="i_l">거점</h3><ul class="ck" style="list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--mute);font-size:15px"><li data-k="o1">본사 · 서울 강남구 학동로 209</li><li data-k="o2">경인 · 인천 연수구 송도센트로드</li><li data-k="o3">호남(광주) · 광주 북구 첨단과기로</li><li data-k="o4">호남(여수) · 여수시 공화남1길</li></ul><p style="margin-top:14px"><a class="more" href="company.html#loc" data-k="i_m">오시는 길</a></p></div>
+ </aside>
+</div></section>
+</main>
+<footer id="ft"></footer>
+<script>
+window.PAGE={
+en:{cr0:'Home',cr1:'Contact us',h1:'Contact us',hl:'Tell us your industry and situation. Your broker will reply within one business day.',l_co:'Company *',l_nm:'Your name *',l_tel:'Phone *',l_em:'Email *',l_ind:'Industry',l_sz:'Annual trade volume',l_svc:'Services of interest (select any)',l_msg:'Your inquiry *',a_t:'Consent to collect and use personal data',a_d:'Items: company, name, phone, email · Purpose: replying to your inquiry · Retention: one year after the consultation. You may decline, but we will then be unable to accept your request.',a_c:'I agree (required)',sb:'Send request',i_t:'Call us',i_d:'Weekdays 09:00–18:00 KST · Fax 02-541-5441',i_l:'Offices',o1:'HQ · Hakdong-ro, Gangnam-gu, Seoul',o2:'Gyeongin · Songdo, Incheon',o3:'Honam · Gwangju',o4:'Honam · Yeosu',i_m:'Locations'},
+ja:{cr0:'ホーム',cr1:'ご相談お申込み',h1:'ご相談お申込み',hl:'業種と現在の状況をお知らせください。担当の関税士が1営業日以内にご連絡します。',l_co:'会社名 *',l_nm:'ご担当者名 *',l_tel:'電話番号 *',l_em:'メールアドレス *',l_ind:'業種',l_sz:'年間輸出入規模',l_svc:'ご関心のサービス(複数選択可)',l_msg:'お問い合わせ内容 *',a_t:'個人情報の収集・利用への同意',a_d:'収集項目:会社名、ご担当者名、電話番号、メールアドレス · 利用目的:ご相談への回答 · 保有期間:ご相談完了後1年。同意を拒否できますが、その場合はお申込みいただけません。',a_c:'上記に同意します(必須)',sb:'申し込む',i_t:'お電話でのご相談',i_d:'平日 09:00–18:00(韓国時間)· Fax 02-541-5441',i_l:'拠点',o1:'本社 · ソウル江南区鶴洞路209',o2:'京仁 · 仁川 松島',o3:'湖南 · 光州',o4:'湖南 · 麗水',i_m:'アクセス'}
+};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const L3=window.L3,esc=window.esc;
+const q=new URLSearchParams(location.search);
+const SV=[['customs',L3('수출입 통관','Clearance','輸出入通関')],['audit',L3('관세조사·자율심사','Audit & self-assessment','関税調査・自律審査')],['refund',L3('관세환급','Drawback','関税還付')],['fta',L3('FTA','FTA','FTA')],['aeo',L3('AEO','AEO','AEO')],['oneclear',L3('W1 OneClear 도입','W1 OneClear','W1 OneClear導入')],['news',L3('뉴스레터 구독','Newsletter','ニュースレター購読')]];
+const IND=[L3('선택','Select','選択'),L3('제조·전자','Manufacturing & Electronics','製造・電子'),L3('소비재·패션','Consumer Goods & Fashion','消費財・ファッション'),L3('식품·농수산','Food & Agri-Fishery','食品・農水産'),L3('화학·에너지','Chemicals & Energy','化学・エネルギー'),L3('유통·이커머스','Retail & E-commerce','流通・EC'),L3('기타','Other','その他')];
+const SZ=[L3('선택','Select','選択'),L3('1천만 달러 미만','Under USD 10M','1,000万ドル未満'),L3('1천만~3천만 달러','USD 10–30M','1,000万~3,000万ドル'),L3('3천만 달러 이상','USD 30M or more','3,000万ドル以上')];
+const M={pre:L3('AI 사전진단 결과를 보고 오셨습니다. 문의 내용에 진단 결과를 함께 적어 주시면 검토가 빨라집니다.','You came from the AI pre-diagnosis. Mention your result in the inquiry to speed up our review.','AI事前診断からお越しいただきました。診断結果をお問い合わせ内容にご記入いただくと、検討が早まります。'),
+ err:L3('필수 항목과 개인정보 동의를 확인해 주세요.','Please fill in the required fields and give your consent.','必須項目と個人情報の同意をご確認ください。'),
+ ok:L3('신청이 접수된 것으로 표시했습니다. 이 화면은 시안이라 실제로 전송되지는 않습니다. 정식 오픈 때 접수 메일 또는 게시판과 연결합니다.','Marked as received. This is a draft page, so nothing was actually sent. At launch it will connect to an inbox or board.','受付済みとして表示しました。このページはデザイン案のため、実際には送信されません。正式公開時に受付メールまたは掲示板と連携します。')};
+const pick=new Set([q.get('svc'),q.get('type')].filter(Boolean));
+let L=window.W.lang;
+window.onLang=l=>{L=l;const g=v=>v[l];
+ const kept=[...document.querySelectorAll('input[name=svc]:checked')].map(x=>x.value);if(kept.length){pick.clear();kept.forEach(v=>pick.add(v))}
+ document.getElementById('svcs').innerHTML=SV.map(([id,t])=>`<label><input type="checkbox" name="svc" value="${id}"${pick.has(id)?' checked':''}><span>${esc(g(t))}</span></label>`).join('');
+ for(const[id,A]of[['sel-ind',IND],['sel-sz',SZ]]){const s=document.getElementById(id),v=s.value;s.innerHTML=A.map((t,i)=>`<option value="${i}">${esc(g(t))}</option>`).join('');s.value=v||'0'}
+ const pre=document.getElementById('pre');if(q.get('from')==='diag'){pre.hidden=false;pre.textContent=g(M.pre)}
+ const r=document.getElementById('res');if(r.dataset.s)r.innerHTML=`<div class="ok">${esc(g(M[r.dataset.s]))}</div>`;
+};
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,r=document.getElementById('res');
+ const okk=f.checkValidity();r.dataset.s=okk?'ok':'err';r.innerHTML=`<div class="ok"${okk?'':' style="background:var(--acc)"'}>${esc(M[r.dataset.s][L])}</div>`;if(okk)f.reset()});
+window.onLang(L);
+}
+</script>
+</body>
+</html>

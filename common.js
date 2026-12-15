@@ -7,9 +7,9 @@ const menu=[
  {k:L3('회사소개','About','会社案内'),d:L3('W는 관세통상 전 분야에 능통한 2세대 관세법인입니다.','A second-generation customs firm fluent in every field of customs and trade.','関税・通商の全分野に精通した第二世代の関税法人です。'),i:[[L3('인사말·비전','Message & vision','ご挨拶・ビジョン'),'company.html#greeting'],[L3('W의 경쟁력','Why W','Wの強み'),'company.html#why'],[L3('오시는 길','Locations','アクセス'),'company.html#loc']]},
  {k:L3('통합솔루션','Total Solution','トータルソリューション'),d:L3('수출입 업종별 기업을 위한 관세통상 통합솔루션.','Integrated customs and trade solutions by industry.','輸出入の業種別企業のための関税・通商トータルソリューション。'),i:[[L3('통합솔루션 개요','Overview','概要'),'solution.html#overview'],[L3('업종별 솔루션','By industry','業種別ソリューション'),'solution.html#industry'],[L3('AI 통합 사전진단','AI pre-diagnosis','AI総合事前診断'),'index.html#diag']]},
  {k:L3('주요 서비스','Services','主要サービス'),d:L3('통합솔루션을 이루는 5대 전문 서비스.','Five specialist services behind the solution.','ソリューションを支える5つの専門サービス。'),i:[[L3('수출입 통관','Import & export clearance','輸出入通関'),'services.html#customs'],[L3('관세조사·자율심사','Customs audit & self-assessment','関税調査・自律審査'),'services.html#audit'],[L3('관세환급','Duty drawback','関税還付'),'services.html#refund'],[L3('FTA','FTA','FTA'),'services.html#fta'],[L3('AEO','AEO','AEO'),'services.html#aeo']]},
- {k:L3('W1 OneClear','W1 OneClear','W1 OneClear'),d:L3('통관부터 AEO·FTA까지 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.','A partner platform that shares every project, from clearance to AEO and FTA, in real time.','通関からAEO・FTAまで、プロジェクトごとにリアルタイムで共有するパートナー専用プラットフォーム。'),i:[[L3('플랫폼 소개','Platform','プラットフォーム紹介'),'oneclear.html#about'],[L3('주요 기능','Features','主な機能'),'oneclear.html#features'],[L3('도입 절차','Onboarding','導入の流れ'),'oneclear.html#steps']]},
+ {k:L3('W1 OneClear','W1 OneClear','W1 OneClear'),d:L3('통관부터 AEO·FTA까지 프로젝트별로 실시간 공유하는 파트너 맞춤 플랫폼.','A partner platform that shares every project, from clearance to AEO and FTA, in real time.','通関からAEO・FTAまで、プロジェクトごとにリアルタイムで共有するパートナー専用プラットフォーム。'),i:[[L3('플랫폼 소개','Platform','プラットフォーム紹介'),'oneclear.html#about'],[L3('주요 기능','Features','主な機能'),'oneclear.html#features'],[L3('도입 절차','Onboarding','導入の流れ'),'oneclear.html#steps'],[L3('파트너 도입 문의','Partner inquiry','パートナー導入のお問い合わせ'),'contact.html?type=oneclear']]},
  {k:L3('전문가','People','専門家'),d:L3('대표이사와 W의 주요 전문가를 소개합니다.','Meet our CEO and key members.','代表取締役とWの主要メンバーをご紹介します。'),i:[[L3('대표이사','CEO','代表取締役'),'company.html#ceo'],[L3('주요 전문가','Key members','主要メンバー'),'company.html#members']]},
- {k:L3('인사이트·문의','Insights & Contact','インサイト・お問い合わせ'),d:L3('관세통상 뉴스와 상담 신청.','Customs news and consultations.','関税・通商ニュースとご相談。'),i:[[L3('관세통상 인사이트','Insights','インサイト'),'index.html#insight'],[L3('상담 신청','Contact us','ご相談お申込み'),'index.html#contact']]}
+ {k:L3('인사이트·문의','Insights & Contact','インサイト・お問い合わせ'),d:L3('관세통상 뉴스와 상담 신청.','Customs news and consultations.','関税・通商ニュースとご相談。'),i:[[L3('관세통상 뉴스레터','Newsletter','ニュースレター'),'insight.html#news'],[L3('제도 해설·실무 가이드','Guides','制度解説・実務ガイド'),'insight.html#guide'],[L3('언론보도·공지','Press & notices','プレス・お知らせ'),'insight.html#press'],[L3('상담 신청','Contact us','ご相談お申込み'),'contact.html']]}
 ];
 const C={
  draft:L3('시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.','Draft design. Figures, copy and people are placeholders until confirmed.','デザイン案です。数値・文言・専門家情報は確定前の例です。'),
@@ -25,9 +25,9 @@ const C={
 let lang='ko';
 try{const s=localStorage.getItem('w-lang');if(s==='en'||s==='ja')lang=s}catch(_){}
 const g=v=>v==null?'':typeof v==='string'?v:v[lang];
-window.W={get lang(){return lang},g};
+window.W={get lang(){return lang},g,render:()=>render()};
 const hd=document.getElementById('hd'),ft=document.getElementById('ft');
-hd.innerHTML=`<div class="wrap bar"><a class="logo" href="index.html"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a><nav class="gnb" id="gnb" aria-label="Menu"></nav><div class="tools"><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">KOR</button><button id="l-en" data-l="en">ENG</button><button id="l-ja" data-l="ja">JPN</button></div><a class="btn p" href="index.html#contact" data-c="cta"></a><button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu">☰</button></div></div><div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>`;
+hd.innerHTML=`<div class="wrap bar"><a class="logo" href="index.html"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a><nav class="gnb" id="gnb" aria-label="Menu"></nav><div class="tools"><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">KOR</button><button id="l-en" data-l="en">ENG</button><button id="l-ja" data-l="ja">JPN</button></div><a class="btn p" href="contact.html" data-c="cta"></a><button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu">☰</button></div></div><div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>`;
 ft.innerHTML=`<div class="wrap"><div class="fg"><div><img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto"><div class="addr"><span data-c="ad1"></span><span data-c="ad2"></span><span data-c="ad3"></span><span data-c="ad4"></span><span>Tel 02-541-5444 · Fax 02-541-5441</span></div></div><div><h5 data-c="f1"></h5><ul id="fl1"></ul></div><div><h5 data-c="f2"></h5><ul id="fl2"></ul></div><div><h5 data-c="f3"></h5><ul id="fl3"></ul></div></div><div class="fam"><a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="#top" data-c="fam_b"></a><a href="https://www.youtube.com/channel/UCe0hdz9pe5p4RsiwwmERf8A" data-c="fam_y"></a></div><div class="copy"><span>© 2026 W Customs &amp; Trade Law Firm. All rights reserved.</span><a href="#top" data-c="pp"></a><a href="#top" data-c="tos"></a></div></div>`;
 const dr=document.querySelector('.draft');
 const ko={};
@@ -35,14 +35,14 @@ document.querySelectorAll('[data-k]').forEach(e=>{ko[e.dataset.k]=e.innerHTML});
 const gnb=document.getElementById('gnb');
 function li(a){return `<li><a href="${a[1]}">${esc(g(a[0]))}</a></li>`}
 function render(){
- gnb.innerHTML=menu.map((m,i)=>`<div><button aria-expanded="false" aria-controls="mega${i}">${esc(g(m.k))}</button><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p></div><ul>${m.i.map(li).join('')}</ul></div></div></div>`).join('');
+ gnb.innerHTML=menu.map((m,i)=>`<div><button aria-expanded="false" aria-controls="mega${i}">${esc(g(m.k))}</button><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p><p style="margin-top:18px"><a class="more" href="${m.i[0][1].split('#')[0]}">${esc(g(C.more))}</a></p></div><ul>${m.i.map(li).join('')}</ul></div></div></div>`).join('');
  document.getElementById('drawerIn').innerHTML=menu.map(m=>`<details><summary>${esc(g(m.k))}</summary><ul>${m.i.map(li).join('')}</ul></details>`).join('');
  document.getElementById('fl1').innerHTML=menu[0].i.map(li).join('');
  document.getElementById('fl2').innerHTML=menu[2].i.map(li).join('');
- document.getElementById('fl3').innerHTML=menu[5].i.map(li).join('')+li([menu[1].i[2][0],menu[1].i[2][1]]);
+ document.getElementById('fl3').innerHTML=menu[5].i.map(li).join('')+li(menu[1].i[2]);
  document.querySelectorAll('[data-c]').forEach(e=>{e.textContent=g(C[e.dataset.c])});
  if(dr)dr.textContent=g(C.draft);
- const P=window.PAGE||{};
+ const P=window.PAGE||(typeof PAGE!=='undefined'?PAGE:{});
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,v=lang==='ko'?ko[k]:(P[lang]||{})[k];if(v!==undefined)e.innerHTML=v});
  document.documentElement.lang=lang;
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
