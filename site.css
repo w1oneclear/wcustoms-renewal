@@ -34,8 +34,8 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 9
 .logo svg{width:34px;height:34px}
 nav.gnb{display:flex;gap:4px;margin-left:auto}
 nav.gnb>div{position:relative}
-nav.gnb>div>button{white-space:nowrap;background:none;border:0;color:inherit;padding:0 11px;height:72px;font-weight:600;font-size:15.5px}
-nav.gnb>div>button:hover,nav.gnb>div.open>button{color:var(--acc)}
+nav.gnb>div>a.tm{white-space:nowrap;display:flex;align-items:center;color:inherit;padding:0 11px;height:72px;font-weight:600;font-size:15.5px}
+nav.gnb>div>a.tm:hover,nav.gnb>div.open>a.tm{color:var(--acc)}
 .mega{position:fixed;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgb(0 0 0/.25);display:none}
 nav.gnb>div.open .mega{display:block}
 .mega .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:40px;padding-block:32px}
