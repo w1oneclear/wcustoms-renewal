@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관세통상 중요공고 · 관세법인 더블유</title>
+<meta name="claude:search" content="관세법인 더블유 홈페이지 시안의 관세통상 중요공고 페이지입니다. 국내·미국·중국·EU의 관세, AEO, 수출통제, CBAM, 공급망 공고를 다가오는 일정(D-day), 국가·분야 필터, 검색, W 실무 포인트와 함께 보여줍니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="draft"></div>
+<header id="hd"></header>
+<main id="top">
+<section class="sh"><div class="wrap">
+ <p class="crumb"><a href="index.html" data-k="cr0">홈</a> / <a href="insight.html" data-k="cr1">인사이트</a> / <span data-k="cr2">중요공고</span></p>
+ <h1 data-k="h1">관세통상 중요공고</h1>
+ <p class="lead" data-k="hl">국내외 관세·통상 제도 변화 가운데 수출입 기업이 꼭 챙겨야 할 공고를 골라, W의 실무 포인트와 함께 정리합니다.</p>
+ <div class="nstat" id="nstat"></div>
+</div></section>
+
+<section class="band" id="schedule"><div class="wrap">
+ <div class="head"><div><h2 data-k="u_t">다가오는 일정</h2><p class="lead" data-k="u_d">시행·마감이 가까운 순서입니다.</p></div></div>
+ <div class="upc" id="upc"></div>
+</div></section>
+
+<section class="band" id="list" style="background:var(--soft)"><div class="wrap">
+ <div class="head"><div><h2 data-k="l_t">중요공고</h2></div></div>
+ <div class="nfl">
+  <div class="flt" id="fc" role="group" aria-label="Country"></div>
+  <div class="flt" id="ff" role="group" aria-label="Field"></div>
+  <input type="search" id="nq" class="nq" aria-label="search">
+ </div>
+ <p class="ncount" id="ncount" aria-live="polite"></p>
+ <div class="nts" id="nts"></div>
+ <p class="note" data-k="disc">공고 요약은 이해를 돕기 위한 참고 자료이며 법적 효력이 없습니다. 실제 적용 여부와 세부 요건은 각 기관의 원문과 담당 관세사 검토로 확인하시기 바랍니다.</p>
+</div></section>
+
+<section class="band cta2"><div class="wrap">
+ <div><h2 data-k="c_t">우리 회사에 해당되는 공고인지 궁금하다면</h2><p data-k="c_d">품목과 거래국을 알려주시면 담당 관세사가 영향 여부와 대응 방안을 정리해 드립니다.</p></div>
+ <a class="btn" href="contact.html" data-k="c_b">대응 상담 신청</a>
+</div></section>
+</main>
+<footer id="ft"></footer>
+<script>
+window.PAGE={
+en:{cr0:'Home',cr1:'Insights',cr2:'Key notices',h1:'Key customs &amp; trade notices',hl:'We pick the notices from Korea and abroad that importers and exporters must not miss, and add W’s practical points.',u_t:'Coming up',u_d:'Sorted by the nearest effective date or deadline.',l_t:'Key notices',disc:'Summaries are for reference only and have no legal effect. Check the original notice and ask your broker to confirm how it applies to you.',c_t:'Does this notice affect your company?',c_d:'Tell us your products and trading countries. Your broker will assess the impact and next steps.',c_b:'Ask for advice'},
+ja:{cr0:'ホーム',cr1:'インサイト',cr2:'重要公告',h1:'関税・通商 重要公告',hl:'国内外の関税・通商制度の変化のうち、輸出入企業が必ず押さえるべき公告を選び、Wの実務ポイントとともにまとめます。',u_t:'今後の日程',u_d:'施行・締切が近い順です。',l_t:'重要公告',disc:'公告の要約は参考資料であり法的効力はありません。実際の適用可否と詳細要件は各機関の原文と担当関税士の確認でご確認ください。',c_t:'自社に関係する公告か気になる方へ',c_d:'品目と取引国をお知らせいただければ、担当関税士が影響と対応策を整理します。',c_b:'対応のご相談'}
+};
+</script>
+<script src="notices-data.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const L3=window.L3,esc=window.esc,N=window.NOTICES,CN=window.NOTICE_C,FN=window.NOTICE_F,dday=window.dday;
+const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const U={all:L3('전체','All','すべて'),imp:L3('중요','Key','重要'),post:L3('게시','Posted','掲載'),pt:L3('W 실무 포인트','W’s practical point','Wの実務ポイント'),src:L3('원문 보기','Read original','原文を見る'),ask:L3('대응 상담','Get advice','対応相談'),q:L3('공고 검색','Search notices','公告を検索'),
+ cnt:L3('건','notices','件'),none:L3('조건에 맞는 공고가 없습니다.','No notices match.','条件に合う公告はありません。'),upd:L3('업데이트','Updated','更新'),tot:L3('중요공고','Key notices','重要公告'),up:L3('다가오는 일정','Coming up','今後の日程'),today:L3('오늘','Today','本日'),done:L3('시행 중','In effect','施行中')};
+let L=window.W.lang,fc='all',ff='all',q='';
+const fmt=d=>d.replace(/-/g,'.');
+const dd=d=>{const n=dday(d,today);return n>0?`D-${n}`:n===0?'D-DAY':''};
+const ups=()=>N.filter(n=>n.k&&dday(n.k.d,today)>=0).sort((a,b)=>a.k.d.localeCompare(b.k.d));
+function list(){
+ const g=v=>v[L],t=q.trim().toLowerCase();
+ const r=N.filter(n=>(fc==='all'||n.c===fc)&&(ff==='all'||n.f===ff)&&(!t||[g(n.t),g(n.s),g(n.p),g(n.ag)].join(' ').toLowerCase().includes(t)));
+ document.getElementById('ncount').textContent=`${r.length} ${g(U.cnt)}`;
+ document.getElementById('nts').innerHTML=r.length?r.map(n=>{const k=n.k?`<span class="kd">${esc(g(n.k.l))} <b>${fmt(n.k.d)}</b>${dd(n.k.d)?` <em class="dd">${dd(n.k.d)}</em>`:''}</span>`:'';
+  return `<article class="nt" id="${n.id}"><div class="tg"><span class="imp">${esc(g(U.imp))}</span><span>${esc(g(CN[n.c]))}</span><span>${esc(g(FN[n.f]))}</span></div><h3>${esc(g(n.t))}</h3><p class="mt"><span>${esc(g(n.ag))}</span><span>${esc(g(U.post))} ${fmt(n.dt)}</span>${k}</p><p class="sm">${esc(g(n.s))}</p><div class="pt"><b>${esc(g(U.pt))}</b>${esc(g(n.p))}</div><div class="ac"><a class="btn g2" href="${n.u}" target="_blank" rel="noopener noreferrer">${esc(g(U.src))} · ${esc(g(n.src))} ↗</a><a class="btn p" href="contact.html?notice=${n.id}${n.svc?'&svc='+n.svc:''}">${esc(g(U.ask))}</a></div></article>`}).join(''):`<p class="note">${esc(g(U.none))}</p>`;
+}
+window.onLang=l=>{L=l;const g=v=>v[l];
+ const up=ups();
+ document.getElementById('nstat').innerHTML=`<span>${esc(g(U.upd))} <b>${fmt(window.NOTICE_AS_OF)}</b></span><span>${esc(g(U.tot))} <b>${N.length}</b></span><span>${esc(g(U.up))} <b>${up.length}</b></span>`;
+ document.getElementById('upc').innerHTML=up.slice(0,4).map((n,i)=>`<a href="#${n.id}"><span class="no">${String(i+1).padStart(2,'0')}</span><em class="dd">${dd(n.k.d)||esc(g(U.today))}</em><span class="dt">${fmt(n.k.d)} · ${esc(g(n.k.l))}</span><b>${esc(g(n.t))}</b><small>${esc(g(CN[n.c]))} · ${esc(g(FN[n.f]))}</small></a>`).join('');
+ document.getElementById('fc').innerHTML=['all',...Object.keys(CN)].map(k=>`<button type="button" data-v="${k}" aria-pressed="${fc===k}">${esc(g(k==='all'?U.all:CN[k]))}</button>`).join('');
+ document.getElementById('ff').innerHTML=['all',...Object.keys(FN)].map(k=>`<button type="button" data-v="${k}" aria-pressed="${ff===k}">${esc(g(k==='all'?U.all:FN[k]))}</button>`).join('');
+ const qi=document.getElementById('nq');qi.placeholder=g(U.q);qi.setAttribute('aria-label',g(U.q));
+ list();
+};
+document.getElementById('fc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fc=b.dataset.v;window.onLang(L)}});
+document.getElementById('ff').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ff=b.dataset.v;window.onLang(L)}});
+document.getElementById('nq').addEventListener('input',e=>{q=e.target.value;list()});
+window.onLang(L);
+}
+</script>
+</body>
+</html>

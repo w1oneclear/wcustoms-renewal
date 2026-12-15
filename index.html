@@ -165,6 +165,7 @@
 <section class="band" id="insight" style="background:var(--soft)">
  <div class="wrap">
   <div class="head"><div><h2 data-k="i_t">관세통상 인사이트</h2><p class="lead" data-k="i_d">제도 변화와 실무 포인트를 W의 전문가가 정리합니다.</p></div><a class="more" href="insight.html" data-k="i_m">인사이트 전체 보기</a></div>
+  <div class="nb" id="nb"></div>
   <div class="ins" id="ins"></div>
  </div>
 </section>
@@ -179,6 +180,7 @@
 
 <footer id="ft"></footer>
 
+<script src="notices-data.js"></script>
 <script src="common.js"></script>
 <script>
 {
@@ -296,7 +298,13 @@ function render(){
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
 {const v=document.getElementById('hvid'),h=document.getElementById('hero');
  if(v){if(matchMedia('(prefers-reduced-motion:reduce)').matches)h.classList.add('has-video');else{v.addEventListener('playing',()=>h.classList.add('has-video'),{once:true});v.play().catch(()=>{})}}}
-window.PAGE=T;window.onLang=l=>{lang=l;render()};W.render();
+
+function renderNB(){const N=window.NOTICES;if(!N)return;const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10),fm=d=>d.replace(/-/g,'.');
+ const T2={a:L3('관세통상 중요공고','Key notices','重要公告'),b:L3('다가오는 일정','Coming up','今後の日程'),m:L3('전체 보기','View all','すべて見る')};
+ const up=N.filter(n=>n.k&&window.dday(n.k.d,today)>=0).sort((a,b)=>a.k.d.localeCompare(b.k.d)).slice(0,4);
+ document.getElementById('nb').innerHTML=`<div><h3>${esc(g(T2.a))}<a href="notices.html#list">${esc(g(T2.m))}</a></h3><ul>${N.slice(0,5).map(n=>`<li><a href="notices.html#${n.id}"><span class="c">${esc(g(window.NOTICE_C[n.c]))}</span><b>${esc(g(n.t))}</b><time datetime="${n.dt}">${fm(n.dt)}</time></a></li>`).join('')}</ul></div><div><h3>${esc(g(T2.b))}<a href="notices.html#schedule">${esc(g(T2.m))}</a></h3><ul>${up.map(n=>{const x=window.dday(n.k.d,today);return `<li><a href="notices.html#${n.id}"><em class="dd">${x?'D-'+x:'D-DAY'}</em><b>${esc(g(n.t))}</b><span class="d">${fm(n.k.d)}</span></a></li>`}).join('')}</ul></div>`;
+}
+window.PAGE=T;window.onLang=l=>{lang=l;render();renderNB()};W.render();
 }
 </script>
 </body>
