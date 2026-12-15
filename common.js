@@ -11,14 +11,18 @@ const menu=[
  {h:'company.html#ceo',k:L3('전문가','People','専門家'),d:L3('대표이사와 W의 주요 전문가를 소개합니다.','Meet our CEO and key members.','代表取締役とWの主要メンバーをご紹介します。'),i:[[L3('대표이사','CEO','代表取締役'),'company.html#ceo'],[L3('주요 전문가','Key members','主要メンバー'),'company.html#members']]},
  {h:'insight.html',k:L3('인사이트·문의','Insights & Contact','インサイト・お問い合わせ'),d:L3('관세통상 뉴스와 상담 신청.','Customs news and consultations.','関税・通商ニュースとご相談。'),i:[[L3('관세통상 뉴스레터','Newsletter','ニュースレター'),'insight.html#news'],[L3('제도 해설·실무 가이드','Guides','制度解説・実務ガイド'),'insight.html#guide'],[L3('언론보도·공지','Press & notices','プレス・お知らせ'),'insight.html#press'],[L3('상담 신청','Contact us','ご相談お申込み'),'contact.html']]}
 ];
+const OFF=[
+ {n:L3('본사(강남)','Head Office (Gangnam)','本社(江南)'),a:L3('서울특별시 강남구 학동로 209, 나동 4층(논현동)','4F, Bldg. Na, 209 Hakdong-ro, Gangnam-gu, Seoul','ソウル特別市江南区鶴洞路209 ナ棟4階(論峴洞)'),t:'02-541-5444',f:'02-541-5441'},
+ {n:L3('경인지역본부(송도)','Gyeongin Regional Office (Songdo)','京仁地域本部(松島)'),a:L3('인천광역시 연수구 인천타워대로 323, 에이동 1618호(송도동, 송도센트로드)','#1618, Bldg. A, Songdo Centroad, 323 Incheon Tower-daero, Yeonsu-gu, Incheon','仁川広域市延寿区仁川タワー大路323 A棟1618号(松島洞、松島セントロード)'),t:'032-833-5444',f:'032-832-5444'},
+ {n:L3('영남지역본부(창원)','Yeongnam Regional Office (Changwon)','嶺南地域本部(昌原)'),a:L3('경상남도 창원시 의창구 용동로83번안길 7, 5층 507호(사림동, 미래드림)','#507, 5F, Miraedream, 7 Yongdong-ro 83beonan-gil, Uichang-gu, Changwon, Gyeongsangnam-do','慶尚南道昌原市義昌区龍洞路83番アンギル7 5階507号(士林洞、ミレドリーム)'),t:'055-289-5444',f:'055-289-5441'},
+ {n:L3('호남지역본부(광주)','Honam Regional Office (Gwangju)','湖南地域本部(光州)'),a:L3('광주광역시 북구 일곡로 48, 3층(일곡동)','3F, 48 Ilgok-ro, Buk-gu, Gwangju','光州広域市北区一谷路48 3階(一谷洞)')},
+ {n:L3('호남지역본부(여수)','Honam Regional Office (Yeosu)','湖南地域本部(麗水)'),a:L3('전라남도 여수시 공화남1길 33, 3층(공화동, 대원빌딩)','3F, Daewon Bldg., 33 Gonghwanam 1-gil, Yeosu, Jeollanam-do','全羅南道麗水市共和南1ギル33 3階(共和洞、大院ビル)')}
+];
+const tf=o=>o.t?`<span class="tf"><i>T <a href="tel:${o.t}">${o.t}</a></i> ${o.f?`<i>F ${o.f}</i>`:''}</span>`:'';
 const C={
  draft:L3('시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.','Draft design. Figures, copy and people are placeholders until confirmed.','デザイン案です。数値・文言・専門家情報は確定前の例です。'),
  cta:L3('상담 신청','Contact us','ご相談'),more:L3('자세히 보기','Learn more','詳しく見る'),home:L3('홈','Home','ホーム'),
  f1:L3('회사','Company','会社'),f2:L3('서비스','Services','サービス'),f3:L3('고객지원','Support','サポート'),
- ad1:L3('본사 · 서울특별시 강남구 학동로 209 나동 4층','HQ · 4F, Bldg B, 209 Hakdong-ro, Gangnam-gu, Seoul','本社 · ソウル特別市江南区鶴洞路209 ナ棟4階'),
- ad2:L3('경인 · 인천광역시 연수구 인천타워대로 323 송도센트로드 A동 1618호','Gyeongin · #1618 A-dong, 323 Incheon Tower-daero, Yeonsu-gu, Incheon','京仁 · 仁川広域市延寿区仁川タワー大路323 松島セントロードA棟1618号'),
- ad3:L3('호남(광주) · 광주광역시 북구 첨단과기로 208번길 43-10 마루힐IBC 522호','Honam (Gwangju) · #522, 43-10 Cheomdangwagi-ro 208beon-gil, Buk-gu, Gwangju','湖南(光州) · 光州広域市北区尖端科技路208番ギル43-10 マルヒルIBC 522号'),
- ad4:L3('호남(여수) · 전라남도 여수시 공화남1길 33 3층','Honam (Yeosu) · 3F, 33 Gonghwanam 1-gil, Yeosu, Jeollanam-do','湖南(麗水) · 全羅南道麗水市共和南1ギル33 3階'),
  fam_b:L3('관세법인 더블유 블로그','W Customs blog','関税法人ダブリュー ブログ'),fam_y:L3('유튜브 WTV','YouTube WTV','YouTube WTV'),
  pp:L3('개인정보처리방침','Privacy policy','個人情報保護方針'),tos:L3('이용약관','Terms of use','利用規約'),brand:L3('관세법인 더블유','W Customs & Trade Law Firm','関税法人ダブリュー')
 };
@@ -28,7 +32,7 @@ const g=v=>v==null?'':typeof v==='string'?v:v[lang];
 window.W={get lang(){return lang},g,render:()=>render()};
 const hd=document.getElementById('hd'),ft=document.getElementById('ft');
 hd.innerHTML=`<div class="wrap bar"><a class="logo" href="index.html"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a><nav class="gnb" id="gnb" aria-label="Menu"></nav><div class="tools"><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">KOR</button><button id="l-en" data-l="en">ENG</button><button id="l-ja" data-l="ja">JPN</button></div><a class="btn p" href="contact.html" data-c="cta"></a><button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu">☰</button></div></div><div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>`;
-ft.innerHTML=`<div class="wrap"><div class="fg"><div><img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto"><div class="addr"><span data-c="ad1"></span><span data-c="ad2"></span><span data-c="ad3"></span><span data-c="ad4"></span><span>Tel 02-541-5444 · Fax 02-541-5441</span></div></div><div><h5 data-c="f1"></h5><ul id="fl1"></ul></div><div><h5 data-c="f2"></h5><ul id="fl2"></ul></div><div><h5 data-c="f3"></h5><ul id="fl3"></ul></div></div><div class="fam"><a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="#top" data-c="fam_b"></a><a href="https://www.youtube.com/channel/UCe0hdz9pe5p4RsiwwmERf8A" data-c="fam_y"></a></div><div class="copy"><span>© 2026 W Customs &amp; Trade Law Firm. All rights reserved.</span><a href="#top" data-c="pp"></a><a href="#top" data-c="tos"></a></div></div>`;
+ft.innerHTML=`<div class="wrap"><div class="fg"><div><img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto"><div class="addr" id="fad"></div></div><div><h5 data-c="f1"></h5><ul id="fl1"></ul></div><div><h5 data-c="f2"></h5><ul id="fl2"></ul></div><div><h5 data-c="f3"></h5><ul id="fl3"></ul></div></div><div class="fam"><a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="#top" data-c="fam_b"></a><a href="https://www.youtube.com/channel/UCe0hdz9pe5p4RsiwwmERf8A" data-c="fam_y"></a></div><div class="copy"><span>© 2026 W Customs &amp; Trade Law Firm. All rights reserved.</span><a href="#top" data-c="pp"></a><a href="#top" data-c="tos"></a></div></div>`;
 const dr=document.querySelector('.draft');
 const ko={};
 document.querySelectorAll('[data-k]').forEach(e=>{ko[e.dataset.k]=e.innerHTML});
@@ -40,6 +44,8 @@ function render(){
  document.getElementById('fl1').innerHTML=menu[0].i.map(li).join('');
  document.getElementById('fl2').innerHTML=menu[2].i.map(li).join('');
  document.getElementById('fl3').innerHTML=menu[5].i.map(li).join('')+li(menu[1].i[2]);
+ document.getElementById('fad').innerHTML=OFF.map(o=>`<span><b>${esc(g(o.n))}</b> ${esc(g(o.a))}${o.t?`<i class="nw">T ${o.t}</i>`:''}</span>`).join('');
+ {const el=document.getElementById('offices');if(el)el.innerHTML=OFF.map(o=>`<div><b>${esc(g(o.n))}</b>${tf(o)}<span>${esc(g(o.a))}</span></div>`).join('')}
  document.querySelectorAll('[data-c]').forEach(e=>{e.textContent=g(C[e.dataset.c])});
  if(dr)dr.textContent=g(C.draft);
  const P=window.PAGE||(typeof PAGE!=='undefined'?PAGE:{});

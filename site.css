@@ -273,7 +273,14 @@ footer a:hover{color:#fff}
 .card p{color:var(--mute);font-size:15px}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}}
-.loc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.loc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.loc div{background:var(--card)}
+.loc .tf{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.loc .tf a{color:var(--deep2)}
+.loc .tf i{font-style:normal;white-space:nowrap;margin-right:12px}
+.addr .nw{font-style:normal;white-space:nowrap;display:block}
+.addr b{color:#fff;font-weight:600}
+@media(max-width:1200px){.loc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .loc div{border:1px solid var(--line);border-radius:16px;padding:20px}
 .loc b{display:block;margin-bottom:6px}
 .loc span{color:var(--mute);font-size:14.5px}
