@@ -92,7 +92,7 @@ const exp=[
  M(L3('선임','Associate','シニアアソシエイト'),L3('유승연','Seung-yeon Yoo','ユ・スンヨン'),L3('관세사 자격자','Customs broker qualified','関税士資格者'),[L3('Consulting Service Team','Consulting Service Team','Consulting Service Team')])
 ];
 
-window.onLang=l=>{const g=v=>typeof v==='string'?v:v[l];document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex"><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('')};
+window.onLang=l=>{const g=v=>typeof v==='string'?v:v[l];document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex ${/고문/.test(e.t.ko)?'adv':/선임/.test(e.t.ko)?'asc':'ptn'}"><span class="seal" aria-hidden="true">${esc(e.n.ko[0])}</span><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('')};
 window.onLang(window.W.lang);
 }
 </script>
