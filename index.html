@@ -145,16 +145,28 @@
  <div class="wrap">
   <div class="head"><div><h2 data-k="e_t">W의 전문가</h2><p class="lead" data-k="e_d">세관장 출신 고문단과 관세사, 국제변호사, AEO·ISO 전문가가 각 분야에서 고객사를 직접 맡습니다.</p></div></div>
   <div class="ceo">
-   <div><span class="role" data-k="ceo_r">대표이사 / Leader</span><h3 data-k="c_n2">정민규</h3><span class="q" data-k="ceo_q">관세사</span></div>
-   <ul>
-    <li data-k="cl1">前 삼일회계법인 국제조세팀(2007~2011)</li>
-    <li data-k="cl2">前 PwC 관세법인 설립 등기이사(2011~2012)</li>
-    <li data-k="cl3">現 산업통상자원부 월간통상 편집위원(2021~)</li>
-    <li data-k="cl4">現 세관 관세심사위원·특허심사위원·납세심사위원</li>
-    <li data-k="cl5">관세청장 표창('17, '25), 부총리·기획재정부장관 표창('20)</li>
-    <li data-k="cl6">산업통상자원부장관 단체 표창('21)</li>
-    <li data-k="cl7">『관세평가』, 『FTA 실무』, 『FTA 따라하기』 저자</li>
-    <li data-k="cl8">성균관대 경영학·정보통신공학 학사, 한남대 경영학 박사 수료</li>
+   <div class="cfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+   <div class="cl">
+    <div class="emb" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="cemg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0ff"/><stop offset=".5" stop-color="#7b8bff"/><stop offset="1" stop-color="#ff7a5c"/></linearGradient><radialGradient id="ceor" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".4" stop-color="#5b7bff" stop-opacity=".35"/><stop offset="1" stop-color="#0a1f4d" stop-opacity=".2"/></radialGradient></defs>
+     <g class="r1"><circle cx="100" cy="100" r="92" fill="none" stroke="url(#cemg)" stroke-width="1.5" stroke-dasharray="4 10" opacity=".7"/></g>
+     <g class="r2"><ellipse cx="100" cy="100" rx="84" ry="30" fill="none" stroke="url(#cemg)" stroke-width="2" opacity=".85"/><circle cx="184" cy="100" r="4" fill="#fff"/></g>
+     <g class="r3"><ellipse cx="100" cy="100" rx="30" ry="84" fill="none" stroke="url(#cemg)" stroke-width="1.4" opacity=".6"/><circle cx="100" cy="16" r="3" fill="#7fe0ff"/></g>
+     <circle cx="100" cy="100" r="50" fill="url(#ceor)" stroke="rgb(255 255 255/.35)"/>
+     <text x="100" y="108" text-anchor="middle" font-family="Pretendard,Arial,sans-serif" font-weight="800" font-size="24" fill="#fff" letter-spacing="2">CEO</text></svg></div>
+    <span class="role" data-k="ceo_r">대표이사 / Leader</span>
+    <h3 class="gt" data-k="c_n2">정민규</h3>
+    <span class="q" data-k="ceo_q">관세사</span>
+    <div class="cst"><div><b>19<small>+</small></b><span data-k="cs1">관세·국제조세 경력(년)</span></div><div><b>3</b><span data-k="cs2">전문 저서(권)</span></div><div><b>4</b><span data-k="cs3">정부 표창(회)</span></div></div>
+   </div>
+   <ul class="cr">
+    <li><em>CAREER</em><span data-k="cl1">前 삼일회계법인 국제조세팀(2007~2011)</span></li>
+    <li><em>CAREER</em><span data-k="cl2">前 PwC 관세법인 설립 등기이사(2011~2012)</span></li>
+    <li><em class="nw">NOW</em><span data-k="cl3">現 산업통상자원부 월간통상 편집위원(2021~)</span></li>
+    <li><em class="nw">NOW</em><span data-k="cl4">現 세관 관세심사위원·특허심사위원·납세심사위원</span></li>
+    <li><em class="aw">AWARD</em><span data-k="cl5">관세청장 표창('17, '25), 부총리·기획재정부장관 표창('20)</span></li>
+    <li><em class="aw">AWARD</em><span data-k="cl6">산업통상자원부장관 단체 표창('21)</span></li>
+    <li><em class="bk">AUTHOR</em><span data-k="cl7">『관세평가』, 『FTA 실무』, 『FTA 따라하기』 저자</span></li>
+    <li><em class="bk">EDU</em><span data-k="cl8">성균관대 경영학·정보통신공학 학사, 한남대 경영학 박사 수료</span></li>
    </ul>
   </div>
   <div class="exp" id="exp"></div>
@@ -308,6 +320,7 @@ function renderNB(){const N=window.NOTICES;if(!N)return;const today=new Date(Dat
  const up=N.filter(n=>n.k&&window.dday(n.k.d,today)>=0).sort((a,b)=>a.k.d.localeCompare(b.k.d)).slice(0,4);
  document.getElementById('nb').innerHTML=`<div><h3>${esc(g(T2.a))}<a href="notices.html#list">${esc(g(T2.m))}</a></h3><ul>${N.slice(0,5).map(n=>`<li><a href="notices.html#${n.id}"><span class="c">${esc(g(window.NOTICE_C[n.c]))}</span><b>${esc(g(n.t))}</b><time datetime="${n.dt}">${fm(n.dt)}</time></a></li>`).join('')}</ul></div><div><h3>${esc(g(T2.b))}<a href="notices.html#schedule">${esc(g(T2.m))}</a></h3><ul>${up.map(n=>{const x=window.dday(n.k.d,today);return `<li><a href="notices.html#${n.id}"><em class="dd">${x?'D-'+x:'D-DAY'}</em><b>${esc(g(n.t))}</b><span class="d">${fm(n.k.d)}</span></a></li>`}).join('')}</ul></div>`;
 }
+Object.assign(T.en,{cs1:'Years in customs &amp; intl. tax',cs2:'Books authored',cs3:'Government awards'});Object.assign(T.ja,{cs1:'関税・国際租税の経歴(年)',cs2:'専門著書(冊)',cs3:'政府表彰(回)'});
 window.PAGE=T;window.onLang=l=>{lang=l;render();renderNB()};W.render();
 }
 </script>
