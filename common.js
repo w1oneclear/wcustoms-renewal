@@ -71,6 +71,7 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
 burger.addEventListener('click',()=>{const on=drawer.classList.toggle('on');burger.setAttribute('aria-expanded',String(on))});
 drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.classList.remove('on');burger.setAttribute('aria-expanded','false')}});
+const onScroll=()=>hd.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',onScroll,{passive:true});onScroll();
 render();
 addEventListener('load',()=>{const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t)t.scrollIntoView()});
 }
