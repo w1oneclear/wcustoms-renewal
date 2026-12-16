@@ -71,8 +71,8 @@
   <div class="head"><div><h2 data-k="s_t">업종을 알면 관세가 보입니다</h2><p class="lead" data-k="s_d">업종별로 반복되는 관세 리스크와, 그에 맞춘 W의 서비스 조합을 확인하세요.</p></div><a class="more" href="#diag" data-k="s_m">우리 회사 AI 사전진단</a></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="ind" id="indPanel" role="tabpanel">
-   <div><h3 data-k="s_i">자주 겪는 이슈</h3><ul id="indIssues"></ul></div>
-   <div><h3 data-k="s_c">W의 서비스 조합</h3><div class="chips" id="indChips"></div></div>
+   <div class="iss"><span class="ey">RISK CHECK</span><h3 data-k="s_i">자주 겪는 이슈</h3><ol id="indIssues"></ol></div>
+   <div class="mix"><span class="ey">W SOLUTION</span><h3 data-k="s_c">W의 서비스 조합</h3><div class="flow" id="indChips"></div></div>
   </div>
   <p class="note" data-k="s_note">업종 분류와 이슈 문구는 시안용 예시입니다.</p>
  </div>
@@ -288,8 +288,9 @@ function render(){
  document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${esc(g(MORE))}</span></a>`).join('');
  document.getElementById('tabs').innerHTML=ind.map((x,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-i="${i}">${esc(g(x.t))}</button>`).join('');
  const c=ind[cur];
- document.getElementById('indIssues').innerHTML=c.i.map(x=>`<li>${esc(g(x))}</li>`).join('');
- document.getElementById('indChips').innerHTML=c.c.map((n,j)=>`<span class="${j===0?'k':''}">${esc(g(svc[n].t))}</span>`).join('');
+ document.getElementById('indIssues').innerHTML=c.i.map((x,j)=>`<li><i>${String(j+1).padStart(2,'0')}</i><span>${esc(g(x))}</span></li>`).join('');
+ {const RK=[L3('핵심','Core','中核'),L3('연계','Linked','連携'),L3('연계','Linked','連携'),L3('연계','Linked','連携')],SID=['customs','audit','refund','fta','aeo'];
+ document.getElementById('indChips').innerHTML=c.c.map((n,j)=>`<a class="nd${j===0?' k':''}" href="services.html#${SID[n]}"><span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${svc[n].p}" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>${esc(g(svc[n].t))}</b><em>${esc(g(RK[j]))}</em></a>`).join('')+`<a class="fl-cta" href="#diag">${esc(g(L3('우리 회사 조합 AI 진단 →','Run AI pre-diagnosis →','AI事前診断で確認 →')))}</a>`;}
  document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex"><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('');
  const pal=['#0f3a63','#e8452c','#2e6f8e'];
  document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in${x.big?' big':''}" href="insight.html#news"><span class="th"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${pal[i]}"/><circle cx="${120-i*30}" cy="${30+i*10}" r="${26+i*4}" fill="#fff" opacity=".12"/><rect x="18" y="56" width="${60+i*14}" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="18" y="68" width="${36+i*10}" height="6" rx="3" fill="#fff" opacity=".3"/></svg></span><div><small>${esc(g(x.c))}</small><h3>${esc(g(x.t))}</h3><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time></div></a>`).join('');
