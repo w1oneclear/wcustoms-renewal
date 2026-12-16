@@ -301,7 +301,7 @@ const esc=window.esc;
 const g=v=>v==null?'':typeof v==='string'?v:v[lang];
 const MORE=L3('자세히 보기','Learn more','詳しく見る');
 function render(){
- document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${esc(g(MORE))}</span></a>`).join('');
+ document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${['customs','audit','refund','fta','aeo'][i]}"><span class="sim"><img src="media/svc-${['customs','audit','refund','fta','aeo'][i]}.webp" alt="" loading="lazy" width="1200" height="750"></span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s.p}" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${esc(g(s.t))}</h3><p>${esc(g(s.d))}</p><span class="more">${esc(g(MORE))}</span></a>`).join('');
  document.getElementById('tabs').innerHTML=ind.map((x,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-i="${i}">${esc(g(x.t))}</button>`).join('');
  const c=ind[cur];
  document.getElementById('indIssues').innerHTML=c.i.map((x,j)=>`<li><i>${String(j+1).padStart(2,'0')}</i><span>${esc(g(x))}</span></li>`).join('');

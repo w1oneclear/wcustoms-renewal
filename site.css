@@ -674,3 +674,13 @@ header:not(.scrolled) .lang button[aria-pressed=true]{background:#fff;color:var(
 .sh.has-video{min-height:min(64vh,620px);display:flex;align-items:center}
 .sh.has-video>.wrap{width:100%}
 .sh.has-video h1{text-shadow:0 2px 24px rgb(0 0 0/.35)}
+/* ===== Service cyber images ===== */
+.svc a{position:relative;overflow:hidden;padding-top:0}
+.svc .sim{display:block;margin:0 -22px 4px;aspect-ratio:16/10;overflow:hidden;background:#04102a;position:relative}
+.svc .sim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.svc .sim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(4 16 42/.35));pointer-events:none}
+.svc a:hover .sim img{transform:scale(1.06);filter:saturate(1.2) brightness(1.08)}
+.svc a>svg{position:absolute;top:calc((100% - 0px)*0);margin-top:0;display:none}
+.sim.big{display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 24px 50px -28px rgb(4 16 42/.7);background:#04102a}
+.sim.big img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:reduce){.svc a:hover .sim img{transform:none}}
