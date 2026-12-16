@@ -665,3 +665,12 @@ header:not(.scrolled) .lang button[aria-pressed=true]{background:#fff;color:var(
 .loc .rc{margin-bottom:4px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--deep2);display:flex;gap:6px}.loc .rc i{font-style:normal}
 .loc .mp{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--deep2)}
 .ceo .gt{padding-bottom:.14em;margin-bottom:-.06em}
+/* ===== Sub-hero video ===== */
+.shv{position:absolute;inset:0;z-index:-1;display:none}
+.shv video{width:100%;height:100%;object-fit:cover;display:block}
+.shv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 22 52/.88) 0%,rgb(6 22 52/.62) 42%,rgb(6 22 52/.15) 100%),linear-gradient(0deg,rgb(6 22 52/.6),transparent 45%)}
+.sh.has-video .shv{display:block}
+.sh.has-video .sha,.sh.has-video::after{display:none}
+.sh.has-video{min-height:min(64vh,620px);display:flex;align-items:center}
+.sh.has-video>.wrap{width:100%}
+.sh.has-video h1{text-shadow:0 2px 24px rgb(0 0 0/.35)}

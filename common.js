@@ -81,3 +81,6 @@ const onScroll=()=>hd.classList.toggle('scrolled',scrollY>24);addEventListener('
 render();
 addEventListener('load',()=>{const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t)t.scrollIntoView()});
 }
+
+// sub-hero video
+document.querySelectorAll('.sh .shv video').forEach(v=>{const sh=v.closest('.sh');const on=()=>sh.classList.add('has-video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();sh.classList.add('has-video');return}v.addEventListener('playing',on,{once:true});const p=v.play();if(p)p.catch(()=>{})});
