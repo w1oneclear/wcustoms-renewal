@@ -578,3 +578,6 @@ header:not(.scrolled) .lang button[aria-pressed=true]{background:#fff;color:var(
 .exl{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px;font-size:13px;color:var(--mute)}
 .exl span{display:inline-flex;align-items:center;gap:6px}
 .exl i{width:14px;height:4px;border-radius:2px}
+
+.ex .seal svg{width:24px;height:24px}
+.ex .seal{color:#fff}
