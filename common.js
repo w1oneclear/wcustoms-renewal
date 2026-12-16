@@ -37,9 +37,13 @@ const dr=document.querySelector('.draft');
 const ko={};
 document.querySelectorAll('[data-k]').forEach(e=>{ko[e.dataset.k]=e.innerHTML});
 const gnb=document.getElementById('gnb');
+const here=(location.pathname.split('/').pop()||'index.html');
+const pg=u=>u.split(/[#?]/)[0];
+const curI=(()=>{let i=menu.findIndex(m=>pg(m.h)===here);if(i<0)i=menu.findIndex(m=>m.i.some(x=>pg(x[1])===here&&pg(x[1])!=='index.html'));return here==='index.html'?-1:i})();
+const cur=m=>menu.indexOf(m)===curI;
 function li(a){return `<li><a href="${a[1]}">${esc(g(a[0]))}</a></li>`}
 function render(){
- gnb.innerHTML=menu.map((m,i)=>`<div><a class="tm" href="${m.h}" aria-haspopup="true" aria-expanded="false" aria-controls="mega${i}">${esc(g(m.k))}</a><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p><p style="margin-top:18px"><a class="more" href="${m.h}">${esc(g(C.more))}</a></p></div><ul>${m.i.map(li).join('')}</ul></div></div></div>`).join('');
+ gnb.innerHTML=menu.map((m,i)=>`<div><a class="tm${cur(m)?' cur':''}" href="${m.h}" aria-haspopup="true" aria-expanded="false" aria-controls="mega${i}">${esc(g(m.k))}</a><div class="mega" id="mega${i}"><div class="wrap"><div><h4>${esc(g(m.k))}</h4><p>${esc(g(m.d))}</p><p style="margin-top:18px"><a class="more" href="${m.h}">${esc(g(C.more))}</a></p></div><ul>${m.i.map(li).join('')}</ul></div></div></div>`).join('');
  document.getElementById('drawerIn').innerHTML=menu.map(m=>`<details><summary>${esc(g(m.k))}</summary><ul>${m.i.map(li).join('')}</ul></details>`).join('');
  document.getElementById('fl1').innerHTML=menu[0].i.map(li).join('');
  document.getElementById('fl2').innerHTML=menu[2].i.map(li).join('');
