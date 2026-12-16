@@ -85,3 +85,12 @@ addEventListener('load',()=>{const h=location.hash.slice(1),t=h&&document.getEle
 
 // sub-hero video (class has-video is set in markup so the poster shows at once)
 document.querySelectorAll('.sh .shv video').forEach(v=>{const sh=v.closest('.sh');sh.classList.add('has-video');const ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',()=>sh.classList.remove('has-video'));if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return}const p=v.play();if(p)p.catch(()=>{})});
+
+// CTA band enhancement: eyebrow + action group with phone
+(()=>{const lab={e:L3('GET STARTED','GET STARTED','GET STARTED'),t:L3('전화 상담','Call us','お電話'),h:L3('평일 09:00–18:00','Weekdays 09:00–18:00','平日 09:00–18:00')};
+ const draw=()=>{const g=v=>v[window.W.lang]||v.ko;document.querySelectorAll('.cta2 .wrap').forEach(w=>{let a=w.querySelector('.cta-act');const btn=w.querySelector(':scope>.btn, .cta-act>.btn');
+  if(!a){a=document.createElement('div');a.className='cta-act';w.appendChild(a);a.appendChild(btn);a.insertAdjacentHTML('beforeend','<a class="cta-tel" href="tel:02-541-5444"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small></small><b>02-541-5444</b></span></a><p class="cta-h"></p>');
+   const h=w.querySelector('h2');if(h&&!w.querySelector('.cta-e'))h.insertAdjacentHTML('beforebegin','<span class="cta-e"></span>')}
+  w.querySelector('.cta-e').textContent=g(lab.e);w.querySelector('.cta-tel small').textContent=g(lab.t);w.querySelector('.cta-h').textContent=g(lab.h)})};
+ const orig=window.W.render;window.W.render=()=>{orig();draw()};draw();
+ document.addEventListener('click',e=>{if(e.target.closest('.lang button'))setTimeout(draw,0)})})();
