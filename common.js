@@ -39,7 +39,7 @@ document.querySelectorAll('[data-k]').forEach(e=>{ko[e.dataset.k]=e.innerHTML});
 const gnb=document.getElementById('gnb');
 const here=(location.pathname.split('/').pop()||'index.html');
 const pg=u=>u.split(/[#?]/)[0];
-const curI=(()=>{let i=menu.findIndex(m=>pg(m.h)===here);if(i<0)i=menu.findIndex(m=>m.i.some(x=>pg(x[1])===here&&pg(x[1])!=='index.html'));return here==='index.html'?-1:i})();
+const curI=(()=>{let i=menu.findIndex(m=>pg(m.h)===here);if(i<0)i=menu.findLastIndex(m=>m.i.some(x=>pg(x[1])===here&&pg(x[1])!=="index.html"));return here==='index.html'?-1:i})();
 const cur=m=>menu.indexOf(m)===curI;
 function li(a){return `<li><a href="${a[1]}">${esc(g(a[0]))}</a></li>`}
 function render(){
