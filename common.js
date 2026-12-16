@@ -82,5 +82,5 @@ render();
 addEventListener('load',()=>{const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t)t.scrollIntoView()});
 }
 
-// sub-hero video
-document.querySelectorAll('.sh .shv video').forEach(v=>{const sh=v.closest('.sh');const on=()=>sh.classList.add('has-video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();sh.classList.add('has-video');return}v.addEventListener('playing',on,{once:true});const p=v.play();if(p)p.catch(()=>{})});
+// sub-hero video (class has-video is set in markup so the poster shows at once)
+document.querySelectorAll('.sh .shv video').forEach(v=>{const sh=v.closest('.sh');sh.classList.add('has-video');const ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',()=>sh.classList.remove('has-video'));if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return}const p=v.play();if(p)p.catch(()=>{})});

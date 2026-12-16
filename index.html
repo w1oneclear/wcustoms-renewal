@@ -16,8 +16,8 @@
 <header id="hd"></header>
 
 <main id="top">
-<section class="hero" id="hero">
- <div class="hv" aria-hidden="true" style="--poster:url(media/hero.jpg?v=2)"><video id="hvid" muted loop playsinline preload="auto" poster="media/hero.jpg?v=2"><source src="media/hero.webm?v=2" type="video/webm"><source src="media/hero.mp4?v=2" type="video/mp4"></video></div>
+<section class="hero has-video" id="hero">
+ <div class="hv" aria-hidden="true" style="--poster:url(media/hero.jpg?v=3)"><video id="hvid" muted loop playsinline preload="auto" poster="media/hero.jpg?v=3"><source src="media/hero.webm?v=2#t=0.7" type="video/webm"><source src="media/hero.mp4?v=2#t=0.7" type="video/mp4"></video></div>
  <div class="wrap">
   <div>
    <span class="tag" data-k="h_tag">Customs &amp; Trade Total Solution</span>
@@ -314,7 +314,7 @@ function render(){
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
 {const v=document.getElementById('hvid'),h=document.getElementById('hero');
- if(v){if(matchMedia('(prefers-reduced-motion:reduce)').matches)h.classList.add('has-video');else{v.addEventListener('playing',()=>h.classList.add('has-video'),{once:true});v.play().catch(()=>{})}}}
+ if(v){const ss=v.querySelectorAll('source');ss[ss.length-1].addEventListener('error',()=>h.classList.remove('has-video'));if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}}
 
 function renderNB(){const N=window.NOTICES;if(!N)return;const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10),fm=d=>d.replace(/-/g,'.');
  const T2={a:L3('관세통상 중요공고','Key notices','重要公告'),b:L3('다가오는 일정','Coming up','今後の日程'),m:L3('전체 보기','View all','すべて見る')};
