@@ -684,3 +684,4 @@ header:not(.scrolled) .lang button[aria-pressed=true]{background:#fff;color:var(
 .sim.big{display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 24px 50px -28px rgb(4 16 42/.7);background:#04102a}
 .sim.big img{width:100%;height:100%;object-fit:cover;display:block}
 @media(prefers-reduced-motion:reduce){.svc a:hover .sim img{transform:none}}
+.subnav a.on{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--acc)}

@@ -19,7 +19,7 @@
  <h1 data-k="h1">관세통상 인사이트</h1>
  <p class="lead" data-k="hl">제도 변화와 실무 포인트를 W의 전문가가 정리합니다. 뉴스레터, 제도 해설, 언론보도를 한곳에서 확인하세요.</p>
 </div></section>
-<nav class="subnav" aria-label="Section"><div class="wrap" id="snav"></div></nav>
+<nav class="subnav" aria-label="Section"><div class="wrap" id="isnav"></div></nav>
 <div id="secs"></div>
 <section class="band cta2"><div class="wrap">
  <div><h2 data-k="c_t">뉴스레터를 메일로 받아보세요</h2><p data-k="c_d">매월 관세통상 제도 변화와 실무 포인트를 정리해 보내드립니다.</p></div>
@@ -55,7 +55,6 @@ const S=[
 ];
 const th=(c,k)=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${c}"/><circle cx="${250-k*40}" cy="${50+k*12}" r="${46+k*6}" fill="#fff" opacity=".12"/><rect x="28" y="96" width="${120+k*24}" height="12" rx="6" fill="#fff" opacity=".5"/><rect x="28" y="116" width="${70+k*16}" height="9" rx="4.5" fill="#fff" opacity=".3"/></svg>`;
 window.onLang=l=>{const g=v=>v[l];
- document.getElementById('snav').innerHTML=S.map(s=>`<a href="#${s.id}">${esc(g(s.t))}</a>`).join('');
  document.getElementById('secs').innerHTML=S.map((s,n)=>`<section class="band" id="${s.id}"${n%2?' style="background:var(--soft)"':''}><div class="wrap"><div class="head"><div><h2>${esc(g(s.t))}</h2><p class="lead">${esc(g(s.d))}</p></div></div><div class="ilist">${s.i.map((x,k)=>`<a href="#${s.id}"><span class="th">${CYBER(n===0?[0,2,1][k%3]:n===1?[1,2,3,0][k%4]:[3,0][k%2],5+n*53+k*31)}</span><div class="tx"><small>${esc(g(s.t))}</small><h3>${esc(g(x[0]))}</h3><time datetime="${x[1]}">${x[1]}</time></div></a>`).join('')}</div>${n===S.length-1?`<p class="note">${esc(g(note))}</p>`:''}</div></section>`).join('');
 };
 window.onLang(window.W.lang);
