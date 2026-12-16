@@ -664,3 +664,4 @@ header:not(.scrolled) .lang button[aria-pressed=true]{background:#fff;color:var(
 @media(prefers-reduced-motion:reduce){.lmap .arc,.lmap .gl{animation:none}}
 .loc .rc{margin-bottom:4px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--deep2);display:flex;gap:6px}.loc .rc i{font-style:normal}
 .loc .mp{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--deep2)}
+.ceo .gt{padding-bottom:.14em;margin-bottom:-.06em}
