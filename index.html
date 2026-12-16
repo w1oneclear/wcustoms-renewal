@@ -181,6 +181,7 @@
 <footer id="ft"></footer>
 
 <script src="notices-data.js"></script>
+<script src="cyber.js"></script>
 <script src="common.js"></script>
 <script>
 {
@@ -293,7 +294,7 @@ function render(){
  document.getElementById('indChips').innerHTML=c.c.map((n,j)=>`<a class="nd${j===0?' k':''}" href="services.html#${SID[n]}"><span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${svc[n].p}" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>${esc(g(svc[n].t))}</b><em>${esc(g(RK[j]))}</em></a>`).join('')+`<a class="fl-cta" href="#diag">${esc(g(L3('우리 회사 조합 AI 진단 →','Run AI pre-diagnosis →','AI事前診断で確認 →')))}</a>`;}
  document.getElementById('exp').innerHTML=exp.map(e=>`<div class="ex"><span class="role">${esc(g(e.t))}</span><h3>${esc(g(e.n))}</h3>${e.q?`<span class="q">${esc(g(e.q))}</span>`:''}<ul>${e.l.map(x=>`<li>${esc(g(x))}</li>`).join('')}</ul></div>`).join('');
  const pal=['#0f3a63','#e8452c','#2e6f8e'];
- document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in${x.big?' big':''}" href="insight.html#news"><span class="th"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${pal[i]}"/><circle cx="${120-i*30}" cy="${30+i*10}" r="${26+i*4}" fill="#fff" opacity=".12"/><rect x="18" y="56" width="${60+i*14}" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="18" y="68" width="${36+i*10}" height="6" rx="3" fill="#fff" opacity=".3"/></svg></span><div><small>${esc(g(x.c))}</small><h3>${esc(g(x.t))}</h3><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time></div></a>`).join('');
+ document.getElementById('ins').innerHTML=ins.map((x,i)=>`<a class="in cy${x.big?' big':''}" href="insight.html#${['news','guide','press'][i]}"><span class="th">${window.CYBER?CYBER([0,2,3][i],11+i*97):''}</span><div class="tx"><h3>${esc(g(x.t))}</h3><p class="ln"><time datetime="${x.dt}">${x.dt.replace(/-/g,'.')}</time><i></i><small>${esc(g(x.c))}</small></p></div></a>`).join('');
  renderDiag();
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();document.getElementById('tab'+cur).focus()}});
