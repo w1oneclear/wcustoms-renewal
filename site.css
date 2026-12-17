@@ -770,3 +770,16 @@ html[lang=ja] .hero h1{word-break:normal;line-break:strict}
 .ceos .ceo ul.cr span{line-height:1.55}
 .msg .bio,.greet .bio,p.bio{margin-top:10px;font-size:12.5px;line-height:1.7;opacity:.7}
 @media(max-width:560px){.ceos .ph{width:170px}}
+/* 프로필 v3: 배경에 스며드는 반신 컷아웃 */
+.ceos .ceo{padding-top:0}
+.ceos .cl{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"ph cid" "ph cst";column-gap:clamp(16px,2vw,28px);align-items:end;margin:0 0 4px}
+.ceos .ph{grid-area:ph;width:auto;aspect-ratio:4/5;padding:0;border-radius:0;background:none;box-shadow:none;transform:none!important;align-self:stretch;margin-left:calc(-1*clamp(24px,3vw,40px));position:relative}
+.ceos .ph::before{content:"";position:absolute;inset:8% 4% 0;background:radial-gradient(60% 55% at 50% 40%,rgb(127 170 255/.38),rgb(91 123 255/.12) 55%,transparent 75%);z-index:0}
+.ceos .ph::after{display:none}
+.ceos .ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;border-radius:0;background:none;filter:drop-shadow(0 0 22px rgb(127 200 255/.25));-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+.ceos .cid{grid-area:cid;padding-top:clamp(28px,3vw,44px)}
+.ceos .cst{grid-area:cst;grid-template-columns:minmax(0,1fr);gap:8px;margin:18px 0 6px}
+.ceos .cst div{display:flex;align-items:baseline;gap:10px;padding:10px 14px}
+.ceos .cst b{font-size:clamp(22px,1.9vw,28px)}
+.ceos .cst span{margin:0}
+@media(max-width:560px){.ceos .cl{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "cid" "cst"}.ceos .ph{width:78%;margin:0 auto}.ceos .cid{padding-top:8px}}
