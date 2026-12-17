@@ -23,6 +23,7 @@
  <div>
   <p class="note" id="pre" style="margin:0 0 20px" hidden></p>
   <form class="fm" id="cf" novalidate>
+   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <label class="f"><span data-k="l_co">회사명 *</span><input type="text" name="co" required autocomplete="organization"></label>
    <label class="f"><span data-k="l_nm">담당자 성함 *</span><input type="text" name="nm" required autocomplete="name"></label>
    <label class="f"><span data-k="l_tel">연락처 *</span><input type="tel" name="tel" required autocomplete="tel"></label>
@@ -61,7 +62,9 @@ const SZ=[L3('선택','Select','選択'),L3('1천만 달러 미만','Under USD 1
 const M={pre:L3('AI 사전진단 결과를 보고 오셨습니다. 문의 내용에 진단 결과를 함께 적어 주시면 검토가 빨라집니다.','You came from the AI pre-diagnosis. Mention your result in the inquiry to speed up our review.','AI事前診断からお越しいただきました。診断結果をお問い合わせ内容にご記入いただくと、検討が早まります。'),
  nt:L3('[공고 대응 상담]','[Notice inquiry]','[公告対応のご相談]'),
  err:L3('필수 항목과 개인정보 동의를 확인해 주세요.','Please fill in the required fields and give your consent.','必須項目と個人情報の同意をご確認ください。'),
- ok:L3('신청이 접수된 것으로 표시했습니다. 이 화면은 시안이라 실제로 전송되지는 않습니다. 정식 오픈 때 접수 메일 또는 게시판과 연결합니다.','Marked as received. This is a draft page, so nothing was actually sent. At launch it will connect to an inbox or board.','受付済みとして表示しました。このページはデザイン案のため、実際には送信されません。正式公開時に受付メールまたは掲示板と連携します。')};
+ ok:L3('상담 신청이 접수되었습니다. 담당 관세사가 1영업일 안에 연락드리겠습니다.','Your request has been received. Your customs attorney will contact you within one business day.','ご相談を受け付けました。担当の関税士が1営業日以内にご連絡いたします。'),
+ sending:L3('전송 중입니다…','Sending…','送信中です…'),
+ fail:L3('전송에 실패했습니다. 잠시 후 다시 시도하시거나 02-541-5444, aeo@wcustoms.com으로 연락 주세요.','Sending failed. Please try again later or contact us at +82-2-541-5444 or aeo@wcustoms.com.','送信に失敗しました。時間をおいて再度お試しいただくか、02-541-5444、aeo@wcustoms.comまでご連絡ください。')};
 const pick=new Set([q.get('svc'),q.get('type')].filter(Boolean));
 let L=window.W.lang;
 window.onLang=l=>{L=l;const g=v=>v[l];
@@ -73,8 +76,21 @@ window.onLang=l=>{L=l;const g=v=>v[l];
  const r=document.getElementById('res');if(r.dataset.s)r.innerHTML=`<div class="ok">${esc(g(M[r.dataset.s]))}</div>`;
 };
 document.querySelector('textarea[name=msg]').addEventListener('input',e=>{delete e.target.dataset.auto});
-document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,r=document.getElementById('res');
- const okk=f.checkValidity();r.dataset.s=okk?'ok':'err';r.innerHTML=`<div class="ok"${okk?'':' style="background:var(--acc)"'}>${esc(M[r.dataset.s][L])}</div>`;if(okk)f.reset()});
+const FORM_URL='https://formsubmit.co/ajax/aeo@wcustoms.com';
+const show=(s)=>{const r=document.getElementById('res');r.dataset.s=s;r.innerHTML=`<div class="ok"${s==='err'||s==='fail'?' style="background:var(--acc)"':''}>${esc(M[s][L])}</div>`};
+document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){show('err');return}
+ if(f._honey&&f._honey.value)return;
+ const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+ const svc=[...f.querySelectorAll('input[name=svc]:checked')].map(x=>{const s=SV.find(a=>a[0]===x.value);return s?s[1].ko:x.value}).join(', ');
+ const data={_subject:`[홈페이지 상담신청] ${v('co')} / ${v('nm')}`,_template:'table',_replyto:v('em'),
+  '회사명':v('co'),'담당자':v('nm'),'연락처':v('tel'),'이메일':v('em'),'업종':+v('ind')?IND[+v('ind')].ko:'-','연간 수출입 규모':+v('sz')?SZ[+v('sz')].ko:'-','관심 서비스':svc||'-','문의 내용':v('msg'),
+  '유입 경로':q.get('from')==='diag'?'AI 사전진단':(q.get('notice')?'중요공고: '+q.get('notice'):'상담 페이지'),'개인정보 동의':'동의','신청 화면 언어':L};
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;show('sending');
+ try{const res=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await res.json().catch(()=>({}));if(!res.ok||String(j.success)==='false')throw new Error(j.message||res.status);
+  show('ok');f.reset()}catch(err){console.warn(err);show('fail')}finally{btn.disabled=false}
+});
 window.onLang(L);
 }
 </script>
