@@ -76,7 +76,7 @@ window.onLang=l=>{L=l;const g=v=>v[l];
  const r=document.getElementById('res');if(r.dataset.s)r.innerHTML=`<div class="ok">${esc(g(M[r.dataset.s]))}</div>`;
 };
 document.querySelector('textarea[name=msg]').addEventListener('input',e=>{delete e.target.dataset.auto});
-const FORM_URL=''; // Google Apps Script 웹 앱 URL (배포 후 입력)
+const FORM_URL='https://script.google.com/macros/s/AKfycby2EsIwnPwe0TwduBCCXmoWTpREfz3jMNUcIsXj_5KNDkVFq_RNbYkjYrSGx3y5asVFHg/exec';
 const show=(s)=>{const r=document.getElementById('res');r.dataset.s=s;r.innerHTML=`<div class="ok"${s==='err'||s==='fail'?' style="background:var(--acc)"':''}>${esc(M[s][L])}</div>`};
 document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(!f.checkValidity()){show('err');return}
