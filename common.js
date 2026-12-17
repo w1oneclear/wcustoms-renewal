@@ -23,7 +23,7 @@ const C={
  draft:L3('시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.','Draft design. Figures, copy and people are placeholders until confirmed.','デザイン案です。数値・文言・専門家情報は確定前の例です。'),
  cta:L3('상담 신청','Contact us','ご相談'),ocq:L3('OneClear 로그인','OneClear login','OneClear ログイン'),more:L3('자세히 보기','Learn more','詳しく見る'),home:L3('홈','Home','ホーム'),
  f1:L3('회사','Company','会社'),f2:L3('서비스','Services','サービス'),f3:L3('고객지원','Support','サポート'),
- aeo_t:L3('AEO 공인 관세법인','AEO-certified customs firm','AEO公認 関税法人'),aeo_d:L3('인증번호 KRAEO3317015 · 유효기간 2022.10.15 ~ 2027.10.14','Certificate KRAEO3317015 · valid Oct 15, 2022 – Oct 14, 2027','証書番号 KRAEO3317015 · 有効期間 2022.10.15〜2027.10.14'),
+ aeo_t:L3('AEO 공인 관세법인','AEO-certified customs firm','AEO公認 関税法人'),aeo_d:L3('인증번호 KRAEO3317015','Certificate No. KRAEO3317015','証書番号 KRAEO3317015'),
  fam_b:L3('관세법인 더블유 블로그','W Customs blog','関税法人ダブリュー ブログ'),fam_y:L3('유튜브 WTV','YouTube WTV','YouTube WTV'),
  pp:L3('개인정보처리방침','Privacy policy','個人情報保護方針'),tos:L3('이용약관','Terms of use','利用規約'),brand:L3('관세법인 더블유','W Customs Advisory, LLC','関税法人ダブリュー')
 };
