@@ -793,3 +793,17 @@ html[lang=ja] .hero h1{word-break:normal;line-break:strict}
 .ceos .ph img{transform:none}
 .ceos .cl{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .ceos .ph{max-width:300px}.ceos .ph img{transform:scale(1.12);transform-origin:50% 100%}
+/* AEO 공인표지 (푸터) */
+.fam{align-items:center}
+.fam a.aeo{margin-left:auto;display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:0}
+.fam a.aeo img{width:52px;height:52px;flex:none}
+.fam a.aeo span{display:grid;gap:2px;line-height:1.35}
+.fam a.aeo b{font-size:14px;color:#fff}
+.fam a.aeo small{font-size:12px;opacity:.7}
+@media (max-width:700px){.fam a.aeo{margin-left:0;width:100%;margin-top:8px}}
+/* AEO 공인 띠 (회사소개) */
+.aeoband{display:flex;align-items:center;gap:28px;margin-top:48px;padding:26px 30px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.aeoband img{width:180px;height:auto;flex:none}
+.aeoband h3{margin:0 0 6px;font-size:20px}
+.aeoband p{margin:0;font-size:15px;line-height:1.6;opacity:.85}
+@media (max-width:700px){.aeoband{flex-direction:column;align-items:flex-start}.aeoband img{width:150px}}
