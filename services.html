@@ -8,7 +8,7 @@
 <meta name="claude:search" content="관세법인 더블유 홈페이지 시안의 5대 주요 서비스 서브페이지입니다. 수출입 통관, 관세조사·자율심사, 관세환급, FTA, AEO 각각의 개요, 필요한 기업, 진행 단계, 산출물을 보여줍니다. 국문, 영문, 일문 전환을 지원합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=20261217e">
+<link rel="stylesheet" href="site.css?v=20261217g">
 </head>
 <body>
 <div class="draft"></div>
@@ -29,16 +29,16 @@
 <footer id="ft"></footer>
 <script>
 const PAGE={
-en:{cr0:'Home',cr1:'Services',h1:'Five specialist services<br>behind our total solution',hl:'Engage each service on its own or as part of the total solution. A licensed broker owns every engagement, and progress is shared on W1 OneClear.',c_t:'Not sure where to start?',c_d:'The AI pre-diagnosis ranks services by likely benefit.',c_b:'Start AI pre-diagnosis'},
+en:{cr0:'Home',cr1:'Services',h1:'Five specialist services<br>behind our total solution',hl:'Engage each service on its own or as part of the total solution. A licensed customs attorney owns every engagement, and progress is shared on W1 OneClear.',c_t:'Not sure where to start?',c_d:'The AI pre-diagnosis ranks services by likely benefit.',c_b:'Start AI pre-diagnosis'},
 ja:{cr0:'ホーム',cr1:'主要サービス',h1:'トータルソリューションを支える<br>5つの専門サービス',hl:'各サービスは単独でも、トータルソリューションの一部としてもご依頼いただけます。すべての業務は関税士が直接責任を持ち、進捗はW1 OneClearで共有されます。',c_t:'どのサービスから始めるか迷ったら',c_d:'AI事前診断が、恩恵の大きい順におすすめします。',c_b:'AI事前診断を始める'}};
 </script>
-<script src="common.js?v=20261217e"></script>
+<script src="common.js?v=20261217g"></script>
 <script>
 {
 const L3=window.L3,esc=window.esc;
 const lab={w:L3('이런 기업에 필요합니다','Who it’s for','こんな企業におすすめ'),p:L3('W의 진행 방식','How we work','Wの進め方'),o:L3('산출물','Deliverables','成果物'),q:L3('이 서비스 상담하기','Talk to us about this','このサービスを相談する')};
 const D=[
- {id:'customs',t:L3('수출입 통관','Import & Export Clearance','輸出入通関'),d:L3('단순 입력만 하는 통관이 아닙니다. 컨설팅 경험을 갖춘 관세사가 세관 신고를 직접 주도하고, 품목분류·과세가격·요건 확인까지 신고 단계에서 함께 점검합니다.','Not data entry. Licensed brokers with consulting experience lead every declaration and check classification, valuation and import requirements at the filing stage.','単なる入力作業ではありません。コンサル経験を持つ関税士が税関申告を直接主導し、品目分類・課税価格・要件確認まで申告段階で点検します。'),
+ {id:'customs',t:L3('수출입 통관','Import & Export Clearance','輸出入通関'),d:L3('단순 입력만 하는 통관이 아닙니다. 컨설팅 경험을 갖춘 관세사가 세관 신고를 직접 주도하고, 품목분류·과세가격·요건 확인까지 신고 단계에서 함께 점검합니다.','Not data entry. Licensed customs attorneys with consulting experience lead every declaration and check classification, valuation and import requirements at the filing stage.','単なる入力作業ではありません。コンサル経験を持つ関税士が税関申告を直接主導し、品目分類・課税価格・要件確認まで申告段階で点検します。'),
   w:[L3('통관 지연·보류가 잦은 기업','Companies facing frequent delays or holds','通関の遅延・保留が多い企業'),L3('신규 품목·신규 수입국을 늘리는 기업','Companies adding new products or source countries','新規品目・新規輸入国を増やす企業'),L3('통관 비용과 품질을 함께 관리하려는 기업','Companies managing clearance cost and quality together','通関コストと品質を同時に管理したい企業')],
   p:[L3('거래·품목 사전 검토','Pre-review of trades and items','取引・品目の事前確認'),L3('품목분류·세율 확정','Classification and duty rate','品目分類・税率の確定'),L3('신고·요건 확인','Filing and requirement checks','申告・要件確認'),L3('사후 점검·리포트','Post-clearance check and report','事後点検・レポート')],
   o:[L3('품목분류 검토서','Classification review','品目分類検討書'),L3('월간 통관 리포트','Monthly clearance report','月次通関レポート'),L3('OneClear 실시간 현황','Live status on OneClear','OneClearのリアルタイム状況')]},
@@ -46,7 +46,7 @@ const D=[
   w:[L3('해외 본사·계열사 등 특수관계자와 거래하는 기업','Companies trading with related parties abroad','海外本社・関連会社など特殊関係者と取引する企業'),L3('연간 수입 규모가 큰 기업','Companies with large annual imports','年間輸入規模が大きい企業'),L3('사후심사·관세조사 통지를 받은 기업','Companies notified of a post-clearance audit','事後審査・関税調査の通知を受けた企業')],
   p:[L3('사전 리스크 진단','Risk diagnosis','事前リスク診断'),L3('쟁점별 대응 시나리오','Scenario per issue','論点別の対応シナリオ'),L3('조사·심사 대응','Audit response','調査・審査対応'),L3('불복·사후관리','Appeals and follow-up','不服申立て・事後管理')],
   o:[L3('리스크 진단 보고서','Risk report','リスク診断報告書'),L3('대응 시나리오','Response scenarios','対応シナリオ'),L3('불복 청구 지원','Appeal support','不服申立て支援')],
-  x:{t:L3('관세사 확인 자율심사 제도 대비','Preparing for broker-verified self-assessment','関税士確認による自律審査制度への備え'),d:L3('관세청은 연간 수입금액 3천만 달러 이상 기업을 대상으로, 2년 주기로 과세가격·품목분류 등 8대 분야를 기업이 스스로 점검하고 확인 관세사 2인 이상이 검증하는 자율심사 제도를 2027년 시행을 목표로 추진하고 있습니다(고시 개정 행정예고 단계). W는 대상 기업의 사전 점검과 확인 관세사 검증을 지원합니다.','Korea Customs is moving to launch, targeting 2027, a self-assessment scheme for companies importing USD 30 million or more a year: every two years they review eight areas, including valuation and classification, verified by at least two independent brokers (the notice is at the pre-announcement stage). W supports both the self-review and the verification.','関税庁は、年間輸入額3千万ドル以上の企業を対象に、2年周期で課税価格・品目分類など8分野を企業自らが点検し、2人以上の確認関税士が検証する自律審査制度を2027年の施行を目標に推進しています(告示改正の行政予告段階)。Wは対象企業の事前点検と確認関税士による検証を支援します。'),s:'https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=229705',sl:L3('출처: 법률신문','Source: Law Times (Korean)','出典: 法律新聞(韓国語)')}},
+  x:{t:L3('관세사 확인 자율심사 제도 대비','Preparing for customs attorney-verified self-assessment','関税士確認による自律審査制度への備え'),d:L3('관세청은 연간 수입금액 3천만 달러 이상 기업을 대상으로, 2년 주기로 과세가격·품목분류 등 8대 분야를 기업이 스스로 점검하고 확인 관세사 2인 이상이 검증하는 자율심사 제도를 2027년 시행을 목표로 추진하고 있습니다(고시 개정 행정예고 단계). W는 대상 기업의 사전 점검과 확인 관세사 검증을 지원합니다.','Korea Customs is moving to launch, targeting 2027, a self-assessment scheme for companies importing USD 30 million or more a year: every two years they review eight areas, including valuation and classification, verified by at least two independent customs attorneys (the notice is at the pre-announcement stage). W supports both the self-review and the verification.','関税庁は、年間輸入額3千万ドル以上の企業を対象に、2年周期で課税価格・品目分類など8分野を企業自らが点検し、2人以上の確認関税士が検証する自律審査制度を2027年の施行を目標に推進しています(告示改正の行政予告段階)。Wは対象企業の事前点検と確認関税士による検証を支援します。'),s:'https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=229705',sl:L3('출처: 법률신문','Source: Law Times (Korean)','出典: 法律新聞(韓国語)')}},
  {id:'refund',t:L3('관세환급','Duty Refund','関税還付'),d:L3('통관 단계의 전문성 부족이나 무관심으로 잠자고 있는 세금이 적지 않습니다. W는 내지 않아도 될 세금을 찾아 경정청구로 돌려드립니다.','Many companies leave money behind through gaps at the clearance stage. W finds the duties you didn’t need to pay and claims them back for you.','通関段階の専門性不足や無関心により、眠っている税金は少なくありません。Wは払わなくてよい税金を見つけ出し、更正請求で取り戻します。'),
   w:[L3('FTA 협정세율·감면을 수입 후에 적용받을 수 있는 기업','Companies that can apply FTA rates or exemptions after import','輸入後にFTA協定税率・減免を適用できる企業'),L3('품목분류·과세가격 오류가 의심되는 기업','Companies with possible classification or valuation errors','品目分類・課税価格の誤りが疑われる企業'),L3('과다 납부가 의심되는 기업(경정청구)','Companies that may have overpaid (refund claims)','過納の疑いがある企業(更正請求)')],
   p:[L3('환급 가능액 진단','Refund potential','還付可能額の診断'),L3('과다 납부 원인·증빙 분석','Overpayment causes and evidence','過納原因・証憑の分析'),L3('경정청구 신청','Filing refund claims','更正請求の申請'),L3('정기 점검','Regular review','定期点検')],
