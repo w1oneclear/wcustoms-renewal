@@ -736,3 +736,15 @@ html[lang=ja] .hero h1{word-break:normal;line-break:strict}
 .cta-tel b{font-size:18px;letter-spacing:.01em}
 .cta2 .cta-h{margin:0;font-size:12.5px;text-align:center;color:rgb(220 232 255/.6)}
 @media(max-width:860px){.cta2{background:linear-gradient(180deg,rgb(6 22 52/.92),rgb(6 22 52/.75)),url(media/sub-contact.jpg?v=1) center/cover no-repeat,#061634}.cta2 .wrap{grid-template-columns:minmax(0,1fr)}.cta-act{min-width:0}}
+/* 업종별 이미지 카드 */
+.blk.indb{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.iimg{position:relative;margin:0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#04102a;box-shadow:0 28px 56px -30px rgb(4 16 42/.75);isolation:isolate}
+.iimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;z-index:-2}
+.iimg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(4 16 42/0) 30%,rgb(4 16 42/.55) 58%,rgb(4 16 42/.94));pointer-events:none}
+.iimg:hover img{transform:scale(1.05);filter:saturate(1.15) brightness(1.06)}
+.iimg figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.4vw,32px);color:#fff}
+.iimg small{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#7fd6ff;margin-bottom:10px;text-shadow:0 0 14px rgb(127 214 255/.6)}
+.iimg .k{display:none}
+.iimg h2{color:#fff;font-size:clamp(26px,2.6vw,38px);line-height:1.15;text-shadow:0 2px 20px rgb(0 0 0/.45)}
+.iimg .more{display:inline-block;margin-top:16px;color:#fff;border-color:rgb(255 255 255/.6);font-size:14px}
+@media(max-width:860px){.blk.indb{grid-template-columns:minmax(0,1fr);gap:24px}}
