@@ -32,11 +32,12 @@ ja:{cr0:'ホーム',cr1:'インサイト',h1:'関税・通商インサイト',hl
 };
 </script>
 <script src="cyber.js"></script>
-<script src="common.js?v=20261217i"></script>
+<script src="common.js?v=20261217j"></script>
 <script>
 {
 const L3=window.L3,esc=window.esc;
 const note=L3('게시물은 시안용 예시입니다. 실제 글은 W 블로그·뉴스레터와 연동합니다.','Posts are placeholders. Real posts will link to the W blog and newsletter.','掲載記事はデザイン用の例です。実際の記事はWブログ・ニュースレターと連携します。');
+const blog=L3('W 블로그에서 전체 보기','See all on the W blog','Wブログで全て見る');
 const S=[
  {id:'news',t:L3('관세통상 뉴스레터','Newsletter','ニュースレター'),d:L3('매월 발행하는 [월간관세통상] 뉴스레터입니다.','Our monthly customs and trade newsletter.','毎月発行する[月刊関税通商]ニュースレターです。'),c:'#0f3a63',i:[
   [L3('[월간관세통상] 2026년 9월호','[Monthly] September 2026','[月刊関税通商] 2026年9月号'),'2026-09-07'],
@@ -53,7 +54,7 @@ const S=[
 ];
 const th=(c,k)=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${c}"/><circle cx="${250-k*40}" cy="${50+k*12}" r="${46+k*6}" fill="#fff" opacity=".12"/><rect x="28" y="96" width="${120+k*24}" height="12" rx="6" fill="#fff" opacity=".5"/><rect x="28" y="116" width="${70+k*16}" height="9" rx="4.5" fill="#fff" opacity=".3"/></svg>`;
 window.onLang=l=>{const g=v=>v[l];
- document.getElementById('secs').innerHTML=S.map((s,n)=>`<section class="band" id="${s.id}"${n%2?' style="background:var(--soft)"':''}><div class="wrap"><div class="head"><div><h2>${esc(g(s.t))}</h2><p class="lead">${esc(g(s.d))}</p></div></div><div class="ilist">${s.i.map((x,k)=>`<a href="#${s.id}"><span class="th">${CYBER(n===0?[0,2,1][k%3]:n===1?[1,2,3,0][k%4]:[3,0][k%2],5+n*53+k*31)}</span><div class="tx"><small>${esc(g(s.t))}</small><h3>${esc(g(x[0]))}</h3><time datetime="${x[1]}">${x[1]}</time></div></a>`).join('')}</div>${n===S.length-1?`<p class="note">${esc(g(note))}</p>`:''}</div></section>`).join('');
+ document.getElementById('secs').innerHTML=S.map((s,n)=>`<section class="band" id="${s.id}"${n%2?' style="background:var(--soft)"':''}><div class="wrap"><div class="head"><div><h2>${esc(g(s.t))}</h2><p class="lead">${esc(g(s.d))}</p></div><a class="more" href="https://blog.naver.com/wcustoms1" target="_blank" rel="noopener">${esc(g(blog))}</a></div><div class="ilist">${s.i.map((x,k)=>`<a href="https://blog.naver.com/wcustoms1" target="_blank" rel="noopener"><span class="th">${CYBER(n===0?[0,2,1][k%3]:n===1?[1,2,3,0][k%4]:[3,0][k%2],5+n*53+k*31)}</span><div class="tx"><small>${esc(g(s.t))}</small><h3>${esc(g(x[0]))}</h3><time datetime="${x[1]}">${x[1]}</time></div></a>`).join('')}</div>${n===S.length-1?`<p class="note">${esc(g(note))}</p>`:''}</div></section>`).join('');
 };
 window.onLang(window.W.lang);
 }
