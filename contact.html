@@ -76,19 +76,18 @@ window.onLang=l=>{L=l;const g=v=>v[l];
  const r=document.getElementById('res');if(r.dataset.s)r.innerHTML=`<div class="ok">${esc(g(M[r.dataset.s]))}</div>`;
 };
 document.querySelector('textarea[name=msg]').addEventListener('input',e=>{delete e.target.dataset.auto});
-const FORM_URL='https://formsubmit.co/ajax/aeo@wcustoms.com';
+const FORM_URL=''; // Google Apps Script 웹 앱 URL (배포 후 입력)
 const show=(s)=>{const r=document.getElementById('res');r.dataset.s=s;r.innerHTML=`<div class="ok"${s==='err'||s==='fail'?' style="background:var(--acc)"':''}>${esc(M[s][L])}</div>`};
 document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(!f.checkValidity()){show('err');return}
  if(f._honey&&f._honey.value)return;
  const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
  const svc=[...f.querySelectorAll('input[name=svc]:checked')].map(x=>{const s=SV.find(a=>a[0]===x.value);return s?s[1].ko:x.value}).join(', ');
- const data={_subject:`[홈페이지 상담신청] ${v('co')} / ${v('nm')}`,_template:'table',_replyto:v('em'),
-  '회사명':v('co'),'담당자':v('nm'),'연락처':v('tel'),'이메일':v('em'),'업종':+v('ind')?IND[+v('ind')].ko:'-','연간 수출입 규모':+v('sz')?SZ[+v('sz')].ko:'-','관심 서비스':svc||'-','문의 내용':v('msg'),
+ const data={'회사명':v('co'),'담당자':v('nm'),'연락처':v('tel'),'이메일':v('em'),'업종':+v('ind')?IND[+v('ind')].ko:'-','연간 수출입 규모':+v('sz')?SZ[+v('sz')].ko:'-','관심 서비스':svc||'-','문의 내용':v('msg'),
   '유입 경로':q.get('from')==='diag'?'AI 사전진단':(q.get('notice')?'중요공고: '+q.get('notice'):'상담 페이지'),'개인정보 동의':'동의','신청 화면 언어':L};
  const btn=f.querySelector('button[type=submit]');btn.disabled=true;show('sending');
- try{const res=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-  const j=await res.json().catch(()=>({}));if(!res.ok||String(j.success)==='false')throw new Error(j.message||res.status);
+ try{if(!FORM_URL)throw new Error('no endpoint');const res=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  const j=await res.json().catch(()=>({}));if(!res.ok||j.success!==true)throw new Error(j.message||res.status);
   show('ok');f.reset()}catch(err){console.warn(err);show('fail')}finally{btn.disabled=false}
 });
 window.onLang(L);
