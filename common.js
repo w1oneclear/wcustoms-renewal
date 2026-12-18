@@ -68,7 +68,7 @@ function render(){
 }
 function closeAll(){gnb.querySelectorAll(':scope>div').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
 gnb.addEventListener('mouseover',e=>{const d=e.target.closest('nav.gnb>div');if(d&&!d.classList.contains('open')){closeAll();d.classList.add('open');d.firstElementChild.setAttribute('aria-expanded','true')}});
-gnb.addEventListener('mouseleave',closeAll);
+let gT;gnb.addEventListener('mouseleave',()=>{gT=setTimeout(closeAll,300)});gnb.addEventListener('mouseenter',()=>clearTimeout(gT));
 const touch=matchMedia('(hover:none)');
 const openD=d=>{closeAll();d.classList.add('open');d.firstElementChild.setAttribute('aria-expanded','true')};
 gnb.addEventListener('click',e=>{const a=e.target.closest('nav.gnb>div>a.tm');if(a&&touch.matches&&!a.parentElement.classList.contains('open')){e.preventDefault();openD(a.parentElement);return}if(e.target.closest('a'))closeAll()});

@@ -821,3 +821,6 @@ html{overflow-x:hidden}
  .tools .ocq,.tools .ocq-m{display:none}
 }
 @media(max-width:350px){header .logo img{height:17px}.lang button{min-width:28px;padding:0 3px;font-size:11.5px}}
+
+/* 메가메뉴 hover 이음 다리(12/18) */
+nav.gnb .mega::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
