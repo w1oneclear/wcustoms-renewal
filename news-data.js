@@ -3,7 +3,7 @@
  * 시트 열: 게시 | 날짜 | 분류 | 제목 | 요약 | 본문 | 대표 이미지 | 원문 링크 | 제목(영문) | 요약(영문) | 본문(영문) | 제목(일문) | 요약(일문) | 본문(일문)
  */
 (()=>{
-const NEWS_API='';
+const NEWS_API='https://script.google.com/macros/s/AKfycbyf-hxUv_tN9tu3CtumryTrWyMxzVvcU_BV-4L42TlniWnZ7MR09F7CmNeTYYOKWhDS/exec';
 const CAT={news:{ko:'회사 소식',en:'News',ja:'ニュース'},press:{ko:'보도자료',en:'Press',ja:'プレス'},notice:{ko:'공지',en:'Notice',ja:'お知らせ'}};
 const L3=(ko,en,ja)=>({ko,en:en||ko,ja:ja||en||ko});
 const SEED=[
