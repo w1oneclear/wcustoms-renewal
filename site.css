@@ -824,3 +824,7 @@ html{overflow-x:hidden}
 
 /* 메가메뉴 hover 이음 다리(12/18) */
 nav.gnb .mega::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+/* 푸터 전문가 열 추가(12/18) */
+.fg{grid-template-columns:minmax(0,max-content) repeat(4,minmax(130px,1fr));gap:40px 48px}
+@media(max-width:1200px){.fg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
