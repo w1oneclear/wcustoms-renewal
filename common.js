@@ -20,7 +20,7 @@ const OFF=[
 ];
 const tf=o=>o.t?`<span class="tf"><i>T <a href="tel:${o.t}">${o.t}</a></i> ${o.f?`<i>F ${o.f}</i>`:''}</span>`:'';
 const C={
- draft:L3('시안 단계입니다. 수치·문구·전문가 정보는 확정 전 예시이며, 확인 후 교체합니다.','Draft design. Figures, copy and people are placeholders until confirmed.','デザイン案です。数値・文言・専門家情報は確定前の例です。'),
+ 
  cta:L3('상담 신청','Contact us','ご相談'),ocq:L3('OneClear 로그인','OneClear login','OneClear ログイン'),more:L3('자세히 보기','Learn more','詳しく見る'),home:L3('홈','Home','ホーム'),
  f1:L3('회사','Company','会社'),f2:L3('서비스','Services','サービス'),f3:L3('고객지원','Support','サポート'),f4:L3('전문가','People','専門家'),
  aeo_t:L3('AEO 공인 관세법인','AEO-certified customs firm','AEO公認 関税法人'),aeo_d:L3('인증번호 KRAEO3317015','Certificate No. KRAEO3317015','証書番号 KRAEO3317015'),
@@ -34,7 +34,7 @@ window.W={get lang(){return lang},g,render:()=>render()};
 const hd=document.getElementById('hd'),ft=document.getElementById('ft');
 hd.innerHTML=`<div class="wrap bar"><a class="logo" href="index.html"><img class="lc" src="logo.png" alt="관세법인 더블유" width="211" height="30"><img class="lw" src="logo-w.png" alt="관세법인 더블유" width="211" height="30"></a><nav class="gnb" id="gnb" aria-label="Menu"></nav><div class="tools"><div class="lang" role="group" aria-label="Language"><button id="l-ko" data-l="ko">KOR</button><button id="l-en" data-l="en">ENG</button><button id="l-ja" data-l="ja">JPN</button></div><a class="ocq" href="https://w1oneclear.github.io/oneclear/" target="_blank" rel="noopener" title="W1 OneClear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM8 12l3 3 5-6"/></svg><span data-c="ocq"></span></a><a class="btn p" href="contact.html" data-c="cta"></a><button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu">☰</button></div></div><div class="drawer" id="drawer"><div class="wrap" id="drawerIn"></div></div>`;
 ft.innerHTML=`<div class="wrap"><div class="fg"><div><img src="logo-w.png" alt="관세법인 더블유" width="211" height="30" style="height:28px;width:auto"><div class="addr" id="fad"></div></div><div><h5 data-c="f1"></h5><ul id="fl1"></ul></div><div><h5 data-c="f4"></h5><ul id="fl4"></ul></div><div><h5 data-c="f2"></h5><ul id="fl2"></ul></div><div><h5 data-c="f3"></h5><ul id="fl3"></ul></div></div><div class="fam"><a href="https://w1oneclear.github.io/oneclear/">W1 OneClear</a><a href="https://blog.naver.com/wcustoms1" target="_blank" rel="noopener" data-c="fam_b"></a><a href="https://www.youtube.com/@WCUSTOMS-uj4kh" target="_blank" rel="noopener" data-c="fam_y"></a><a class="aeo" href="services.html#aeo"><img src="media/aeo-circle.png" alt="Korea AEO 공인표지" width="52" height="52"><span><b data-c="aeo_t"></b><small data-c="aeo_d"></small></span></a></div><div class="copy"><span>© 2026 W Customs Advisory, LLC. All rights reserved.</span><a href="#top" data-c="pp"></a><a href="#top" data-c="tos"></a></div></div>`;
-const dr=document.querySelector('.draft');
+
 const ko={};
 document.querySelectorAll('[data-k]').forEach(e=>{ko[e.dataset.k]=e.innerHTML});
 const gnb=document.getElementById('gnb');
@@ -60,7 +60,7 @@ document.getElementById('fl2').innerHTML=menu[2].i.map(li).join('');
  document.getElementById('offices').addEventListener('mouseover',e=>{const c=e.target.closest('.of');if(c)hl(c.dataset.i,1)});document.getElementById('offices').addEventListener('mouseleave',()=>hl(0,0));
  mp.addEventListener('mouseover',e=>{const c=e.target.closest('.nd');if(c)hl(c.dataset.i,1)});mp.addEventListener('mouseleave',()=>hl(0,0))}}
  document.querySelectorAll('[data-c]').forEach(e=>{e.textContent=g(C[e.dataset.c])});
- if(dr)dr.textContent=g(C.draft);
+
  const P=window.PAGE||(typeof PAGE!=='undefined'?PAGE:{});
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,v=lang==='ko'?ko[k]:(P[lang]||{})[k];if(v!==undefined)e.innerHTML=v});
  document.documentElement.lang=lang;
