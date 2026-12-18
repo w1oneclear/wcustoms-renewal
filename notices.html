@@ -20,7 +20,7 @@
 <meta name="claude:search" content="관세법인 더블유 홈페이지의 관세통상 중요공고 페이지입니다. 국내·미국·중국·EU의 관세, AEO, 수출통제, CBAM, 공급망 공고를 다가오는 일정(D-day), 국가·분야 필터, 검색, W 실무 포인트와 함께 보여줍니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=20261218d">
+<link rel="stylesheet" href="site.css?v=20261218e">
 </head>
 <body>
 <header id="hd"></header>
@@ -64,8 +64,9 @@ ja:{cr0:'ホーム',cr1:'インサイト',cr2:'重要公告',h1:'関税・通商
 };
 </script>
 <script src="notices-data.js"></script>
+<script src="news-data.js?v=20261218a"></script>
 <script src="cyber.js"></script>
-<script src="common.js?v=20261218d"></script>
+<script src="common.js?v=20261218e"></script>
 <script>
 {
 const L3=window.L3,esc=window.esc,N=window.NOTICES,CN=window.NOTICE_C,FN=window.NOTICE_F,dday=window.dday;
@@ -113,16 +114,20 @@ const S=[
   [L3('수년째 똑같은 HS Code로 신고하셨나요? 관행적인 품목분류에 숨겨진 억대 관세환급금','Filing the same HS code for years? Duty refunds hidden in habitual classification','何年も同じHSコードで申告していませんか?慣行的な品目分類に隠れた関税還付金'),'2026-10-27','https://blog.naver.com/wcustoms1/224455179045'],
   [L3('다국적 기업의 이전가격 리스크, ACVA(사전심사)로 완벽한 경영 가시성 확보하기','Transfer pricing risk for multinationals: gaining visibility with ACVA (advance customs valuation arrangement)','多国籍企業の移転価格リスク、ACVA(事前審査)で経営の見通しを確保する'),'2026-10-21','https://blog.naver.com/wcustoms1/224448646381'],
   [L3('AEO 인증이란? 수출입 통관 지연 해결과 물류비 절감을 위한 필수 가이드','What is AEO? An essential guide to ending clearance delays and cutting logistics costs','AEO認証とは?通関遅延の解消と物流コスト削減のための必須ガイド'),'2026-10-19','https://blog.naver.com/wcustoms1/224446709907']]},
- {id:'press',t:L3('언론보도·공지','Press & notices','プレス・お知らせ'),d:L3('W의 소식과 공지사항입니다.','News and announcements from W.','Wのニュースとお知らせです。'),c:'#e8452c',i:[
+ {id:'press',t:L3('W 소식·보도자료','W news & press','Wニュース・プレス'),d:L3('W의 회사 소식, 보도자료, 공지사항입니다.','Company news, press releases and announcements from W.','Wのニュース、プレスリリース、お知らせです。'),c:'#e8452c',i:[
   [L3('관세법인 더블유 홈페이지 새 단장 안내','Our new website','ホームページリニューアルのお知らせ'),'2026-12-15'],
   [L3('관세법인 더블유 창립 10주년','W Customs marks its 10th anniversary','関税法人ダブリュー創立10周年'),'2024-10-15']]}
 ];
 const th=(c,k)=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${c}"/><circle cx="${250-k*40}" cy="${50+k*12}" r="${46+k*6}" fill="#fff" opacity=".12"/><rect x="28" y="96" width="${120+k*24}" height="12" rx="6" fill="#fff" opacity=".5"/><rect x="28" y="116" width="${70+k*16}" height="9" rx="4.5" fill="#fff" opacity=".3"/></svg>`;
+const allnews=L3('W 소식 전체 보기','See all W news','Wニュースを全て見る');
+const more=s=>s.id==='press'?`<a class="more" href="news.html">${esc(allnews[window.W.lang])}</a>`:`<a class="more" href="https://blog.naver.com/wcustoms1" target="_blank" rel="noopener">${esc(blog[window.W.lang])}</a>`;
+const lk=h=>h&&!/^https?:/.test(h)?`<a href="${h}">`:`<a href="${h||'https://blog.naver.com/wcustoms1'}" target="_blank" rel="noopener">`;
 const _prevLang=window.onLang;
 window.onLang=l=>{if(_prevLang)_prevLang(l);const g=v=>v[l];
- document.getElementById('secs').innerHTML=S.map((s,n)=>`<section class="band" id="${s.id}"${n%2?' style="background:var(--soft)"':''}><div class="wrap"><div class="head"><div><h2>${esc(g(s.t))}</h2><p class="lead">${esc(g(s.d))}</p></div><a class="more" href="https://blog.naver.com/wcustoms1" target="_blank" rel="noopener">${esc(g(blog))}</a></div><div class="ilist">${s.i.map((x,k)=>`<a href="${x[2]||'https://blog.naver.com/wcustoms1'}" target="_blank" rel="noopener"><span class="th">${CYBER(n===0?[0,2,1][k%3]:n===1?[1,2,3,0][k%4]:[3,0][k%2],5+n*53+k*31)}</span><div class="tx"><small>${esc(g(s.t))}</small><h3>${esc(g(x[0]))}</h3><time datetime="${x[1]}">${x[1]}</time></div></a>`).join('')}</div>${n===S.length-1?`<p class="note">${esc(g(note))}</p>`:''}</div></section>`).join('');
+ document.getElementById('secs').innerHTML=S.map((s,n)=>`<section class="band" id="${s.id}"${n%2?' style="background:var(--soft)"':''}><div class="wrap"><div class="head"><div><h2>${esc(g(s.t))}</h2><p class="lead">${esc(g(s.d))}</p></div>${more(s)}</div><div class="ilist">${s.i.map((x,k)=>`${lk(x[2])}<span class="th">${CYBER(n===0?[0,2,1][k%3]:n===1?[1,2,3,0][k%4]:[3,0][k%2],5+n*53+k*31)}</span><div class="tx"><small>${esc(g(s.t))}</small><h3>${esc(g(x[0]))}</h3><time datetime="${x[1]}">${x[1]}</time></div></a>`).join('')}</div></div></section>`).join('');
 };
 window.onLang(window.W.lang);
+window.loadNews&&window.loadNews().then(a=>{const p=S.find(x=>x.id==='press');p.i=a.slice(0,4).map(x=>[x.t,x.date,'news.html?id='+encodeURIComponent(x.id)]);window.onLang(window.W.lang)});
 }
 </script>
 </body>
