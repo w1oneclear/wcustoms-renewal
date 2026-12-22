@@ -6,11 +6,12 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 
 const ROOT = resolve(process.argv[2] || '.');
-const PAGES = ['index','solution','services','oneclear','company','experts','notices','news','contact'];
+const PAGES = ['index','solution','services','oneclear','company','experts','notices','news','contact',
+  ...readdirSync(ROOT).filter(f => /^newsletter-\d{4}-\d{2}\.html$/.test(f)).map(f => f.slice(0, -5))];
 const SKIP = new Set(['hvid']);
 const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.mp4':'video/mp4','.webm':'video/webm'};
 

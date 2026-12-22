@@ -1,0 +1,28 @@
+/* 월간 뉴스레터 호별 페이지 */
+.nl{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.nl aside{position:sticky;top:110px;display:grid;gap:18px}
+.nl aside img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.nl h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:18px}
+.nlk{list-style:none;counter-reset:k;margin:0 0 56px;padding:0}
+.nlk li{counter-increment:k;position:relative;padding:20px 0 20px 52px;border-top:1px solid var(--line)}
+.nlk li::before{content:counter(k);position:absolute;left:4px;top:18px;font-size:24px;font-weight:700;color:var(--acc)}
+.nlk h3,.nlc h3{font-size:19px;line-height:1.45}
+.nlk p{color:var(--mute);margin-top:6px;line-height:1.7}
+.nlc article{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.nlc small{color:var(--acc);font-weight:700;font-size:14px;line-height:28px}
+.nlc ul{margin:8px 0 0;padding-left:18px;color:var(--mute);line-height:1.7}
+.nlc .pg{color:var(--mute);font-size:14px;line-height:28px}
+.nln{margin-top:32px;padding:18px 20px;border-radius:14px;background:var(--soft);color:var(--mute);font-size:14.5px;line-height:1.7}
+.nln a{text-decoration:underline}
+.nlp{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px;font-weight:600}
+.nlp a:hover{color:var(--acc)}
+.nlp .all{margin-left:auto}
+.nlp span:empty{display:none}
+@media(max-width:860px){
+ .nl{grid-template-columns:minmax(0,1fr)}
+ .nl aside{position:static}
+ .nl aside img{max-width:260px;margin-inline:auto}
+ .nlc article{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .nlc small{grid-row:1}.nlc .pg{grid-row:1;grid-column:2}
+ .nlc article>div{grid-column:1/-1}
+}
