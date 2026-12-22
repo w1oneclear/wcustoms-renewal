@@ -31,7 +31,6 @@ def page(i, n):
                   + f'</ul></div><span class="pg">p.{p}</span></article>' for l, t, p, b in n['sec'])
     link = lambda m, k, ko: f'<a href="newsletter-{m["id"]}.html"><span data-k="{k}">{ko}</span> {m["year"]}.{m["month"]:02d}</a>'
     nav = (link(N[i + 1], 'prev', '이전 호') if i + 1 < len(N) else '<span></span>') + (link(N[i - 1], 'next', '다음 호') if i else '<span></span>')
-    skip = f' {e(n["skip"])}' if n['skip'] else ''
     btns = f'<a class="btn p" href="{pdf}" target="_blank" rel="noopener"><span data-k="pdf">PDF 전체 보기</span>&nbsp;({mb})</a>'
     en, ja = f"{MON[n['month'] - 1]} {n['year']}", f"{n['year']}年{n['month']}月号"
     P = {'en': dict(cr0='Home', cr1='Newsletter', h1=f'W Customs Insight<br>{en}', hl='Our monthly customs and trade newsletter. This issue is published in Korean.', k='Key points', c='In this issue', pdf='View full PDF', prev='Previous', next='Next', all='All newsletters', c_t='Let W help with your customs and trade questions', c_d='Our licensed customs attorneys advise you directly.', c_b='Contact us'),
@@ -77,7 +76,7 @@ def page(i, n):
   <ol class="nlk">{key}</ol>
   <h2 data-k="c">이번 호 내용</h2>
   <div class="nlc">{sec}</div>
-  <p class="nln">발행 당시 기준의 일반 정보이며 특정 사안에 대한 법률·관세 자문이 아닙니다. 이후 바뀐 내용은 <a href="notices.html">관세통상 중요공고</a>에서 확인하시고, 구체적인 사안은 전문가와 상담하시기 바랍니다.{skip} 무단 전재 및 재배포를 금합니다.</p>
+  <p class="nln">발행 당시 기준의 일반 정보이며 특정 사안에 대한 법률·관세 자문이 아닙니다. 이후 바뀐 내용은 <a href="notices.html">관세통상 중요공고</a>에서 확인하시고, 구체적인 사안은 전문가와 상담하시기 바랍니다. 무단 전재 및 재배포를 금합니다.</p>
   <nav class="nlp" aria-label="Newsletter">{nav}<a class="all" href="notices.html#news" data-k="all">뉴스레터 목록</a></nav>
  </div>
 </div></section>
