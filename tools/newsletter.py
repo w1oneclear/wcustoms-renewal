@@ -6,7 +6,7 @@ import json, os, re
 from html import escape as e
 S = 'https://wcustoms.com/'
 MON = 'January February March April May June July August September October November December'.split()
-FORM_API = ''  # 웹 앱 주소. 비어 있으면 신청 폼 대신 저장소의 PDF 링크를 보여 줍니다.
+FORM_API = 'https://script.google.com/macros/s/AKfycbz0hU_BpVFdDSECRuZgz_EPVwBQUXmpJBtRSdztO8esLA8FRvkf78bch-_naNjZ0j_M/exec'  # 웹 앱 주소. 비어 있으면 신청 폼 대신 저장소의 PDF 링크를 보여 줍니다.
 N = sorted(json.load(open('tools/newsletters.json', encoding='utf-8')), key=lambda n: n['id'], reverse=True)
 news = open('news.html', encoding='utf-8').read()
 ver = lambda f: re.search(re.escape(f) + r'\?v=[\w]+', news).group(0)

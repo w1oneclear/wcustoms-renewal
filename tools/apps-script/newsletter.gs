@@ -61,9 +61,12 @@ function doPost(e) {
     const sh = sheet_();
     if (today.day !== dayKey) purge_(sh);
     const row = [now_(), company, name, email, issue, '동의', d.news === true ? '동의' : '미동의', clip_(d.lang, 2), WAIT, ''];
-    sh.appendRow(row.map(cell_));
+    const at = sh.getLastRow() + 1;
+    if (at > sh.getMaxRows()) sh.insertRowAfter(at - 1);
+    // appendRow는 '2026-12'를 날짜로 바꾸므로 글자 형식을 지정해 넣습니다.
+    sh.getRange(at, 1, 1, HEAD.length).setNumberFormat('@').setValues([row.map(cell_)]);
     const status = deliver_(row);
-    sh.getRange(sh.getLastRow(), COL.status + 1).setValue(status);
+    sh.getRange(at, COL.status + 1).setValue(status);
     if (status.indexOf(WAIT) === 0) { alert_(issue, status, cache); return out_({ success: true, pending: true }); }
     return out_({ success: true });
   } catch (err) {
@@ -139,7 +142,6 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET);
-    sh.getRange(1, 1, sh.getMaxRows(), HEAD.length).setNumberFormat('@');   // 날짜·호수가 다른 형식으로 바뀌지 않게 글자로 저장
     sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
