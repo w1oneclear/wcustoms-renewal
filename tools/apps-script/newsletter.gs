@@ -12,7 +12,8 @@ const FOLDER = '홈페이지 뉴스레터 PDF';
 const HEAD = ['신청 시각', '회사명', '성함', '이메일', '신청 호', '개인정보 동의', '뉴스레터 수신 동의', '화면 언어', '발송 상태', '수신거부일'];
 const COL = { at: 0, email: 3, issue: 4, news: 6, status: 8, optout: 9 };
 const WAIT = '대기';                       // 이 글자로 시작하는 줄은 [미발송 다시 보내기] 대상
-const PER_EMAIL = 6, PER_DAY = 300;        // 같은 주소 6시간당 / 전체 하루 발송 한도(남용 방지)
+const PER_EMAIL = 6, PER_DAY = 60;         // 같은 주소 6시간당 / 전체 하루 신청 한도(남용 방지)
+const RESERVE = 20;                        // 이 계정의 하루 메일 한도(100통)를 상담 신청 알림과 함께 쓰므로 남겨 두는 몫
 // 이미 발행한 호는 setup이 저장소 기록에서 드라이브로 옮겨 담습니다.
 const SEED = 'https://raw.githubusercontent.com/w1oneclear/wcustoms-renewal/8acd65b/newsletter/';
 const SEED_ISSUES = ['2026-10', '2026-11', '2026-12'];
@@ -94,7 +95,7 @@ function deliver_(r) {
   try {
     const file = findPdf_(r[COL.issue]);
     if (!file) return WAIT + ': 드라이브에 PDF 없음';
-    if (MailApp.getRemainingDailyQuota() < 1) return WAIT + ': 오늘 메일 발송 한도 초과';
+    if (MailApp.getRemainingDailyQuota() <= RESERVE) return WAIT + ': 오늘 메일 발송 한도 초과';
     const [y, m] = r[COL.issue].split('-'), label = `${y}년 ${+m}월호`;
     // 신청자가 적은 글은 메일 본문에 넣지 않습니다(남의 주소로 임의 문구를 보내는 악용 방지).
     const lines = ['안녕하세요, 관세법인 더블유입니다.', `신청하신 관세·통상 뉴스레터 'W Customs Insight' ${label}를 첨부해 드립니다.`,
