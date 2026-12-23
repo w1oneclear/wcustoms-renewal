@@ -26,3 +26,12 @@
  .nlc small{grid-row:1}.nlc .pg{grid-row:1;grid-column:2}
  .nlc article>div{grid-column:1/-1}
 }
+.nf{margin-top:56px;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-radius:20px;scroll-margin-top:110px}
+.nf h2{margin-bottom:8px}
+.nf>p{color:var(--mute);margin-bottom:22px}
+.nf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nf .agree a{text-decoration:underline}
+.nf .agree p+label{margin-top:12px}
+.nf .agree hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.nf .bad{background:var(--acc)}
+.nf button:disabled{opacity:.6}

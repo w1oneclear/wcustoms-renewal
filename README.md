@@ -8,9 +8,16 @@
 
 ## 월간 뉴스레터
 
-1. `newsletter/`에 `w-newsletter-YYYY-MM.pdf`(공개용)와 `cover-YYYY-MM.webp`(표지)를 넣습니다. 공개 저장소이므로 거래처 정보나 동의받지 않은 외부 원고·연락처가 없는지 먼저 확인합니다.
-2. `tools/newsletters.json`에 그 호의 요약을 추가합니다.
+호별 페이지에는 요약과 목차만 공개하고, PDF는 신청한 분께 메일로 보냅니다. **PDF는 이 저장소에 넣지 않습니다**(공개 저장소라 누구나 받을 수 있습니다).
+
+1. 완성본 PDF를 회사 구글 드라이브(aeo@wcustoms.com)의 `홈페이지 뉴스레터 PDF` 폴더에 올립니다. 파일 이름에 `2027-01` 또는 `2027년 1월`이 들어 있어야 합니다. 같은 호를 다시 올리면 최신 파일을 보냅니다.
+2. 표지 `newsletter/cover-YYYY-MM.webp`를 넣고 `tools/newsletters.json`에 그 호의 요약을 추가합니다. 거래처 정보나 동의받지 않은 외부 원고·연락처가 없는지 먼저 확인합니다.
 3. `python3 tools/newsletter.py && node tools/prerender.mjs`를 실행하면 호별 페이지, 목록, 메인, 사이트맵이 함께 바뀝니다.
+4. 페이지를 게시하기 전에 1번이 끝났는지 확인합니다. 웹 앱 주소를 브라우저로 열면 발송 준비가 된 호가 표시됩니다.
+
+- 신청 폼 `newsletter-form.js` → 웹 앱 `tools/apps-script/newsletter.gs`(시트 기록, PDF 첨부 발송). 웹 앱 주소는 `tools/newsletter.py`의 `FORM_API`이며, 비어 있으면 저장소의 PDF 링크를 보여 줍니다.
+- PDF를 늦게 올려 못 보낸 신청은 시트 메뉴 [뉴스레터] > [미발송 다시 보내기]로 보냅니다.
+- 수집 항목이나 보유 기간을 바꾸면 신청 폼의 동의 문구와 `privacy.html`을 함께 고칩니다.
 
 ## 검색 노출(SEO·GEO)
 
