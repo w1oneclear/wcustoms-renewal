@@ -18,7 +18,7 @@
 - [회사소개](https://wcustoms.com/company.html): 인사말, W의 경쟁력, 5개 사업장 주소·연락처
 - [관세사·전문가](https://wcustoms.com/experts.html): 대표관세사, 관세청 출신 고문단, 주요 관세사·전문가 경력
 - [관세통상 중요공고·인사이트](https://wcustoms.com/notices.html): 매주 갱신하는 관세·통상 주요 공고와 실무 가이드
-- [관세통상 뉴스레터](https://wcustoms.com/notices.html#news): 매월 발행하는 관세·통상 뉴스레터(호별 요약과 PDF)
+- [관세통상 뉴스레터](https://wcustoms.com/notices.html#news): 매월 발행하는 관세·통상 뉴스레터(호별 요약 공개, 전체 PDF는 신청 시 메일 발송)
 - [W 소식·보도자료](https://wcustoms.com/news.html): 회사 소식과 언론 보도
 - [관세 상담 신청](https://wcustoms.com/contact.html): 온라인 상담 신청
 
