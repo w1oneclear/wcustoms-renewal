@@ -19,6 +19,10 @@
 - PDF를 늦게 올려 못 보낸 신청은 시트 메뉴 [뉴스레터] > [미발송 다시 보내기]로 보냅니다.
 - 수집 항목이나 보유 기간을 바꾸면 신청 폼의 동의 문구와 `privacy.html`을 함께 고칩니다.
 
+## 안내 도우미 위니
+- 모든 페이지 오른쪽 아래의 위니는 `winnie.js` 한 파일입니다. 메뉴 항목은 `MENU`·`SVC`, 페이지별 인사말은 `TIP`, 그림은 `HELLO`(인사 포즈)·`IDEA`(전구 포즈)에서 고칩니다.
+- 새 페이지에는 `<head>`에 `winnie.js`를 `defer`로 넣습니다. 고친 뒤에는 각 HTML의 `?v=` 값을 올립니다.
+
 ## 검색 노출(SEO·GEO)
 
 - 화면 본문은 JS가 그리지만, 네이버·AI 수집기는 JS를 거의 실행하지 않습니다. 그래서 `tools/prerender.mjs`가 국문 렌더링 결과를 각 HTML의 빈 컨테이너에 `<!--pre:id-->`로 미리 넣어 둡니다. PR마다 `.github/workflows/prerender.yml`이 자동 실행합니다. 직접 돌리려면 `node tools/prerender.mjs`.
