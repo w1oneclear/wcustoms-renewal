@@ -21,7 +21,7 @@ function setup() {
   weeks_().forEach(w => console.log(`${w.from} ~ ${w.to} 수입 USD ${w.imp.USD[0]}, JPY(100) ${w.imp.JPY[0]} / 수출 USD ${w.exp.USD[0]}, JPY(100) ${w.exp.JPY[0]}`));
 }
 
-/** 지난주(전주 대비용)·이번 주·다음 주 가운데 아직 없는 주만 받습니다. 이번 주가 없으면 오류로 끝나 구글이 메일로 알려 줍니다. */
+/** 이번 주와 다음 주는 정정 고시에 대비해 매번 다시 받고, 지난주(전주 대비용)는 없을 때만 받습니다. 받기에 실패하면 기존 값을 둡니다. 이번 주가 없으면 오류로 끝나 구글이 메일로 알려 줍니다. */
 function update() {
   const props = PropertiesService.getScriptProperties();
   const key = decodeURIComponent((props.getProperty('CUSTOMS_FX_KEY') || '').trim());
@@ -29,7 +29,7 @@ function update() {
   const sunday = sunday_(new Date()), problems = [];
   [-7, 0, 7].forEach(n => {
     const from = addDays_(sunday, n);
-    if (props.getProperty('week_' + from)) return;
+    if (n < 0 && props.getProperty('week_' + from)) return;
     try {
       const w = { from: from, to: addDays_(from, 6) };
       Object.keys(KIND).forEach(k => { w[k] = parse_(request_(from, KIND[k], key), from); });

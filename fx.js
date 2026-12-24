@@ -3,7 +3,7 @@
  * 오늘(한국 시간)이 적용기간에 들어가는 주만 보여 주고, 없으면 메인 요약은 숨긴다.
  */
 (()=>{
-const FX_API='';
+const FX_API='https://script.google.com/macros/s/AKfycbybPNLsUgDrB4EyfgmXnSX-04M-XRf4o2SpUFTAjWkRIqA_nrGmbmS6l_ukeaIks_TA/exec';
 const L3=window.L3,esc=window.esc;
 const box=document.getElementById('fxh'),tbl=document.getElementById('fxt');
 if(!box&&!tbl)return;
@@ -15,7 +15,7 @@ const T={t:L3('관세청 고시환율','KCS customs exchange rates','韓国関�
  per:L3('적용기간','Effective','適用期間'),krw:L3('단위: 원','In KRW','単位:ウォン'),all:L3('전체 통화 보기','All currencies','全通貨を見る'),less:L3('주요 통화만 보기','Main currencies only','主要通貨のみ表示'),
  none:L3('이번 주 고시환율을 불러오지 못했습니다.','This week’s rates are not available right now.','今週の告示レートを読み込めませんでした。'),uni:L3('유니패스에서 확인','Check on UNI-PASS','UNI-PASSで確認')};
 const g=v=>v[window.W.lang]||v.ko;
-const fmt=s=>{const[a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+$)/g,',')+(b?'.'+b:'')};
+const fmt=s=>{const[a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+$)/g,',')+'.'+(b||'').padEnd(2,'0')};
 const day=d=>d.replace(/-/g,'.');
 const name=c=>{try{return new Intl.DisplayNames([window.W.lang],{type:'currency'}).of(c)}catch(_){return c}};
 let now=null,prev=null,ready=false,open=false;
