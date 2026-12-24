@@ -12,7 +12,7 @@ import { extname, join, resolve } from 'node:path';
 const ROOT = resolve(process.argv[2] || '.');
 const PAGES = ['index','solution','services','oneclear','company','experts','notices','news','contact','privacy',
   ...readdirSync(ROOT).filter(f => /^newsletter-\d{4}-\d{2}\.html$/.test(f)).map(f => f.slice(0, -5))];
-const SKIP = new Set(['hvid']);
+const SKIP = new Set(['hvid','fxh','fxt']); // 고시환율은 매주 바뀌므로 정적 본문에 넣지 않음
 const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.mp4':'video/mp4','.webm':'video/webm'};
 
 const srv = createServer((q, r) => {
