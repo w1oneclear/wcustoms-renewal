@@ -1,0 +1,51 @@
+# 관세청 주간 고시환율(일~토 적용)을 받아 fx-data.json에 커밋합니다.
+# 인증키: Settings > Secrets and variables > Actions 의 CUSTOMS_FX_KEY
+name: Customs exchange rates
+on:
+  schedule:
+    - cron: '10 15 * * 6'   # 일요일 00:10 KST
+    - cron: '20 21 * * *'   # 매일 06:20 KST (못 받은 주를 다시 시도, 이미 있으면 건너뜀)
+  push:
+    branches: [main]
+    paths: ['tools/fxrates.py', '.github/workflows/fxrates.yml']
+  pull_request:
+    paths: ['tools/fxrates.py', '.github/workflows/fxrates.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: fxrates-${{ github.head_ref || github.ref_name }}
+jobs:
+  update:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+          fetch-depth: 0
+      - id: fx
+        run: python3 tools/fxrates.py
+        env:
+          CUSTOMS_FX_KEY: ${{ secrets.CUSTOMS_FX_KEY }}
+      - name: Commit if changed
+        id: commit
+        if: always() && steps.fx.outcome != 'skipped'
+        run: |
+          [ -f fx-data.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fx-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "관세청 고시환율 자동 갱신"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      # Actions 토큰으로 올린 커밋은 Pages 게시를 시작하지 않을 수 있어 직접 요청합니다.
+      - name: Publish
+        if: always() && steps.commit.outputs.pushed == '1' && github.ref_name == 'main'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

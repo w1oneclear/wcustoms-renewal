@@ -24,3 +24,8 @@
 - 화면 본문은 JS가 그리지만, 네이버·AI 수집기는 JS를 거의 실행하지 않습니다. 그래서 `tools/prerender.mjs`가 국문 렌더링 결과를 각 HTML의 빈 컨테이너에 `<!--pre:id-->`로 미리 넣어 둡니다. PR마다 `.github/workflows/prerender.yml`이 자동 실행합니다. 직접 돌리려면 `node tools/prerender.mjs`.
 - 구조화 데이터(JSON-LD)는 `tools/seo_jsonld.py`에서 관리합니다(거점·서비스·전문가 정보가 바뀌면 이 파일도 수정).
 - `llms.txt`: AI 검색용 회사 요약.
+
+## 관세청 고시환율
+
+- 메인 요약과 `notices.html#fx` 전체 표는 `fx.js`가 `fx-data.json`을 읽어 그립니다. 적용기간이 지난 환율은 표시하지 않습니다.
+- `.github/workflows/fxrates.yml`이 매일 확인해 새 주간 환율을 `fx-data.json`에 커밋합니다. 인증키는 저장소 시크릿 `CUSTOMS_FX_KEY`(공공데이터포털 '관세청_관세환율정보(GW)')이며, 코드에 적지 않습니다.
