@@ -26,6 +26,8 @@ jobs:
         with:
           ref: ${{ env.BRANCH }}
           fetch-depth: 0
+      - name: Connectivity check (temporary)
+        run: curl -sS -m 30 -w '\nHTTP %{http_code}\n' "https://apis.data.go.kr/1220000/retrieveTrifFxrtInfo/getRetrieveTrifFxrtInfo?serviceKey=test&aplyBgnDt=20261220&weekFxrtTpcd=2" || true
       - id: fx
         run: python3 tools/fxrates.py
         env:
