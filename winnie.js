@@ -5,15 +5,20 @@ const L3=window.L3,esc=window.esc;if(!L3||!window.W)return;
 const T=o=>esc(o[window.W.lang]||o.ko);
 const page=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
 
-const SVG=`<svg viewBox="10 6 100 98" aria-hidden="true"><defs><radialGradient id="wnB" gradientUnits="userSpaceOnUse" cx="44" cy="43" r="58"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#bfeaff"/><stop offset=".62" stop-color="#7f8cff"/><stop offset="1" stop-color="#5540d8"/></radialGradient><radialGradient id="wnM" gradientUnits="userSpaceOnUse" cx="67" cy="79" r="46"><stop offset="0" stop-color="#78e6d6"/><stop offset=".45" stop-color="#78dfe0" stop-opacity=".62"/><stop offset="1" stop-color="#78d0e6" stop-opacity="0"/></radialGradient><linearGradient id="wnL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#ffc24a"/></linearGradient></defs><ellipse cx="51" cy="99" rx="28" ry="3.6" fill="#1c2a66" opacity=".13"/><g class="wn-b"><g fill="none" stroke="#ffb136" stroke-width="2.3" stroke-linecap="round"><path d="M92.700 11v3.500M79.500 16.200l2.800 3M105.900 16.200l-2.800 3"/></g><rect x="88" y="37" width="9.500" height="7" rx="1.500" fill="#c8b070"/><circle cx="92.700" cy="27.800" r="12.200" fill="url(#wnL)"/><g id="wnP"><path d="M53 22C73 22 89 42 89 64C89 80 81 92.500 73 92.500C70 92.500 67 89 64 89C61 89 58 94 53 94C48 94 45 89 41.500 89C38.500 89 36 91.300 32.500 91.300C25 91.300 17.300 79 17.300 63C17.300 41 33 22 53 22Z" fill="url(#wnB)"/><path d="M53 22C73 22 89 42 89 64C89 80 81 92.500 73 92.500C70 92.500 67 89 64 89C61 89 58 94 53 94C48 94 45 89 41.500 89C38.500 89 36 91.300 32.500 91.300C25 91.300 17.300 79 17.300 63C17.300 41 33 22 53 22Z" fill="url(#wnM)"/></g><path d="M81 49.200l8.700-10" stroke="#7f8cff" stroke-width="4.600" stroke-linecap="round"/><ellipse cx="36.200" cy="39" rx="9.300" ry="5.900" transform="rotate(-20 36.200 39)" fill="#fff" opacity=".88"/><g class="wn-e"><ellipse cx="42.900" cy="59.800" rx="4" ry="5.800" fill="#141d4a"/><ellipse cx="60.800" cy="59.800" rx="4" ry="5.800" fill="#141d4a"/><circle cx="44" cy="57.800" r="1.500" fill="#fff"/><circle cx="62" cy="57.800" r="1.500" fill="#fff"/></g><g fill="#ff8fb4" opacity=".65"><ellipse cx="36.200" cy="67.300" rx="4.700" ry="2.800"/><ellipse cx="67.400" cy="67.300" rx="4.700" ry="2.800"/></g><path d="M47.200 69.200q4.500 4.300 9 0" fill="none" stroke="#141d4a" stroke-width="2.200" stroke-linecap="round"/></g></svg>`;
+// 공식 캐릭터 시트의 모습과 색을 그대로 따릅니다. 몸 색 변경·늘리기 금지, 최소 48px.
+// 인사 포즈(닫힌 버튼)와 전구 포즈(열린 안내창)가 몸을 함께 씁니다.
+const BODY='M574 131C770 131 916 330 916 531C916 690 830 801 768 801C735 801 712 770 683 770C645 770 630 814 574 814C520 814 502 770 465 770C436 770 420 793 385 793C318 793 235 690 235 530C235 330 380 131 574 131Z';
+const art=(id,box,under,mouth,over)=>`<svg viewBox="${box}" aria-hidden="true"><defs><radialGradient id="${id}b" gradientUnits="userSpaceOnUse" cx="490" cy="333" r="530"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#bfe9ff"/><stop offset=".62" stop-color="#7f8cff"/><stop offset="1" stop-color="#5b3fd6"/></radialGradient><radialGradient id="${id}m" gradientUnits="userSpaceOnUse" cx="712" cy="680" r="430"><stop offset="0" stop-color="#7ff0d8" stop-opacity=".9"/><stop offset="1" stop-color="#7ff0d8" stop-opacity="0"/></radialGradient></defs><ellipse cx="557" cy="868" rx="270" ry="36" fill="#16224a" opacity=".12"/><g class="wn-b">${under}<path d="${BODY}" fill="url(#${id}b)"/><path d="${BODY}" fill="url(#${id}m)"/><ellipse cx="413" cy="293" rx="88" ry="56" transform="rotate(-20 413 293)" fill="#fff" opacity=".75"/><g class="wn-e"><ellipse cx="476" cy="491" rx="38" ry="54" fill="#16224a"/><ellipse cx="647" cy="491" rx="38" ry="54" fill="#16224a"/><circle cx="488" cy="473" r="14" fill="#fff"/><circle cx="659" cy="473" r="14" fill="#fff"/></g><g fill="#ff8fb1" opacity=".7"><ellipse cx="413" cy="563" rx="45" ry="27"/><ellipse cx="710" cy="563" rx="45" ry="27"/></g>${mouth}${over}</g></svg>`;
+const HELLO=art('wnA','60 100 890 810','','<path d="M503 572H619Q561 632 503 572Z" fill="#16224a"/><path d="M529 598Q561 621 594 598" fill="none" stroke="#ff8fb1" stroke-width="17" stroke-linecap="round"/>','<g class="wn-w"><path d="M270 545Q172 465 163 335" fill="none" stroke="#7f8cff" stroke-width="63" stroke-linecap="round"/><circle cx="162" cy="302" r="63" fill="#929cff"/></g>');
+const IDEA=art('wnB','200 0 910 910','<path d="M952 24V60M826 77L854 105M1078 77L1050 105" stroke="#ffb545" stroke-width="22" stroke-linecap="round"/><rect x="900" y="284" width="98" height="54" rx="16" fill="#c8b07a"/><circle cx="952" cy="185" r="116" fill="#ffd970"/><circle cx="916" cy="149" r="36" fill="#fff6b8"/>','<path d="M522 579Q562 618 604 579" fill="none" stroke="#16224a" stroke-width="21" stroke-linecap="round"/>','<path d="M842 384Q885 350 917 302" fill="none" stroke="#7f8cff" stroke-width="50" stroke-linecap="round"/>');
 
 const X={
- name:L3('위니','Winny','ウィニー'),
- open:L3('안내 도우미 위니 열기','Open Winny, the site guide','案内役ウィニーを開く'),
+ name:L3('위니','Winnie','ウィニー'),
+ open:L3('안내 도우미 위니 열기','Open Winnie, the site guide','案内役ウィニーを開く'),
  close:L3('닫기','Close','閉じる'),back:L3('처음으로','Back','最初に戻る'),
- hi:L3('안녕하세요, 위니예요. 어떤 일로 오셨나요?','Hi, I’m Winny. What brings you here?','こんにちは、ウィニーです。どのようなご用件でしょうか?'),
+ hi:L3('안녕하세요, 위니예요. 무엇을 찾고 계세요?','Hi, I’m Winnie. What brings you here?','こんにちは、ウィニーです。どのようなご用件でしょうか?'),
  svc:L3('어떤 업무가 궁금하세요?','Which area would you like to know about?','どの業務についてお知りになりたいですか?'),
- note:L3('위니는 길 안내만 도와드려요. 관세 관련 판단은 관세사가 직접 답변드립니다.','Winny only helps you find your way. Customs questions are answered by our customs attorneys.','ウィニーはご案内のみを担当します。関税に関する判断は関税士が直接お答えします。')
+ note:L3('위니는 길 안내를 도와드려요. 관세 판단은 관세사가 직접 답해 드려요.','Winnie only helps you find your way. Customs questions are answered by our customs attorneys.','ウィニーはご案内のみを担当します。関税に関する判断は関税士が直接お答えします。')
 };
 const MENU=[
  [L3('우리 회사에 필요한 서비스 찾기','Find the right service','自社に必要なサービスを探す'),L3('AI 사전진단으로 이동','Go to the AI pre-diagnosis','AI事前診断へ'),'index.html#diag'],
@@ -43,13 +48,15 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(18px +
 .wn-f{width:88px;height:88px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
 .wn svg{display:block;width:100%;height:100%;overflow:visible}
 .wn-b{animation:wnF 3.6s ease-in-out infinite}.wn-e{transform-box:fill-box;transform-origin:center;animation:wnE 5s infinite}
-@keyframes wnF{50%{transform:translateY(-3px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
+@keyframes wnF{50%{transform:translateY(-22px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
+.wn-w{transform-box:fill-box;transform-origin:85% 90%;animation:wnW 6s ease-in-out infinite}
+@keyframes wnW{0%,76%,100%{transform:none}80%,88%{transform:rotate(-9deg)}84%,92%{transform:rotate(6deg)}}
 .wn-t{position:relative;display:flex;align-items:flex-start;max-width:min(290px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px -14px rgb(11 37 86/.45)}
 .wn-t button{border:0;background:none;color:inherit}.wn-t .wn-g{padding:12px 0 12px 16px;text-align:left;font-size:14.5px;line-height:1.5;font-weight:500}
 .wn-x{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1}
 .wn-p{width:min(370px,calc(100vw - 28px));max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 60px -20px rgb(11 37 86/.5)}
-.wn-h{display:flex;align-items:center;gap:10px;padding:14px 8px 14px 18px;background:light-dark(#ecebff,#1b2850)}
-.wn-h p{flex:1;font-weight:700;font-size:16px;line-height:1.4}
+.wn-h{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:light-dark(#ecebff,#1b2850)}
+.wn-h span{flex:none;width:60px;height:60px}.wn-h p{flex:1;font-weight:700;font-size:16px;line-height:1.4}
 .wn-p ul{list-style:none;margin:0;padding:10px}
 .wn-p li :is(a,button){display:block;width:100%;padding:11px 12px;border:0;border-radius:12px;background:none;color:inherit;text-align:left;font-weight:600;font-size:15px;line-height:1.4}
 .wn-p li small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
@@ -58,24 +65,24 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(18px +
 .wn-n{padding:0 22px 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
 @media(min-width:601px){.wn-t{position:absolute;right:102px;bottom:22px;width:max-content;border-radius:16px 16px 4px 16px}}
 @media(max-width:600px){.wn-f{width:70px;height:70px}}
-@media(prefers-reduced-motion:reduce){.wn-b,.wn-e{animation:none}}
+@media(prefers-reduced-motion:reduce){.wn-b,.wn-e,.wn-w{animation:none}}
 @media print{.wn{display:none}}`;
 document.head.appendChild(st);
 
 const box=document.createElement('aside');box.className='wn';
-box.innerHTML=`<div class="wn-p" id="wnPanel" role="dialog" hidden></div><div class="wn-t" hidden><button type="button" class="wn-g"></button><button type="button" class="wn-x">×</button></div><button type="button" class="wn-f" aria-expanded="false" aria-controls="wnPanel">${SVG}</button>`;
+box.innerHTML=`<div class="wn-p" id="wnPanel" role="dialog" hidden></div><div class="wn-t" hidden><button type="button" class="wn-g"></button><button type="button" class="wn-x">×</button></div><button type="button" class="wn-f" aria-expanded="false" aria-controls="wnPanel">${HELLO}</button>`;
 document.body.appendChild(box);
 const [panel,tip,face]=box.children;
 let view='',seen=false;
-try{seen=!!sessionStorage.getItem('w-winny')}catch(_){}
-const quiet=()=>{tip.hidden=true;seen=true;try{sessionStorage.setItem('w-winny','1')}catch(_){}};
+try{seen=!!sessionStorage.getItem('w-winnie')}catch(_){}
+const quiet=()=>{tip.hidden=true;seen=true;try{sessionStorage.setItem('w-winnie','1')}catch(_){}};
 const row=([t,d,h,k])=>{const c=T(t)+(d?`<small>${T(d)}</small>`:'');return `<li${k?' class="k"':''}>${h[0]==='@'?`<button type="button" data-v="${h.slice(1)}">${c}</button>`:`<a href="${h}">${c}</a>`}</li>`};
 const draw=()=>{
  const s=view==='svc';
  box.setAttribute('aria-label',(X.name[window.W.lang]||X.name.ko));
  panel.setAttribute('aria-label',(X.name[window.W.lang]||X.name.ko));
  face.setAttribute('aria-label',(X.open[window.W.lang]||X.open.ko));
- panel.innerHTML=`<div class="wn-h"><p>${T(s?X.svc:X.hi)}</p><button type="button" class="wn-x" data-x aria-label="${T(X.close)}">×</button></div><ul>${(s?SVC:MENU).map(row).join('')}${s?`<li><button type="button" data-v="">← ${T(X.back)}</button></li>`:''}</ul><p class="wn-n">${T(X.note)}</p>`;
+ panel.innerHTML=`<div class="wn-h"><span>${IDEA}</span><p>${T(s?X.svc:X.hi)}</p><button type="button" class="wn-x" data-x aria-label="${T(X.close)}">×</button></div><ul>${(s?SVC:MENU).map(row).join('')}${s?`<li><button type="button" data-v="">← ${T(X.back)}</button></li>`:''}</ul><p class="wn-n">${T(X.note)}</p>`;
  if(TIP[page])tip.querySelector('.wn-g').textContent=TIP[page][window.W.lang]||TIP[page].ko;
  tip.querySelector('.wn-x').setAttribute('aria-label',X.close[window.W.lang]||X.close.ko);
 };
