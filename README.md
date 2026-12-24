@@ -27,5 +27,6 @@
 
 ## 관세청 고시환율
 
-- 메인 요약과 `notices.html#fx` 전체 표는 `fx.js`가 `fx-data.json`을 읽어 그립니다. 적용기간이 지난 환율은 표시하지 않습니다.
-- `.github/workflows/fxrates.yml`이 매일 확인해 새 주간 환율을 `fx-data.json`에 커밋합니다. 인증키는 저장소 시크릿 `CUSTOMS_FX_KEY`(공공데이터포털 '관세청_관세환율정보(GW)')이며, 코드에 적지 않습니다.
+- 메인 요약과 `notices.html#fx` 전체 표는 `fx.js`가 웹 앱 `tools/apps-script/fxrates.gs`(회사 구글 계정)에서 받아 그립니다. 적용기간이 지난 환율은 표시하지 않습니다.
+- 웹 앱이 매일 공공데이터포털 '관세청_관세환율정보(GW)'를 확인합니다. 인증키는 웹 앱의 스크립트 속성 `CUSTOMS_FX_KEY`에만 두고 저장소에 적지 않습니다.
+- GitHub Actions 서버에서는 공공데이터포털에 접속되지 않습니다(2026-12-24 확인).

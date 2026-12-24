@@ -1,8 +1,9 @@
 /* 관세청 주간 고시환율: 메인 요약(#fxh)과 notices.html 전체 표(#fxt)
- * 데이터 fx-data.json은 .github/workflows/fxrates.yml이 자동 갱신한다.
+ * FX_API: 구글 Apps Script 웹 앱 주소(…/exec, 코드 tools/apps-script/fxrates.gs). 비어 있거나 응답이 없으면 유니패스 안내만 보인다.
  * 오늘(한국 시간)이 적용기간에 들어가는 주만 보여 주고, 없으면 메인 요약은 숨긴다.
  */
 (()=>{
+const FX_API='';
 const L3=window.L3,esc=window.esc;
 const box=document.getElementById('fxh'),tbl=document.getElementById('fxt');
 if(!box&&!tbl)return;
@@ -36,7 +37,7 @@ function draw(){
 }
 const before=window.onLang;
 window.onLang=l=>{if(before)before(l);draw()};
-fetch('fx-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+(FX_API?fetch(FX_API,{cache:'no-store'}).then(r=>r.json()):Promise.reject()).then(d=>{
  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10),i=d.weeks.findIndex(w=>w.from<=today&&today<=w.to);
  if(i>=0){now=d.weeks[i];const p=d.weeks[i-1];if(p&&(new Date(now.from)-new Date(p.from))===6048e5)prev=p}
 }).catch(()=>{}).then(()=>{ready=true;draw();
