@@ -15,6 +15,7 @@ const IDEA=art('wnB','200 0 910 910','<path d="M952 24V60M826 77L854 105M1078 77
 const X={
  name:L3('위니','Winnie','ウィニー'),
  open:L3('안내 도우미 위니 열기','Open Winnie, the site guide','案内役ウィニーを開く'),
+ tag:L3('도와드릴까요?','Need help?','お手伝いします'),
  close:L3('닫기','Close','閉じる'),back:L3('처음으로','Back','最初に戻る'),
  hi:L3('안녕하세요, 위니예요. 무엇을 찾고 계세요?','Hi, I’m Winnie. What brings you here?','こんにちは、ウィニーです。どのようなご用件でしょうか?'),
  svc:L3('어떤 업무가 궁금하세요?','Which area would you like to know about?','どの業務についてお知りになりたいですか?'),
@@ -34,25 +35,43 @@ const SVC=[
  [L3('FTA 원산지','FTA origin','FTA原産地'),'fta'],
  [L3('AEO 인증','AEO certification','AEO認証'),'aeo']
 ].map(([t,h])=>[t,null,'services.html#'+h]);
-// 페이지별 첫 인사말. 없는 페이지에서는 말풍선을 띄우지 않습니다.
+// 페이지에 맞춰 위니가 먼저 건네는 말과 바로가기. 없는 페이지에서는 이름표만 보입니다.
+// t: 말, b: [글자, 주소, 강조 여부]
+const DIAG=[L3('AI 사전진단 해보기','Try the AI pre-diagnosis','AI事前診断を試す'),'index.html#diag'];
+const ask=(ko,en,ja,svc)=>[L3(ko,en,ja),'contact.html'+(svc?'?svc='+svc:''),1];
 const TIP={
- index:L3('처음 오셨나요? 필요한 메뉴를 찾아드릴게요.','New here? I can point you to the right page.','初めてですか? 必要なページをご案内します。'),
- solution:L3('우리 회사에 맞는 서비스가 궁금하시면 눌러 주세요.','Wondering which service fits? Tap me.','自社に合うサービスを知りたい方はこちら。'),
- services:L3('어떤 업무가 필요한지 고민되시면 눌러 주세요.','Not sure which service you need? Tap me.','どの業務が必要かお悩みの方はこちら。'),
- notices:L3('공고가 우리 회사에 해당하는지 궁금하시면 관세사에게 연결해 드릴게요.','Unsure if a notice affects you? I’ll point you to a customs attorney.','公告が自社に該当するか気になる方は、関税士におつなぎします。')
+ index:{t:L3('어떤 업무로 오셨어요? 바로 안내해 드려요.','What do you need help with? I’ll take you there.','どの業務でお越しですか? すぐにご案内します。'),
+  b:[[L3('통관','Clearance','通関'),'services.html#customs'],[L3('관세조사','Audit','関税調査'),'services.html#audit'],[L3('관세환급','Refund','関税還付'),'services.html#refund'],[L3('FTA','FTA','FTA'),'services.html#fta'],[L3('AEO','AEO','AEO'),'services.html#aeo'],[L3('잘 모르겠어요','Not sure','よく分からない'),'index.html#diag',1]]},
+ solution:{t:L3('어떤 서비스부터 봐야 할지 고민이세요? 질문 몇 가지로 찾아 드려요.','Not sure where to start? A few questions will point you to the right service.','どのサービスから見ればよいかお悩みですか? いくつかの質問でお探しします。'),b:[[...DIAG,1]]},
+ experts:{t:L3('누구에게 상담해야 할지 고민이세요? 문의 내용을 보고 담당 관세사가 연락드려요.','Not sure whom to ask? Tell us your question and the right customs attorney will contact you.','どなたに相談すべきかお悩みですか? 内容に応じて担当の関税士がご連絡します。'),b:[ask('상담 신청하기','Contact us','相談を申し込む')]},
+ notices:{t:L3('이 공고가 우리 회사에도 해당될까요? 관세사가 확인해 드려요.','Does this notice affect your company? Our customs attorneys can check.','この公告は自社にも該当しますか? 関税士が確認します。'),b:[ask('관세사에게 물어보기','Ask a customs attorney','関税士に聞いてみる')]}
+};
+// 주요 서비스 페이지는 지금 보고 있는 업무에 맞춰 말이 바뀝니다.
+const SEC={
+ customs:{t:L3('통관이 자주 늦어지나요? 어디서 막히는지 관세사가 살펴봐 드려요.','Shipments often delayed? Our customs attorneys can find out where they get stuck.','通関がよく遅れますか? どこで止まっているか関税士が確認します。'),b:[ask('통관 상담하기','Ask about clearance','通関を相談する','customs'),DIAG]},
+ audit:{t:L3('세관에서 연락을 받으셨나요? 답변하시기 전에 관세사와 먼저 확인해 보세요.','Contacted by customs? Check with our customs attorneys before you reply.','税関から連絡がありましたか? 回答の前に関税士とご確認ください。'),b:[ask('관세조사 상담하기','Ask about an audit','関税調査を相談する','audit'),DIAG]},
+ refund:{t:L3('혹시 더 낸 관세가 있을까요? 돌려받을 수 있는지 확인해 드려요.','Could you have overpaid duty? We can check whether it is refundable.','納めすぎた関税はありませんか? 還付を受けられるか確認します。'),b:[ask('환급 상담하기','Ask about a refund','還付を相談する','refund'),DIAG]},
+ fta:{t:L3('거래처가 원산지 서류를 요청했나요? 무엇부터 준비할지 알려 드려요.','Asked for origin documents? We’ll tell you what to prepare first.','取引先から原産地書類を求められましたか? 準備の手順をご案内します。'),b:[ask('FTA 상담하기','Ask about FTA','FTAを相談する','fta'),DIAG]},
+ aeo:{t:L3('우리 회사도 AEO를 받을 수 있을까요? 준비 상태부터 확인해 드려요.','Could your company become AEO certified? Let’s check how ready you are.','自社もAEO認証を取得できますか? 準備状況から確認します。'),b:[ask('AEO 상담하기','Ask about AEO','AEOを相談する','aeo'),DIAG]}
 };
 
 const st=document.createElement('style');
-st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .wn>*{pointer-events:auto}.wn [hidden]{display:none!important}
-.wn-f{width:88px;height:88px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
+.wn-f{position:relative;width:88px;height:88px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
 .wn svg{display:block;width:100%;height:100%;overflow:visible}
 .wn-b{animation:wnF 3.6s ease-in-out infinite}.wn-e{transform-box:fill-box;transform-origin:center;animation:wnE 5s infinite}
 @keyframes wnF{50%{transform:translateY(-22px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
 .wn-w{transform-box:fill-box;transform-origin:85% 90%;animation:wnW 6s ease-in-out infinite}
 @keyframes wnW{0%,76%,100%{transform:none}80%,88%{transform:rotate(-9deg)}84%,92%{transform:rotate(6deg)}}
-.wn-t{position:relative;display:flex;align-items:flex-start;max-width:min(290px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px -14px rgb(11 37 86/.45)}
-.wn-t button{border:0;background:none;color:inherit}.wn-t .wn-g{padding:12px 0 12px 16px;text-align:left;font-size:14.5px;line-height:1.5;font-weight:500}
+.wn-t{position:relative;width:min(330px,calc(100vw - 28px));padding:14px 16px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 4px 18px;box-shadow:0 14px 34px -14px rgb(11 37 86/.45);animation:wnI .3s ease-out}
+@keyframes wnI{from{opacity:0;transform:translateY(8px)}}
+.wn-t p{padding-right:34px;font-size:15px;line-height:1.5;font-weight:600}
+.wn-t .wn-x{position:absolute;right:2px;top:2px}
+.wn-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wn-c a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:600}
+.wn-c a:hover{background:var(--soft)}.wn-c a.k{background:var(--deep2);border-color:var(--deep2);color:#fff}.wn-c a.k:hover{background:var(--deep)}
+.wn-l{position:absolute;right:-6px;bottom:-8px;width:max-content;white-space:nowrap;padding:4px 11px;border-radius:999px;background:#0b2556;color:#fff;font-size:12.5px;line-height:1.4;font-weight:700;box-shadow:0 0 0 2px #fff}
 .wn-x{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1}
 .wn-p{width:min(370px,calc(100vw - 28px));max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 60px -20px rgb(11 37 86/.5)}
 .wn-h{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:light-dark(#ecebff,#1b2850)}
@@ -63,19 +82,29 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(18px +
 .wn-p li :is(a,button):hover{background:var(--soft)}
 .wn-p li.k a{background:var(--deep2);color:#fff;margin-top:6px}.wn-p li.k small{color:#c8d6e6}.wn-p li.k a:hover{background:var(--deep)}
 .wn-n{padding:0 22px 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
-@media(min-width:601px){.wn-t{position:absolute;right:102px;bottom:22px;width:max-content;border-radius:16px 16px 4px 16px}}
+@media(min-width:601px){.wn-t{position:absolute;right:112px;bottom:0;width:max-content;max-width:min(580px,calc(100vw - 180px))}}
 @media(max-width:600px){.wn-f{width:70px;height:70px}}
-@media(prefers-reduced-motion:reduce){.wn-b,.wn-e,.wn-w{animation:none}}
+@media(prefers-reduced-motion:reduce){.wn-b,.wn-e,.wn-w,.wn-t{animation:none}}
 @media print{.wn{display:none}}`;
 document.head.appendChild(st);
 
 const box=document.createElement('aside');box.className='wn';
-box.innerHTML=`<div class="wn-p" id="wnPanel" role="dialog" hidden></div><div class="wn-t" hidden><button type="button" class="wn-g"></button><button type="button" class="wn-x">×</button></div><button type="button" class="wn-f" aria-expanded="false" aria-controls="wnPanel">${HELLO}</button>`;
+box.innerHTML=`<div class="wn-p" id="wnPanel" role="dialog" hidden></div><div class="wn-t" hidden><p></p><button type="button" class="wn-x">×</button><div class="wn-c"></div></div><button type="button" class="wn-f" aria-expanded="false" aria-controls="wnPanel">${HELLO}<span class="wn-l"></span></button>`;
 document.body.appendChild(box);
 const [panel,tip,face]=box.children;
-let view='',seen=false;
-try{seen=!!sessionStorage.getItem('w-winnie')}catch(_){}
-const quiet=()=>{tip.hidden=true;seen=true;try{sessionStorage.setItem('w-winnie','1')}catch(_){}};
+let view='',cur=null,timer=0;
+// ×를 누르면 그 방문 동안 먼저 말을 걸지 않습니다. 같은 페이지에서는 한 번만 말합니다.
+const mem={x:0,p:[]};
+try{Object.assign(mem,JSON.parse(sessionStorage.getItem('w-winnie-tip')||'{}'))}catch(_){}
+const save=()=>{try{sessionStorage.setItem('w-winnie-tip',JSON.stringify(mem))}catch(_){}};
+const hideTip=()=>{clearTimeout(timer);tip.hidden=true};
+// 15초 동안 쓰지 않으면 접힙니다. 마우스나 초점이 올라와 있으면 기다립니다.
+const later=()=>{clearTimeout(timer);timer=setTimeout(()=>tip.matches(':hover,:focus-within')?later():hideTip(),15000)};
+const drawTip=()=>{if(!cur)return;
+ const n=page==='notices'&&/^#(n\d+)$/.exec(location.hash);
+ tip.querySelector('p').textContent=cur.t[window.W.lang]||cur.t.ko;
+ tip.querySelector('.wn-c').innerHTML=cur.b.map(([t,h,k])=>`<a href="${n?h+'?notice='+n[1]:h}"${k?' class="k"':''}>${T(t)}</a>`).join('')};
+const say=d=>{if(mem.x||mem.p.includes(page)||!panel.hidden)return;cur=d;drawTip();tip.hidden=false;mem.p.push(page);save();later()};
 const row=([t,d,h,k])=>{const c=T(t)+(d?`<small>${T(d)}</small>`:'');return `<li${k?' class="k"':''}>${h[0]==='@'?`<button type="button" data-v="${h.slice(1)}">${c}</button>`:`<a href="${h}">${c}</a>`}</li>`};
 const draw=()=>{
  const s=view==='svc';
@@ -83,13 +112,15 @@ const draw=()=>{
  panel.setAttribute('aria-label',(X.name[window.W.lang]||X.name.ko));
  face.setAttribute('aria-label',(X.open[window.W.lang]||X.open.ko));
  panel.innerHTML=`<div class="wn-h"><span>${IDEA}</span><p>${T(s?X.svc:X.hi)}</p><button type="button" class="wn-x" data-x aria-label="${T(X.close)}">×</button></div><ul>${(s?SVC:MENU).map(row).join('')}${s?`<li><button type="button" data-v="">← ${T(X.back)}</button></li>`:''}</ul><p class="wn-n">${T(X.note)}</p>`;
- if(TIP[page])tip.querySelector('.wn-g').textContent=TIP[page][window.W.lang]||TIP[page].ko;
+ face.querySelector('.wn-l').textContent=X.tag[window.W.lang]||X.tag.ko;
+ drawTip();
  tip.querySelector('.wn-x').setAttribute('aria-label',X.close[window.W.lang]||X.close.ko);
 };
-const show=on=>{if(on){view='';draw();quiet()}panel.hidden=!on;face.setAttribute('aria-expanded',String(on));if(on)panel.querySelector('li a,li button').focus({preventScroll:true})};
+const show=on=>{if(on){view='';draw();hideTip()}panel.hidden=!on;face.setAttribute('aria-expanded',String(on));if(on)panel.querySelector('li a,li button').focus({preventScroll:true})};
 face.addEventListener('click',()=>show(panel.hidden));
-tip.querySelector('.wn-g').addEventListener('click',()=>show(true));
-tip.querySelector('.wn-x').addEventListener('click',quiet);
+tip.querySelector('.wn-x').addEventListener('click',()=>{mem.x=1;save();hideTip();face.focus({preventScroll:true})});
+tip.addEventListener('click',e=>{if(e.target.closest('a'))hideTip()});
+addEventListener('hashchange',drawTip);
 panel.addEventListener('click',e=>{
  const v=e.target.closest('[data-v]');
  if(v){view=v.dataset.v;draw();panel.querySelector('li a,li button').focus({preventScroll:true});return}
@@ -100,5 +131,19 @@ document.addEventListener('click',e=>{if(!panel.hidden&&!e.composedPath().includ
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);face.focus()}});
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 draw();
-if(TIP[page]&&!seen)setTimeout(()=>{if(panel.hidden&&!seen)tip.hidden=false},2500);
+if(page==='services'){
+ // 한 업무를 3초 넘게 보고 있을 때 말을 걸고, 말풍선이 떠 있는 동안 다른 업무로 넘어가면 내용을 바꿉니다.
+ let id='',t=0;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting||!SEC[e.target.id])return;
+  id=e.target.id;clearTimeout(t);
+  if(!tip.hidden){cur=SEC[id];drawTip();later()}else t=setTimeout(()=>say(SEC[id]),3000);
+ }),{rootMargin:'-45% 0px -45% 0px'});
+ const watch=()=>Object.keys(SEC).forEach(k=>{const el=document.getElementById(k);if(el)io.observe(el)});
+ watch();new MutationObserver(watch).observe(document.getElementById('svcs'),{childList:true});
+}else if(TIP[page]){
+ // 휴대폰에서는 첫 화면을 가리지 않도록 조금 내려 읽기 시작한 뒤에 말을 겁니다.
+ if(innerWidth>600)setTimeout(()=>say(TIP[page]),2500);
+ else{const go=()=>{if(scrollY>innerHeight*.6){removeEventListener('scroll',go);setTimeout(()=>say(TIP[page]),800)}};addEventListener('scroll',go,{passive:true})}
+}
 })();
