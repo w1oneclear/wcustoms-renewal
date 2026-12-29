@@ -12,7 +12,7 @@
 
 ## 주요 페이지
 
-- [업종별 관세통상 통합솔루션](https://wcustoms.com/solution.html): 제조·전자, 소비재·패션, 식품·농수산, 화학·에너지, 방위산업, 유통·이커머스 업종별 관세 이슈와 해결 방식
+- [업종별 관세통상 통합솔루션](https://wcustoms.com/solution.html): 제조·전자·자동차부품·산업기계, 소비재·패션, 식품·농수산, 화학·에너지, 방위산업, 유통·이커머스 업종별 관세 이슈와 해결 방식
 - [5대 서비스](https://wcustoms.com/services.html): 수출입 통관, 관세조사·자율심사, 관세환급(경정청구), FTA, AEO 각각의 대상 기업·진행 단계·산출물
 - [W1 OneClear](https://wcustoms.com/oneclear.html): 고객사와 통관·관세환급·FTA·AEO 업무를 프로젝트별로 실시간 공유하는 파트너 플랫폼
 - [회사소개](https://wcustoms.com/company.html): 인사말, W의 경쟁력, 5개 사업장 주소·연락처
