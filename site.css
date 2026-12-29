@@ -876,3 +876,27 @@ nav.gnb .mega::before{content:'';position:absolute;left:0;right:0;top:-18px;heig
 @media(max-width:1100px){.fxh{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.fxh{padding:20px}.fxh ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fxh li{padding:12px 14px}.fxh .rt b{font-size:18px}
 .fxs{padding:4px 14px}.fxs th,.fxs td{padding:11px 4px;font-size:14px}.fxs tbody th small{display:block;margin:0;font-size:12px;white-space:normal}}
+
+/* 오늘의 수출입 정보: 고시환율 + 항만·공항 날씨 한 카드 */
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.day .fxh{border:0;background:none;grid-template-columns:minmax(230px,250px) minmax(0,1fr)}
+.dayr+.dayr{border-top:1px solid var(--line)}
+.wxh ul{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wxh li{position:relative;border:1.5px solid transparent}
+.wxh li.al{border-color:#f0a020}
+.wn1{font-size:15px}
+.wt{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:4px}
+.wt b{font-size:23px;font-variant-numeric:tabular-nums}
+.wt small{font-size:14px;color:var(--mute)}
+.wi{width:34px;height:34px;flex:none}
+.ww{display:block;font-size:13.5px;color:var(--mute)}
+.wa{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:light-dark(#8f5200,#ffc56b)}
+.wxs{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.wxs span{flex:none;width:72px;height:72px}.wxs svg{display:block;width:100%;height:100%}
+.wxs b{padding:10px 16px;border-radius:16px 16px 16px 4px;background:light-dark(#ecebff,#1b2850);font-size:15.5px;line-height:1.5;font-weight:600}
+.wd{margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-style:normal;vertical-align:middle}
+@media(max-width:1100px){.day .fxh{grid-template-columns:minmax(0,1fr)}.wxh ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.wxh ul{grid-template-columns:minmax(0,1fr);gap:8px}
+.wxh li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+.wxh .wt{margin:0;grid-column:2;grid-row:1/span 2;flex-wrap:nowrap}.wxh .wt small{min-width:58px}.wxh .wi{width:28px;height:28px}.wxh .wt b{font-size:19px;min-width:32px}
+.wa{grid-column:1/-1}.wxs span{width:60px;height:60px}}
