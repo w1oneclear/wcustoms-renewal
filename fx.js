@@ -25,7 +25,7 @@ const same=()=>Object.keys({...now.imp,...now.exp}).every(c=>now.imp[c]&&now.exp
 const period=()=>`${g(T.per)} ${day(now.from)} ~ ${day(now.to)}`;
 function draw(){
  if(!ready)return;
- if(box){const sec=box.closest('section');sec.hidden=!now;
+ if(box){const sec=box.closest('section');box.closest('.dayr').hidden=!now;sec.hidden=[...sec.querySelectorAll('.dayr')].every(r=>r.hidden);
   if(now){const one=same();
    box.innerHTML=`<div class="fxl"><h2>${esc(g(T.t))}</h2><p>${esc(period())}<br>${esc(g(T.krw))}</p><a class="more" href="notices.html#fx">${esc(g(T.all))}</a></div><ul>${TOP.map(c=>`<li><span class="cc"><b>${c}</b>${now.imp[c][1]>1?` ${now.imp[c][1]}`:''}<small>${esc(name(c))}</small></span>${(one?[['imp',T.both]]:[['imp',T.imp],['exp',T.exp]]).map(([k,l])=>`<span class="rt"><small>${esc(g(l))}</small><b>${fmt(now[k][c][0])}</b>${diff(k,c)}</span>`).join('')}</li>`).join('')}</ul>`}}
  if(tbl){
@@ -37,7 +37,9 @@ function draw(){
 }
 const before=window.onLang;
 window.onLang=l=>{if(before)before(l);draw()};
-(FX_API?fetch(FX_API,{cache:'no-store'}).then(r=>r.json()):Promise.reject()).then(d=>{
+// 같은 응답에 항만·공항 날씨(wx)도 들어 있어 wx.js가 함께 쓴다.
+window.W_DAY=FX_API?fetch(FX_API,{cache:'no-store'}).then(r=>r.json()):Promise.reject();
+window.W_DAY.then(d=>{
  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10),i=d.weeks.findIndex(w=>w.from<=today&&today<=w.to);
  if(i>=0){now=d.weeks[i];const p=d.weeks[i-1];if(p&&(new Date(now.from)-new Date(p.from))===6048e5)prev=p}
 }).catch(()=>{}).then(()=>{ready=true;draw();
