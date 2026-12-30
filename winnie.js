@@ -60,7 +60,7 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px +
 .wn svg{display:block;width:100%;height:100%;overflow:visible}
 .wn-b{animation:wnF 3.6s ease-in-out infinite}.wn-e{transform-box:fill-box;transform-origin:center;animation:wnE 5s infinite}
 @keyframes wnF{50%{transform:translateY(-22px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
-.wn-w{transform-box:view-box;transform-origin:270px 545px;animation:wnW 6s ease-in-out infinite}
+.wn-w{transform-box:view-box;transform-origin:881px 545px;animation:wnW 6s ease-in-out infinite}
 @keyframes wnW{0%,76%,100%{transform:none}80%,88%{transform:rotate(-9deg)}84%,92%{transform:rotate(6deg)}}
 .wn-t{position:relative;width:min(330px,calc(100vw - 28px));padding:14px 16px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 4px 18px;box-shadow:0 14px 34px -14px rgb(11 37 86/.45);animation:wnI .3s ease-out}
 @keyframes wnI{from{opacity:0;transform:translateY(8px)}}
