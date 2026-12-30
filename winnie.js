@@ -5,15 +5,10 @@ const L3=window.L3,esc=window.esc;if(!L3||!window.W)return;
 const T=o=>esc(o[window.W.lang]||o.ko);
 const page=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
 
-// 공식 캐릭터 시트의 모습과 색을 그대로 따릅니다. 몸 색 변경·늘리기 금지, 최소 48px.
-// 인사 포즈(닫힌 버튼)와 전구 포즈(열린 안내창)가 몸을 함께 씁니다.
-const BODY='M574 131C770 131 916 330 916 531C916 690 830 801 768 801C735 801 712 770 683 770C645 770 630 814 574 814C520 814 502 770 465 770C436 770 420 793 385 793C318 793 235 690 235 530C235 330 380 131 574 131Z';
-const art=(id,box,under,mouth,over)=>`<svg viewBox="${box}" aria-hidden="true"><defs><radialGradient id="${id}b" gradientUnits="userSpaceOnUse" cx="490" cy="333" r="530"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#bfe9ff"/><stop offset=".62" stop-color="#7f8cff"/><stop offset="1" stop-color="#5b3fd6"/></radialGradient><radialGradient id="${id}m" gradientUnits="userSpaceOnUse" cx="712" cy="680" r="430"><stop offset="0" stop-color="#7ff0d8" stop-opacity=".9"/><stop offset="1" stop-color="#7ff0d8" stop-opacity="0"/></radialGradient></defs><ellipse cx="557" cy="868" rx="270" ry="36" fill="#16224a" opacity=".12"/><g class="wn-b">${under}<path d="${BODY}" fill="url(#${id}b)"/><path d="${BODY}" fill="url(#${id}m)"/><ellipse cx="413" cy="293" rx="88" ry="56" transform="rotate(-20 413 293)" fill="#fff" opacity=".75"/><g class="wn-e"><ellipse cx="476" cy="491" rx="38" ry="54" fill="#16224a"/><ellipse cx="647" cy="491" rx="38" ry="54" fill="#16224a"/><circle cx="488" cy="473" r="14" fill="#fff"/><circle cx="659" cy="473" r="14" fill="#fff"/></g><g fill="#ff8fb1" opacity=".7"><ellipse cx="413" cy="563" rx="45" ry="27"/><ellipse cx="710" cy="563" rx="45" ry="27"/></g>${mouth}${over}</g></svg>`;
-// 더블유 W로고 서류 가방(로고는 가운데 하나). 로고의 모양·비율·남색(#0e326f)은 logo.png를 그대로 따릅니다.
-// 이름표에 가려지지 않게 살짝 들어 올려 듭니다.
-const BAG='<path d="M872 540Q945 540 1003 492" fill="none" stroke="#7f8cff" stroke-width="56" stroke-linecap="round"/><g class="wn-k"><path d="M940 572V538Q940 502 976 502H1034Q1070 502 1070 538V572" fill="none" stroke="#fff" stroke-width="48"/><rect x="841" y="546" width="328" height="250" rx="46" fill="#fff"/><path d="M940 572V538Q940 502 976 502H1034Q1070 502 1070 538V572" fill="none" stroke="#0b2556" stroke-width="26"/><rect x="855" y="560" width="300" height="222" rx="34" fill="#0e326f"/><path d="M896 560h36v26h-36zM1078 560h36v26h-36z" fill="#ffc24a"/><path transform="translate(1005 678) scale(.37) translate(-493 -466)" d="M208 334H316Q324 345 322 361H290Q274 362 276 375L332 543Q341 566 350 543L414 402L408 378Q402 362 380 361H360Q350 352 348 334H549L556 350V361H510Q494 362 496 375L552 543Q561 566 571 543L655 345Q690 262 778 242V354Q690 378 645 465L545 682Q542 690 535 690H511Q505 690 502 682L437 483Q428 458 418 483L325 682Q321 690 315 690H291Q285 690 282 682L208 455Z" fill="#fff"/></g><circle cx="1005" cy="496" r="50" fill="#929cff"/>';
-const HELLO=art('wnA','60 90 1120 840','','<path d="M503 572H619Q561 632 503 572Z" fill="#16224a"/><path d="M529 598Q561 621 594 598" fill="none" stroke="#ff8fb1" stroke-width="17" stroke-linecap="round"/>','<g class="wn-w"><path d="M270 545Q172 465 163 335" fill="none" stroke="#7f8cff" stroke-width="63" stroke-linecap="round"/><circle cx="162" cy="302" r="63" fill="#929cff"/></g>'+BAG);
-const IDEA=art('wnB','200 0 910 910','<path d="M952 24V60M826 77L854 105M1078 77L1050 105" stroke="#ffb545" stroke-width="22" stroke-linecap="round"/><rect x="900" y="284" width="98" height="54" rx="16" fill="#c8b07a"/><circle cx="952" cy="185" r="116" fill="#ffd970"/><circle cx="916" cy="149" r="36" fill="#fff6b8"/>','<path d="M522 579Q562 618 604 579" fill="none" stroke="#16224a" stroke-width="21" stroke-linecap="round"/>','<path d="M842 384Q885 350 917 302" fill="none" stroke="#7f8cff" stroke-width="50" stroke-linecap="round"/>');
+// 그림은 common.js의 winnieArt. 닫힌 버튼은 한국 시간 낮(6~19시)에는 해, 밤에는 달을 들고, 안내창에서는 전구를 듭니다. 최소 48px.
+const hour=(new Date().getUTCHours()+9)%24;
+const HELLO=window.winnieArt('wnA','laugh',hour>=6&&hour<19?'sun':'moon');
+const IDEA=window.winnieArt('wnB','smile','bulb');
 
 const X={
  name:L3('위니','Winnie','ウィニー'),
@@ -61,11 +56,11 @@ const SEC={
 const st=document.createElement('style');
 st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .wn>*{pointer-events:auto}.wn [hidden]{display:none!important}
-.wn-f{position:relative;width:108px;height:108px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
+.wn-f{position:relative;width:115px;height:94px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
 .wn svg{display:block;width:100%;height:100%;overflow:visible}
 .wn-b{animation:wnF 3.6s ease-in-out infinite}.wn-e{transform-box:fill-box;transform-origin:center;animation:wnE 5s infinite}
 @keyframes wnF{50%{transform:translateY(-22px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
-.wn-w{transform-box:fill-box;transform-origin:85% 90%;animation:wnW 6s ease-in-out infinite}
+.wn-w{transform-box:view-box;transform-origin:270px 545px;animation:wnW 6s ease-in-out infinite}
 @keyframes wnW{0%,76%,100%{transform:none}80%,88%{transform:rotate(-9deg)}84%,92%{transform:rotate(6deg)}}
 .wn-t{position:relative;width:min(330px,calc(100vw - 28px));padding:14px 16px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 4px 18px;box-shadow:0 14px 34px -14px rgb(11 37 86/.45);animation:wnI .3s ease-out}
 @keyframes wnI{from{opacity:0;transform:translateY(8px)}}
@@ -78,15 +73,15 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px +
 .wn-x{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1}
 .wn-p{width:min(370px,calc(100vw - 28px));max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 60px -20px rgb(11 37 86/.5)}
 .wn-h{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:light-dark(#ecebff,#1b2850)}
-.wn-h span{flex:none;width:60px;height:60px}.wn-h p{flex:1;font-weight:700;font-size:16px;line-height:1.4}
+.wn-h span{flex:none;width:84px;height:64px}.wn-h p{flex:1;font-weight:700;font-size:16px;line-height:1.4}
 .wn-p ul{list-style:none;margin:0;padding:10px}
 .wn-p li :is(a,button){display:block;width:100%;padding:11px 12px;border:0;border-radius:12px;background:none;color:inherit;text-align:left;font-weight:600;font-size:15px;line-height:1.4}
 .wn-p li small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .wn-p li :is(a,button):hover{background:var(--soft)}
 .wn-p li.k a{background:var(--deep2);color:#fff;margin-top:6px}.wn-p li.k small{color:#c8d6e6}.wn-p li.k a:hover{background:var(--deep)}
 .wn-n{padding:0 22px 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
-@media(min-width:601px){.wn-t{position:absolute;right:132px;bottom:0;width:max-content;max-width:min(580px,calc(100vw - 180px))}}
-@media(max-width:600px){.wn-f{width:86px;height:86px}}
+@media(min-width:601px){.wn-t{position:absolute;right:139px;bottom:0;width:max-content;max-width:min(580px,calc(100vw - 180px))}}
+@media(max-width:600px){.wn-f{width:92px;height:78px}}
 .wn-k{transform-box:view-box;transform-origin:1005px 496px;animation:wnK 3.6s ease-in-out infinite}
 @keyframes wnK{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.wn-b,.wn-e,.wn-w,.wn-k,.wn-t{animation:none}}
