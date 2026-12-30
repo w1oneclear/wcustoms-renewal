@@ -9,7 +9,9 @@ const page=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
 // 인사 포즈(닫힌 버튼)와 전구 포즈(열린 안내창)가 몸을 함께 씁니다.
 const BODY='M574 131C770 131 916 330 916 531C916 690 830 801 768 801C735 801 712 770 683 770C645 770 630 814 574 814C520 814 502 770 465 770C436 770 420 793 385 793C318 793 235 690 235 530C235 330 380 131 574 131Z';
 const art=(id,box,under,mouth,over)=>`<svg viewBox="${box}" aria-hidden="true"><defs><radialGradient id="${id}b" gradientUnits="userSpaceOnUse" cx="490" cy="333" r="530"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#bfe9ff"/><stop offset=".62" stop-color="#7f8cff"/><stop offset="1" stop-color="#5b3fd6"/></radialGradient><radialGradient id="${id}m" gradientUnits="userSpaceOnUse" cx="712" cy="680" r="430"><stop offset="0" stop-color="#7ff0d8" stop-opacity=".9"/><stop offset="1" stop-color="#7ff0d8" stop-opacity="0"/></radialGradient></defs><ellipse cx="557" cy="868" rx="270" ry="36" fill="#16224a" opacity=".12"/><g class="wn-b">${under}<path d="${BODY}" fill="url(#${id}b)"/><path d="${BODY}" fill="url(#${id}m)"/><ellipse cx="413" cy="293" rx="88" ry="56" transform="rotate(-20 413 293)" fill="#fff" opacity=".75"/><g class="wn-e"><ellipse cx="476" cy="491" rx="38" ry="54" fill="#16224a"/><ellipse cx="647" cy="491" rx="38" ry="54" fill="#16224a"/><circle cx="488" cy="473" r="14" fill="#fff"/><circle cx="659" cy="473" r="14" fill="#fff"/></g><g fill="#ff8fb1" opacity=".7"><ellipse cx="413" cy="563" rx="45" ry="27"/><ellipse cx="710" cy="563" rx="45" ry="27"/></g>${mouth}${over}</g></svg>`;
-const HELLO=art('wnA','60 100 890 810','','<path d="M503 572H619Q561 632 503 572Z" fill="#16224a"/><path d="M529 598Q561 621 594 598" fill="none" stroke="#ff8fb1" stroke-width="17" stroke-linecap="round"/>','<g class="wn-w"><path d="M270 545Q172 465 163 335" fill="none" stroke="#7f8cff" stroke-width="63" stroke-linecap="round"/><circle cx="162" cy="302" r="63" fill="#929cff"/></g>');
+// 더블유 W로고 팻말. 로고의 모양·비율·남색(#0e326f)은 logo.png를 그대로 따릅니다. 안내 버튼의 이름표에 가려지지 않게 위쪽에 듭니다.
+const SIGN='<path d="M838 622Q930 570 935 440" fill="none" stroke="#7f8cff" stroke-width="56" stroke-linecap="round"/><path d="M938 500V210" stroke="#c8b07a" stroke-width="24" stroke-linecap="round"/><g transform="translate(938 190) rotate(6) scale(.42) translate(-494 -494)"><rect x="171" y="171" width="646" height="646" rx="96" fill="#fff"/><rect x="197" y="197" width="594" height="594" rx="70" fill="#0e326f"/><path d="M208 334H316Q324 345 322 361H290Q274 362 276 375L332 543Q341 566 350 543L414 402L408 378Q402 362 380 361H360Q350 352 348 334H549L556 350V361H510Q494 362 496 375L552 543Q561 566 571 543L655 345Q690 262 778 242V354Q690 378 645 465L545 682Q542 690 535 690H511Q505 690 502 682L437 483Q428 458 418 483L325 682Q321 690 315 690H291Q285 690 282 682L208 455Z" fill="#fff"/></g><circle cx="936" cy="452" r="50" fill="#929cff"/>';
+const HELLO=art('wnA','60 40 1040 890','','<path d="M503 572H619Q561 632 503 572Z" fill="#16224a"/><path d="M529 598Q561 621 594 598" fill="none" stroke="#ff8fb1" stroke-width="17" stroke-linecap="round"/>','<g class="wn-w"><path d="M270 545Q172 465 163 335" fill="none" stroke="#7f8cff" stroke-width="63" stroke-linecap="round"/><circle cx="162" cy="302" r="63" fill="#929cff"/></g>'+SIGN);
 const IDEA=art('wnB','200 0 910 910','<path d="M952 24V60M826 77L854 105M1078 77L1050 105" stroke="#ffb545" stroke-width="22" stroke-linecap="round"/><rect x="900" y="284" width="98" height="54" rx="16" fill="#c8b07a"/><circle cx="952" cy="185" r="116" fill="#ffd970"/><circle cx="916" cy="149" r="36" fill="#fff6b8"/>','<path d="M522 579Q562 618 604 579" fill="none" stroke="#16224a" stroke-width="21" stroke-linecap="round"/>','<path d="M842 384Q885 350 917 302" fill="none" stroke="#7f8cff" stroke-width="50" stroke-linecap="round"/>');
 
 const X={
@@ -58,7 +60,7 @@ const SEC={
 const st=document.createElement('style');
 st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .wn>*{pointer-events:auto}.wn [hidden]{display:none!important}
-.wn-f{position:relative;width:88px;height:88px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
+.wn-f{position:relative;width:102px;height:102px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 16px rgb(40 40 120/.28))}
 .wn svg{display:block;width:100%;height:100%;overflow:visible}
 .wn-b{animation:wnF 3.6s ease-in-out infinite}.wn-e{transform-box:fill-box;transform-origin:center;animation:wnE 5s infinite}
 @keyframes wnF{50%{transform:translateY(-22px)}}@keyframes wnE{0%,95%,100%{transform:none}97.5%{transform:scaleY(.12)}}
@@ -82,8 +84,8 @@ st.textContent=`.wn{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px +
 .wn-p li :is(a,button):hover{background:var(--soft)}
 .wn-p li.k a{background:var(--deep2);color:#fff;margin-top:6px}.wn-p li.k small{color:#c8d6e6}.wn-p li.k a:hover{background:var(--deep)}
 .wn-n{padding:0 22px 16px;font-size:12.5px;line-height:1.5;color:var(--mute)}
-@media(min-width:601px){.wn-t{position:absolute;right:112px;bottom:0;width:max-content;max-width:min(580px,calc(100vw - 180px))}}
-@media(max-width:600px){.wn-f{width:70px;height:70px}}
+@media(min-width:601px){.wn-t{position:absolute;right:126px;bottom:0;width:max-content;max-width:min(580px,calc(100vw - 180px))}}
+@media(max-width:600px){.wn-f{width:82px;height:82px}}
 @media(prefers-reduced-motion:reduce){.wn-b,.wn-e,.wn-w,.wn-t{animation:none}}
 @media print{.wn{display:none}}`;
 document.head.appendChild(st);
